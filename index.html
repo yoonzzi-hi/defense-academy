@@ -615,7 +615,7 @@ function draw(){
   const [px,py]=drag&&drag.u==u?[drag.px,drag.py]:P(u.l+.5,u.y),[lx,ly]=lunge(u),dead=fight&&u.cur<=0,hi=HID[u.n],spr=hi&&HA.complete&&HA.naturalWidth;
   x.fillStyle='#0004';x.beginPath();x.ellipse(px,py+1,9,3.2,0,0,7);x.fill();
   x.save();x.translate(px+lx,py+ly);x.globalAlpha=dead?.25:1;
-  if(spr){x.scale(K,K);x.imageSmoothingEnabled=false;const hs=HS/K;x.drawImage(HA,hi.c*112,(hi.r+(phase=='set'?0:1))*112,112,112,-hs/2,10-hs*494/512+Math.sin(performance.now()/260+u.l)*1.2,hs,hs)}else{x.fillStyle=COL[u.el];x.fillRect(-6,-18,12,16)}
+  if(spr){x.scale(K,K);x.imageSmoothingEnabled=false;const hs=HS/K;x.drawImage(HA,hi.c*112,(hi.r+1)*112,112,112,-hs/2,10-hs*494/512+Math.sin(performance.now()/260+u.l)*1.2,hs,hs)}else{x.fillStyle=COL[u.el];x.fillRect(-6,-18,12,16)}
   x.restore();
   const top=py-54*K-2;x.globalAlpha=dead?.25:1;
   if(u.sh>0){x.strokeStyle='#6fe3ff';x.lineWidth=1.2;x.beginPath();x.ellipse(px,py-8,10,14,0,0,7);x.stroke()}
