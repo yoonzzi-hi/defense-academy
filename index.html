@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>디펜스 아카데미 (프로토타입 v26)</title>
-<meta name="description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v26) — 영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
+<title>디펜스 아카데미 (프로토타입 v26.1)</title>
+<meta name="description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v26.1) — 영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
 <meta name="theme-color" content="#1d2b26">
 <link rel="canonical" href="https://yoonzzi-hi.github.io/defense-academy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="디펜스 아카데미">
-<meta property="og:title" content="디펜스 아카데미 (프로토타입 v26)">
-<meta property="og:description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v26) — 영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
+<meta property="og:title" content="디펜스 아카데미 (프로토타입 v26.1)">
+<meta property="og:description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v26.1) — 영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
 <meta property="og:url" content="https://yoonzzi-hi.github.io/defense-academy/">
-<meta property="og:image" content="https://yoonzzi-hi.github.io/defense-academy/og-preview.jpg?v=26">
+<meta property="og:image" content="https://yoonzzi-hi.github.io/defense-academy/og-preview.jpg?v=26.1">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="576">
-<meta property="og:image:alt" content="디펜스 아카데미 v26 미리보기 — 16장 덱 편성 화면과 40명 평타 모션·4속성 VFX가 터지는 전투 장면">
+<meta property="og:image:alt" content="디펜스 아카데미 v26.1 미리보기 — 16장 덱 편성 화면과 40명 평타 모션·4속성 VFX가 터지는 전투 장면">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="디펜스 아카데미 (프로토타입 v26)">
-<meta name="twitter:description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v26) — 영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
-<meta name="twitter:image" content="https://yoonzzi-hi.github.io/defense-academy/og-preview.jpg?v=26">
+<meta name="twitter:title" content="디펜스 아카데미 (프로토타입 v26.1)">
+<meta name="twitter:description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v26.1) — 영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
+<meta name="twitter:image" content="https://yoonzzi-hi.github.io/defense-academy/og-preview.jpg?v=26.1">
 <style>
 body{touch-action:manipulation;overscroll-behavior:none}
 :root{--bg:#e7e4da;--ink:#20302a;--panel:#fbfaf5;--board:#2f5a49;--hi:#f2c14e;color-scheme:light dark;box-sizing:border-box}
@@ -218,9 +218,17 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 .dcard .art{left:8.5%;top:21%;width:83%;height:46.5%;overflow:hidden}
 .dcard .art .bgi{image-rendering:pixelated}
 .dcard .art .spr{--sp:78cqw;position:absolute;left:50%;bottom:-1%;transform:translateX(-50%);image-rendering:pixelated}
-.dcard .cb{left:5.5%;top:4.5%;width:22%;height:12%;padding:0;background:none;clip-path:none;place-items:start;font:800 max(9px,13.5cqw)/1 ui-monospace,Menlo,Consolas,monospace;color:#fff3d0;text-shadow:1px 1px 0 #000}
-.dcard .nm{left:7%;width:86%;top:69.5%;text-align:center;font-weight:800;font-size:max(8px,12.5cqw);line-height:1.1;white-space:nowrap;overflow:hidden;color:#fff3d6;text-shadow:1px 1px 0 #000}
-.dcard .mt{left:3%;width:94%;top:80.5%;text-align:center;font-size:max(6px,7.6cqw);line-height:1.15;white-space:nowrap;overflow:hidden;color:var(--ac)}
+
+
+/* v26.1: tcg_frames_3tier.webp(300x450) 실측 슬롯 좌표에 맞춘 텍스트 배치
+   - 코스트: 좌상단 마름모 배지 안 (중심 16.2% , 11.3%) / 이름: 상단 이름 리본(28~96%, 4.22~17.33%)
+   - 직업: 스탯 4칸 자리(7.33~92.67%, 69.56~84.44%) 어두운 판 1줄 / 특성: 하단 긴 바(7.33~92.67%, 87.33~94.44%) 1줄 */
+.dcard .cb{left:7.2%;top:5.78%;width:18%;height:11.11%;padding:0;background:none;clip-path:none;place-items:center;text-align:center;font:800 max(6px,12cqw)/1 ui-monospace,Menlo,Consolas,monospace;color:#fff3d0;text-shadow:1px 1px 0 #000}
+.dcard .nm{left:28%;width:68%;top:4.22%;height:13.34%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:max(8px,12cqw);line-height:1;white-space:nowrap;overflow:hidden;color:#fff3d6;text-shadow:1px 1px 0 #000}
+.dcard .mt{left:0;top:0;width:100%;height:100%;white-space:normal;overflow:visible;text-shadow:1px 1px 0 #000}
+.dcard .mt .jb,.dcard .mt .tr{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;line-height:1;letter-spacing:-.2px}
+.dcard .mt .jb{left:7.33%;top:69.56%;width:85.34%;height:14.88%;border-radius:4px;background:rgba(6,10,8,.92);box-shadow:inset 0 0 0 1px rgba(255,230,160,.35);color:var(--ac);font-weight:800;font-size:max(8px,10.4cqw)}
+.dcard .mt .tr{left:7.33%;top:87.33%;width:85.34%;height:7.11%;transform:translateY(.06em);color:#fff3d6;font-weight:700;font-size:max(6px,8.6cqw)}
 @container (max-width:54px){.dcard .mt{display:none}}
 .dcard.on{box-shadow:0 0 0 2px #ffe77a,0 0 9px 2px #ffd23fcc;z-index:1}
 .dcard.on .frm{filter:brightness(1.15)}
@@ -299,7 +307,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 </div></div><div id="pick"></div>
 <div id="deck" role="dialog" aria-label="덱 편성">
  <div class="dkTop">
-  <b class="dkTitle">디펜스 아카데미 <span>v26</span> 덱 편성</b>
+  <b class="dkTitle">디펜스 아카데미 <span>v26.1</span> 덱 편성</b>
   <div class="dkTabs"><button type="button" class="dkTab on" data-tab="rec">① 추천 덱</button><button type="button" class="dkTab" data-tab="custom">② 커스텀 덱</button></div>
   <div id="dkStats"></div>
  </div>
@@ -810,7 +818,7 @@ function softWarns(st,names){const w=[];
 function dcardEl(u,opt){opt=opt||{};const el=document.createElement(opt.btn?'button':'div');if(opt.btn)el.type='button';
  el.className=`dcard ${cls(u)}${opt.on?' on':''}${opt.dim?' dim':''}`;
  el.dataset.name=u.n;el.title=`${UNQ[u.n][0]} - ${UNQ[u.n][1]}`;
- el.innerHTML=`<span class="plate"></span><span class="frm"></span><span class="cb">${u.cost}</span><span class="art"><span class="bgi"></span><span class="spr" style="--c:${HID[u.n].c};--r:${HID[u.n].r}"></span></span><b class="nm">${u.n}</b><span class="mt">${u.job} · ${u.trait}</span>`;
+ el.innerHTML=`<span class="plate"></span><span class="frm"></span><span class="cb">${u.cost}</span><span class="art"><span class="bgi"></span><span class="spr" style="--c:${HID[u.n].c};--r:${HID[u.n].r}"></span></span><b class="nm">${u.n}</b><span class="mt"><span class="jb">${u.job}</span><span class="tr">${u.trait}</span></span>`;
  return el}
 const JOBO=['전사','수호자','사수','마법사','지원가','공학자'],TRACTO=ICON.slice(10);
 function poolList(){const L=U.filter(u=>dkFilter=='전체'||u.el==dkFilter);
