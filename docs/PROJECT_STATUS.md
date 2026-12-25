@@ -2,7 +2,7 @@
 
 > **제미나이 · 지피티 · 클로드 공용 마스터 문서 (3사 AI 공용 허브)**
 > 이 문서 하나만 먼저 읽으면 현재 버전·확보 에셋·남은 할 일·핵심 규칙이 전부 파악됩니다.
-> 마지막 갱신: **2026-12-25 13:20 KST** · 갱신자: 피클
+> 마지막 갱신: **2026-12-25 18:40 KST** · 갱신자: 피클
 >
 > **이 문서의 사본 2곳 (같은 내용):**
 > - Google Drive 공용 허브 루트: `디펜스 아카데미 허브 / 00_PROJECT_STATUS.md`
@@ -15,12 +15,12 @@
 | 항목 | 내용 |
 |---|---|
 | 프로젝트 | **디펜스 아카데미** — 7레인 × 10행 등각 타워/카드 디펜스 게임 (40명 영웅, 4기숙사) |
-| 현재 라이브 배포 | **v27** — https://yoonzzi-hi.github.io/defense-academy/?v=27 |
-| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `b55dae9` (GitHub Pages, branch `main`) |
+| 현재 라이브 배포 | **v28 프롤로그 체험판** — https://yoonzzi-hi.github.io/defense-academy/?v=28 |
+| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `9f9b49f` (GitHub Pages, branch `main`) |
 | 공용 허브 (Drive) | **디펜스 아카데미 허브** — https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89 |
 | 공용 허브 (GitHub 미러) | https://github.com/yoonzzi-hi/defense-academy/tree/main/docs |
-| 최근 완료 작업 | **2장 「타오르는 남부 전선」 스테이지 컨셉 4장 + 게임 맵 4장 (v22)** — **8/8 완성 (2026-12-25 13:10)** |
-| 다음 단계 (미착수) | 완성된 2장 에셋 8장을 게임 스테이지에 연결하는 코드 통합 (게임 코드는 아직 미수정) |
+| 최근 완료 작업 | **v28 프롤로그 체험판 배포 (2026-12-25 18:40)** — 제미나이 A안 타이틀(원화 100% + 픽셀 히트박스) · 1~2장 9스테이지(1-1~1-5 + 2-1~2-4 전용 맵) · 용암의 악신 바르가스 보스 · 스토리 카드 · 프롤로그 클리어 엔딩 · CH.1/CH.2 시작 지점 선택 |
+| 다음 단계 (미착수) | 3장 「침식되는 숲」 에셋·스테이지 제작 및 통합 · 2장 자연 난이도(실플레이) 튜닝 · 안드로이드 실기기 확인 |
 
 ---
 
@@ -113,8 +113,9 @@
 - **피코 v2**: `v20-v26-deck-motion-vfx/v26_pico_v2_full.png`
 - 몬스터(미니언·골렘·보스)·시너지 아이콘: `v2-stage/`, `v8-v20-synergy-icons/` 등(게임 반영 완료). 시너지 문양 검수 `v11-v21-roster40-game/synergy_icons_22_check.png` → Drive `02_영웅·악신/`
 
-### 2-2. 타이틀 화면 (v27)
-- 원본 `v22-title-screen/raw/` · 분리 에셋 `v22-title-screen/assets/` (전부 WebP):
+### 2-2. 타이틀 화면 (v28 현행 = 제미나이 A안 · v27 GPT 타이틀은 백업 보존)
+- **v28 현행**: `v23-title-gemini-compare/gemini_title_A_dark_dusk.png`(1280×720) · `gemini_title_A_portrait.png`(756×1344) → WebP(q90) `v24-v28-prologue-demo/assets/title_v28/title_A_land.webp`(149,256B) · `title_A_port.webp`(173,762B). 게임 `assets/title_v28/`에 배포. 4버튼(`게임 시작`·`불러오기`·`옵션`·`종료`) 실측 픽셀 좌표 → `%` 히트박스(오차 ≤0.02px, 4뷰포트 검증).
+- **v27 백업(미사용, 원본 보존)**: 원본 `v22-title-screen/raw/` · 분리 에셋 `v22-title-screen/assets/` (전부 WebP) — 게임 `assets/title/`에 그대로 남아 있음:
   - `title_bg_land.webp` (1536×1024) · `title_bg_port.webp` (1024×1536) — 낮/밤 시간대 옵션은 게임 옵션에서 적용
   - `title_logo.webp` (1171×523 RGBA, "디펜스 아카데미" + 영문)
   - `btn_start.webp` · `btn_load.webp` · `btn_options.webp` · `btn_exit.webp` (683×215 RGBA 4종)
@@ -126,7 +127,7 @@
 
 ### 2-4. 에피소드 배경 8장 (v21) — 참고용
 - `v21-episodes-and-evils/episodes/episode_01..08_*.png` (1320×1173 각 1장) — v1 세대 배경. 2장 `episode_02_southern_front.png`는 v21 배경(게이트 7개)이며, 이번 v22의 2장 스테이지 맵 4종과는 **별개 작업**.
-- **게임에는 아직 v21 `episode_02_southern_front.png`가 그대로 쓰임** (v22 맵 코드 통합 전까지).
+- **v28부터 게임 2장은 v22 전용 맵 4종(`assets/ch2/ch2_1~4_map.webp`)으로 교체됨.** v21 `episode_02_southern_front.png`는 더 이상 사용하지 않음.
 
 ### 2-5. 악신 5종
 - 컨셉 아트 5장: `v21-episodes-and-evils/evils/raw/evil_{vargas,morvein,nibelis,kaonis,arkeon}_concept.png`
@@ -136,7 +137,7 @@
 - 검수 시트: `evils_concepts_sheet.png`, `evils_sprites_sheet.png`, `evils_sprites_sheet_v2.png`, `nibelis_v1_vs_v2_compare.png` → Drive `02_영웅·악신/` (+ GitHub `docs/sheets/` JPEG)
 - 메타: `v21-episodes-and-evils/work/evils_manifest.json`
 
-### 2-6. 2장 「타오르는 남부 전선」 (v22) — **8/8 완성 ✅**
+### 2-6. 2장 「타오르는 남부 전선」 (v22) — **8/8 완성 ✅ (v28에서 게임 반영 완료 · 아래 2-7)**
 로컬 폴더: `/workspace/downloads/defense-academy/v22-ch2-southern-front/` · Drive: `03_에피소드_컨셉·맵/2장_남부전선/`
 
 | 스테이지 | 컨셉 그림 `concepts/` (1536×1024) | 게임 맵 `maps/` (1320×1173) | 제작 |
@@ -151,6 +152,16 @@
 - 좌표 가이드 마스크: `work/refs/board_layout_mask.png` (1320×1173) → Drive `03_에피소드_컨셉·맵/2장_남부전선/`
 - 진행 메모: `v22-ch2-southern-front/progress.md` · 메타: `work/manifest.json` (28파일 · 크기 · md5)
 
+### 2-7. v28 프롤로그 체험판 — 게임 반영·배포 완료 ✅ (2026-12-25 18:40, 커밋 `9f9b49f`)
+- 라이브: https://yoonzzi-hi.github.io/defense-academy/?v=28 · 로컬: `downloads/defense-academy/v24-v28-prologue-demo/`
+- **타이틀**: 제미나이 A안 원화 100% 고정 비율 래퍼(가로 16:9 / 세로 9:16 contain + 블러 배경) + 픽셀 실측 히트박스 4개(`.tsHit`, aria-label·호버/액티브/포커스 글로우), 기존 4버튼 기능 연결
+- **프롤로그 9스테이지**: `1-1`~`1-5`(1장 아카데미, 기존 낮/밤 마당·1-5 중간 보스) → 1-5 클리어 시 2장 전환 스토리 카드 → `2-1`~`2-4`(남부 전선 전용 맵 4종, 스테이지별 인트로 카드) → `2-4` 바르가스 보스(`evil_vargas_front.webp` 512×512 도트, hp 3900@r8, h=118, 플래시·격파 연출) → 프롤로그 클리어 엔딩(남은 성문·9/9·시간·사용 덱·제3장 예고·타이틀로/다시 도전)
+- **시작 지점**: 덱 편성 `CH.1 아카데미부터`(기본) / `CH.2 남부 전선 바로 체험`(2-1 시작, 골드 72·무료 리롤 5·buff cost+4/atk2/hp2/spd2/tank1/bow1/sci1/heal1). 선택 `da_ch_v28` 저장
+- **스냅샷**: `da_save_v28`(v·deck·round·gate·gold·buff·shield·reroll·used·ch·time) + `da_save_v27` 호환 마이그레이션
+- **에셋(`assets/`)**: `title_v28/title_A_land.webp` 149KB · `title_A_port.webp` 174KB · `ch2/ch2_1~4_map.webp` 214~296KB(1320×1173, q85) · `ch2/ch2_1~4_concept.webp` 82~140KB(960×640, q80) · `ch2/evil_vargas_front.webp` 44KB(512×512 RGBA q92) · `ch2/evil_vargas_concept.webp` 111KB(640×960 q80) · `og-preview.jpg` 126KB(1280×576) — 합계 약 1.8MB. HTML 1,508,791B(약 1.51MB)
+- **검증**: `v24-v28-prologue-demo/work/verify_v28.py` → **144/144 PASS** (타이틀 히트박스 4뷰포트 최대 오차 0.02px, CH.2 봇 6회 중 4회 클리어, 콘솔 오류 0·404 0, 회귀 98+ 항목 유지) · 캡처 `v24-v28-prologue-demo/verify_shots/` (v28_title_*.png · v28_title_hitbox_debug.png · v28_deck_ch_select.png · v28_ch2_1_intro.png · v28_ch2_1_map_915x412.png · v28_ch2_4_vargas_boss.png · v28_prologue_clear.png · live 2장)
+- **한계**: 안드로이드 실기기 미확인 · CH.1→CH.2 자연 진행 난이도는 봇/시드 검증만(사람 실플레이 튜닝 필요할 수 있음) · 3장 이후 미구현(Coming Soon)
+
 ---
 
 ## 3. 2장 에셋 제작 완료 기록 — 제미나이(Gemini)가 마무리한 5장 (2026-12-25, 8/8 완성)
@@ -164,8 +175,8 @@
 - 검수 시트: `ch2_southern_front_overview.png` (8/8) · `ch2_maps_grid_check.png` — 최신본.
 - 상세 기록: `v22-ch2-southern-front/progress.md`.
 
-### 3-6. 다음 단계 (미착수)
-- 이 8장을 게임 2장 스테이지에 연결하는 코드 통합은 아직 안 함(게임 코드 · GitHub Pages 변경 없음).
+### 3-6. 다음 단계
+- ~~이 8장을 게임 2장 스테이지에 연결하는 코드 통합~~ → **v28에서 완료** (위 2-7). 다음은 3장 「침식되는 숲」 제작·통합.
 
 ### (참고) 제작 당시 사용한 사양·레퍼런스
 
@@ -207,6 +218,8 @@
 | 2026-12-25 12:06~12:20 | v22 | 2장 컨셉/맵 착수: 2-1 컨셉·맵, 2-2 컨셉 확보 → ChatGPT 주간 한도 소진으로 중단 |
 | 2026-12-25 12:29~13:10 | v22 | **제미나이로 남은 5장 완성 (8/8)** — 2-2 맵 · 2-3 컨셉/맵 · 2-4 컨셉/맵 · 검수 시트 갱신 |
 | 2026-12-25 12:54~13:20 | 허브 | **3사 AI 공용 허브 세팅** — Drive `디펜스 아카데미 허브`(38파일·58.9 MiB) + GitHub `docs/` 미러(문서 4편·JPEG 검수 시트 13장) |
+| 2026-12-25 13:10~13:27 | 타이틀 시안 | 제미나이 타이틀 A안(황혼)·B안(새벽) 가로/세로 4장 생성·워터마크 제거·한글 검수 → A안 채택 |
+| 2026-12-25 14:00~18:40 | **v28** | **프롤로그 체험판 배포 (`9f9b49f`)** — 제미나이 A안 타이틀(픽셀 히트박스) · 1~2장 9스테이지 · 바르가스 보스 · 스토리 카드 · 클리어 엔딩 · CH.1/CH.2 시작 선택 · `assets/title_v28`·`assets/ch2` · 검증 144/144 PASS |
 
 ---
 
@@ -218,7 +231,8 @@
 - **클로드(Claude)**: 게임 코드 통합·검증·아티팩트 갱신 (v22 이미지 단계에서는 코드 건드리지 않음).
 
 ## 6. 절대 건드리지 말 것
-- 기존 1장 (`v21-episodes-and-evils/episodes/episode_01_academy_entrance.png`) 및 `v21-episodes-and-evils/` 일체
-- 게임 코드(`defense-academy-web/index.html`), GitHub Pages, Claude 아티팩트 (v22 이미지 단계에서는 수정 없음)
-- `v22-ch2-southern-front/concepts/ch2_1_*`, `maps/ch2_1_*`, `concepts/ch2_2_blacksmith_village_concept.png` (확정분)
+- 기존 1장 (`v21-episodes-and-evils/episodes/episode_01_academy_entrance.png`) 및 `v21-episodes-and-evils/` 일체(원본)
+- 기존 `assets/title/`(v27 GPT 타이틀 백업)과 `assets/title_v28/`·`assets/ch2/` 원본 파일 — 지우지 말 것
+- `v22-ch2-southern-front/concepts/ch2_1_*`, `maps/ch2_1_*`, `concepts/ch2_2_blacksmith_village_concept.png` (확정분 원본)
+- 이전 버전 폴더 `v22-*`·`v23-*` 백업 — 삭제·훼손 금지
 - Drive 허브의 공유 권한(`share`) — 사용자 본인 Drive 소유 그대로 두고 건드리지 않음
