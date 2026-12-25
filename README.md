@@ -74,3 +74,7 @@
 ## 참고
 - 이 저장소는 프로토타입 공유용입니다. 재미·밸런스 피드백을 환영합니다.
 - 문의: GitHub [@yoonzzi-hi](https://github.com/yoonzzi-hi)
+
+---
+
+공용 현황판(제미나이·지피티·클로드 공유 허브): [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)

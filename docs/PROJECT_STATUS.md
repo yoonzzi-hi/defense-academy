@@ -1,0 +1,224 @@
+# 디펜스 아카데미 — 프로젝트 공통 현황판 (PROJECT_STATUS.md)
+
+> **제미나이 · 지피티 · 클로드 공용 마스터 문서 (3사 AI 공용 허브)**
+> 이 문서 하나만 먼저 읽으면 현재 버전·확보 에셋·남은 할 일·핵심 규칙이 전부 파악됩니다.
+> 마지막 갱신: **2026-12-25 13:20 KST** · 갱신자: 피클
+>
+> **이 문서의 사본 2곳 (같은 내용):**
+> - Google Drive 공용 허브 루트: `디펜스 아카데미 허브 / 00_PROJECT_STATUS.md`
+> - GitHub 미러: https://github.com/yoonzzi-hi/defense-academy/blob/main/docs/PROJECT_STATUS.md
+
+---
+
+## 0. 한눈에 보기
+
+| 항목 | 내용 |
+|---|---|
+| 프로젝트 | **디펜스 아카데미** — 7레인 × 10행 등각 타워/카드 디펜스 게임 (40명 영웅, 4기숙사) |
+| 현재 라이브 배포 | **v27** — https://yoonzzi-hi.github.io/defense-academy/?v=27 |
+| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `b55dae9` (GitHub Pages, branch `main`) |
+| 공용 허브 (Drive) | **디펜스 아카데미 허브** — https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89 |
+| 공용 허브 (GitHub 미러) | https://github.com/yoonzzi-hi/defense-academy/tree/main/docs |
+| 최근 완료 작업 | **2장 「타오르는 남부 전선」 스테이지 컨셉 4장 + 게임 맵 4장 (v22)** — **8/8 완성 (2026-12-25 13:10)** |
+| 다음 단계 (미착수) | 완성된 2장 에셋 8장을 게임 스테이지에 연결하는 코드 통합 (게임 코드는 아직 미수정) |
+
+---
+
+## 0-1. 공용 허브 구조 — Google Drive `디펜스 아카데미 허브`
+
+루트 폴더: **디펜스 아카데미 허브**
+링크: https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89
+폴더 ID: `12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89`
+
+| 폴더 / 파일 | Drive 폴더 ID | 링크 | 담긴 것 | 파일 수 | 용량 |
+|---|---|---|---|---:|---:|
+| `00_PROJECT_STATUS.md` (루트) | 파일 ID `1Vly7pExSsxt2iGKgyZE3N2ODd8c6VHAW` | https://drive.google.com/file/d/1Vly7pExSsxt2iGKgyZE3N2ODd8c6VHAW/view | 이 현황판 (Markdown 원문) | 1 | ~21 KB |
+| `01_기획·시나리오/` | `1baI1T12reYr9Es7HzTmF2NYrMdWcJDTl` | https://drive.google.com/drive/folders/1baI1T12reYr9Es7HzTmF2NYrMdWcJDTl | `episode_and_evil_lore.md` · `claude_episode_evil_prompts.md` · `claude_motion_and_deck_plan.md` | 3 | 68.8 KB |
+| `02_영웅·악신/` | `1hvMUsR4tTQmiMv1cSpUO8V8YZjPYrboZ` | https://drive.google.com/drive/folders/1hvMUsR4tTQmiMv1cSpUO8V8YZjPYrboZ | 영웅 시트(`heroes40_master_sheet.png`) · 시너지 문양(`synergy_icons_22_check.png`) · 평타 모션 시트 p1·p2 · 악신 컨셉 시트 · 악신 도트 v2 시트 · 니벨리스 비교 · 악신 도트 8장(`evil_*_512.png` 등) | 15 | 14.2 MiB |
+| `03_에피소드_컨셉·맵/` | `13AQ7rodmIKs2MKhWPnXMwUkHiNemZJLB` | https://drive.google.com/drive/folders/13AQ7rodmIKs2MKhWPnXMwUkHiNemZJLB | 아래 두 하위 폴더의 부모 | — | — |
+| └ `1장_아카데미/` | `1M85EFx7aWlgXwiUSn1-Aesb6Y0wrX8Gf` | https://drive.google.com/drive/folders/1M85EFx7aWlgXwiUSn1-Aesb6Y0wrX8Gf | `episode_01_academy_entrance.png` (1320×1173) | 1 | 2.8 MiB |
+| └ `2장_남부전선/` | `1DJGKpijkjEEJ09Pvh1Vo34xy40y5GFX2` | https://drive.google.com/drive/folders/1DJGKpijkjEEJ09Pvh1Vo34xy40y5GFX2 | **8/8 완성**: 컨셉 4장(`ch2_1..4_*_concept.png`, 1536×1024) · 맵 4장(`ch2_1..4_*_map.png`, 1320×1173) · 최종 검수 시트 2장(`ch2_southern_front_overview.png` 8/8, `ch2_maps_grid_check.png`) · 좌표 가이드 마스크(`board_layout_mask.png`) | 11 | 29.5 MiB |
+| `04_타이틀·UI/` | `1y66RSyQensurVED882xXdHFJuxnUEvko` | https://drive.google.com/drive/folders/1y66RSyQensurVED882xXdHFJuxnUEvko | 타이틀 완성 캡처 3종(`title_412x915.png` · `title_915x412.png` · `title_360x740.png`) · `title_mockup_concept.png` · `title_assets_check.png` · `korean_text_check.png` · `v27_notes.md` | 7 | 12.4 MiB |
+
+- 합계: **38개 파일 / 약 58.9 MiB** (루트 현황판 포함). 공유 권한(`share`)은 건드리지 않음 — 사용자 본인 Drive 계정(`dmlfmdl1@gmail.com`) 소유, 각 AI에서 사용자가 직접 연결·참조.
+- 큰 원본 PNG는 전부 Drive에 있고, GitHub에는 **경량 JPEG 검수 시트만** 미러링합니다.
+
+### GitHub 미러 `docs/` (https://github.com/yoonzzi-hi/defense-academy/tree/main/docs)
+
+| 경로 | 내용 |
+|---|---|
+| `docs/PROJECT_STATUS.md` | 이 현황판 (Drive `00_PROJECT_STATUS.md`와 같은 내용) |
+| `docs/episode_and_evil_lore.md` | 에피소드·악신 기획안 (ChatGPT 원문 정리) |
+| `docs/claude_episode_evil_prompts.md` | 에피소드 배경·악신 프롬프트 (Claude 원문) |
+| `docs/claude_motion_and_deck_plan.md` | 16장 덱 편성 설계 · 평타 모션/VFX 규격 · 프롬프트 |
+| `docs/sheets/` | 경량 JPEG(각 1 MB 이하) 검수 시트 13장: `heroes40_master_sheet.jpg` · `synergy_icons_22_check.jpg` · `all40_attack_motion_sheet_p1.jpg` · `all40_attack_motion_sheet_p2.jpg` · `evils_concepts_sheet.jpg` · `evils_sprites_sheet_v2.jpg` · `nibelis_v1_vs_v2_compare.jpg` · `episode_01_academy_entrance.jpg` · `ch2_southern_front_overview.jpg` · `ch2_maps_grid_check.jpg` · `title_live_412x915.jpg` · `title_live_915x412.jpg` · `title_mockup_concept.jpg` |
+
+---
+
+## 0-2. 사용 가이드 — 누가 무엇을 어디서 읽나
+
+| AI | 주로 쓰는 곳 | 읽는 방법 |
+|---|---|---|
+| **제미나이 (Gemini)** | Drive 허브 (원본 PNG·최종 검수 시트) | Drive의 `디펜스 아카데미 허브` 폴더를 연결하고, 이미지 생성 시 참고 그림은 Drive의 원본 PNG를 직접 첨부 |
+| **지피티 (ChatGPT)** | Drive 허브 + GitHub `docs/sheets/` | 컨셉·기획 자문은 `01_기획·시나리오/`, 이미지 참고는 Drive 원본, 빠른 확인은 `docs/sheets/` JPEG |
+| **클로드 (Claude)** | GitHub 저장소 `docs/` | 코드 작업과 함께 `docs/PROJECT_STATUS.md`·`docs/*.md`·`docs/sheets/*.jpg`를 저장소에서 바로 읽음 |
+| **피클 (총괄)** | 양쪽 모두 | 이 문서·검수 시트 관리, 각 AI에 작업 지시·취합·검증 |
+
+- 새 작업 결과가 나오면: 원본 PNG는 `03_에피소드_컨셉·맵/2장_남부전선/`에, 검수 시트는 Drive + `docs/sheets/`(JPEG)에, 그리고 이 문서의 0·2-6·3·4절을 갱신한다.
+
+### 복붙용 한 줄 명령 (각 AI 대화방에 그대로 붙여넣기)
+
+- **제미나이**: `디펜스 아카데미 공용 허브입니다. Google Drive '디펜스 아카데미 허브' 폴더(https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89)에서 00_PROJECT_STATUS.md와 03_에피소드_컨셉·맵/2장_남부전선의 최종 검수 시트(ch2_southern_front_overview.png)를 먼저 읽고, 1절 '게임 핵심 규격'(7×10 전투 바닥 평행사변형·30.5° 평행 등각·게이트 형태/개수 강제 없음·학교 느낌 0%)을 지켜 다음 작업을 이어서 해줘.`
+- **지피티**: `디펜스 아카데미 공용 허브입니다. Google Drive '디펜스 아카데미 허브' 폴더(https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89)에서 00_PROJECT_STATUS.md → 03_에피소드_컨셉·맵/2장_남부전선(8/8 완성) → 02_영웅·악신 순서로 읽고 현재 상태를 확인한 뒤 다음 작업을 도와줘. GitHub 미러: https://github.com/yoonzzi-hi/defense-academy/blob/main/docs/PROJECT_STATUS.md`
+- **클로드**: `디펜스 아카데미 공용 허브입니다. https://github.com/yoonzzi-hi/defense-academy/blob/main/docs/PROJECT_STATUS.md 를 먼저 읽고(검수 시트는 같은 저장소 docs/sheets/, 대용량 원본은 Google Drive '디펜스 아카데미 허브' 폴더 https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89), 2장 8/8 완성 에셋 8장을 게임 스테이지에 연결하는 코드 통합을 진행해줘.`
+
+---
+
+## 1. 게임 핵심 규격 (절대 불변)
+
+- **보드**: 7레인(열) × 10행 격자. 적은 상단 우측 엣지에서 진입, 아군은 하단 좌측 방어선.
+- **전투 바닥 평행사변형** (게임 맵 캔버스 1320×1173 기준 좌표):
+  - top **(762, 414)** · right **(1261, 709)** · bottom **(548, 1130)** · left **(49, 835)**
+  - 7레인 중심 x (참고): 798, 869, 940, 1012, 1083, 1154, 1225
+- **투영**: 30.5° 평행 등각(직각 축 그대로) — 벽·지붕·펜스·능선은 오른쪽으로 30.5° 상승 또는 30.5° 하강 두 방향만, 수직선은 완전 수직. 원근/소실점 없음.
+- **전투 바닥**: 밝고 평탄한 중간 톤, 저채도, **완전히 비어 있음** (소품·계단·구멍·격자선·용암 금지). 위에 올라가는 작은 캐릭터가 잘 읽혀야 함.
+- **금지 요소**: 글자·숫자·간판·로고·워터마크·UI·화살표·가이드선·사람·캐릭터·몬스터·시체·고어.
+- **학교 느낌 0%**: 학교 건물·아카데미 현관·시계탑·교실·기숙사·현대식 유리창·운동장·문장(엠블럼) 금지. (1장만 예외적으로 아카데미 입학생 테마 유지)
+
+### ⚠️ 규칙 변경 (2026-12-25, 사용자 확정) — 게이트(문) 형태 강제 해제
+- 기존: 적 입구 **정확히 7개(아치/게이트 7개 정렬)**를 강제.
+- **변경: 문 형태·개수는 이제 강제하지 않음. 게이트(문)가 없어도 OK.**
+- **지켜야 할 것은 단 하나: 7×10 전투 바닥 평행사변형의 비율·모서리 좌표·30.5° 등각 투영, 그리고 "학교 느낌 0%" 규칙뿐.**
+- 상단 우측 엣지는 여전히 "적이 등장하는 입구 쪽" 분위기면 충분(자연 지형 입구, 성벽 틈, 협곡 어귀, 용암 균열 등 자유).
+- 이에 따라 **2-1 맵(`maps/ch2_1_border_outpost_map.png`)은 아치 6개 상태 그대로 확정** — 재생성 불필요.
+
+---
+
+## 2. 확보 완료 에셋 요약 (v27 + v22 8/8 기준)
+
+### 2-1. 영웅 40명
+- 40명(4기숙사: 불·물·땅·바람 각 10명) — **SW/NE 스프라이트** 및 마스터 시트:
+  - `v11-v21-roster40-game/heroes40_game_atlas.webp` (SW/NE 게임 아틀라스)
+  - `v19-all40-attack-motions/atlases/heroes40_game_atlas_v2.webp` + `heroes40_atlas_map_v2.json`
+  - `v10-roster40-sprites/sprites/*` (개별 SW/NE 원본)
+  - `v11-v21-roster40-game/heroes40_master_sheet.png` (40명 마스터 시트) → Drive `02_영웅·악신/`
+- **40명 평타 모션 160컷** (NE 4프레임 × 40명, 1120×1792 아틀라스 112px 셀):
+  - `v19-all40-attack-motions/atlases/atk_NE_atlas.webp` + `atk_NE_manifest.json`
+  - 개별 원본 스트립 `v19-all40-attack-motions/strips/hero_<key>_atk_NE_4f_2048x512.png` (40장)
+  - 재생 타이밍: 70/70/90/90ms, F3(140ms) 타격에 VFX 생성.
+  - 검수 시트: `v19-all40-attack-motions/sheets/all40_attack_motion_sheet_p1.png`, `p2.png` → Drive `02_영웅·악신/`
+- **4속성 VFX 아틀라스** (물리/마법·기술 2시트 × 4프레임 = 32셀, 가산 합성, 속성 틴트):
+  - `v19-all40-attack-motions/atlases/vfx_atlas_AB.webp` (1024×2048, 256px 셀) + `vfx_manifest.json`
+  - 틴트: 불 `#ff7a5c` · 물 `#6fb6ff` · 땅 `#a6d36a` · 바람 `#6ff0d8`
+- **피코 v2**: `v20-v26-deck-motion-vfx/v26_pico_v2_full.png`
+- 몬스터(미니언·골렘·보스)·시너지 아이콘: `v2-stage/`, `v8-v20-synergy-icons/` 등(게임 반영 완료). 시너지 문양 검수 `v11-v21-roster40-game/synergy_icons_22_check.png` → Drive `02_영웅·악신/`
+
+### 2-2. 타이틀 화면 (v27)
+- 원본 `v22-title-screen/raw/` · 분리 에셋 `v22-title-screen/assets/` (전부 WebP):
+  - `title_bg_land.webp` (1536×1024) · `title_bg_port.webp` (1024×1536) — 낮/밤 시간대 옵션은 게임 옵션에서 적용
+  - `title_logo.webp` (1171×523 RGBA, "디펜스 아카데미" + 영문)
+  - `btn_start.webp` · `btn_load.webp` · `btn_options.webp` · `btn_exit.webp` (683×215 RGBA 4종)
+- 검수: `title_assets_check.png`, `title_mockup_concept.png`, `verify/korean_text_check.png`, `after/live/live_*_title.png` → Drive `04_타이틀·UI/`
+- 통합·검증 노트: `v22-title-screen/v27_notes.md` (61/61 + 98/98 + 47/47 + 23/23 PASS) → Drive `04_타이틀·UI/`
+
+### 2-3. 1장 배경 (유지)
+- `v21-episodes-and-evils/episodes/episode_01_academy_entrance.png` (1320×1173) — **그대로 유지, 건드리지 않음.** → Drive `03_에피소드_컨셉·맵/1장_아카데미/`
+
+### 2-4. 에피소드 배경 8장 (v21) — 참고용
+- `v21-episodes-and-evils/episodes/episode_01..08_*.png` (1320×1173 각 1장) — v1 세대 배경. 2장 `episode_02_southern_front.png`는 v21 배경(게이트 7개)이며, 이번 v22의 2장 스테이지 맵 4종과는 **별개 작업**.
+- **게임에는 아직 v21 `episode_02_southern_front.png`가 그대로 쓰임** (v22 맵 코드 통합 전까지).
+
+### 2-5. 악신 5종
+- 컨셉 아트 5장: `v21-episodes-and-evils/evils/raw/evil_{vargas,morvein,nibelis,kaonis,arkeon}_concept.png`
+- 인게임 투명 도트 v2 (512×512 RGBA): `v21-episodes-and-evils/evils/sprites/evil_*_front_512.png` → Drive `02_영웅·악신/`
+  - 니벨리스 v2: 본체(`evil_nibelis_body_512.png`, 463px) + 시계 광배(`evil_nibelis_clock_halo.png`, 뒤 배경 레이어) 분리, 합성본 `evil_nibelis_composite_640.png`
+  - 전원 마젠타 잔상 0px (역혼합 언믹싱 키잉)
+- 검수 시트: `evils_concepts_sheet.png`, `evils_sprites_sheet.png`, `evils_sprites_sheet_v2.png`, `nibelis_v1_vs_v2_compare.png` → Drive `02_영웅·악신/` (+ GitHub `docs/sheets/` JPEG)
+- 메타: `v21-episodes-and-evils/work/evils_manifest.json`
+
+### 2-6. 2장 「타오르는 남부 전선」 (v22) — **8/8 완성 ✅**
+로컬 폴더: `/workspace/downloads/defense-academy/v22-ch2-southern-front/` · Drive: `03_에피소드_컨셉·맵/2장_남부전선/`
+
+| 스테이지 | 컨셉 그림 `concepts/` (1536×1024) | 게임 맵 `maps/` (1320×1173) | 제작 |
+|---|---|---|---|
+| 2-1 남부 국경 초소 — 성벽과 사막 | ✅ `ch2_1_border_outpost_concept.png` | ✅ `ch2_1_border_outpost_map.png` — **확정** (아치 6개, ChatGPT · 원본 유지) | ChatGPT |
+| 2-2 대장장이 마을 — 용암산 대장장이 마을 | ✅ `ch2_2_blacksmith_village_concept.png` | ✅ `ch2_2_blacksmith_village_map.png` (Gemini + 바닥 호모그래피 보정) | 컨셉 ChatGPT / 맵 Gemini |
+| 2-3 연합 방어 작전 — 성벽과 용암 | ✅ `ch2_3_allied_defense_concept.png` | ✅ `ch2_3_allied_defense_map.png` (Gemini + 보정 + 바닥 밝기 ×1.3) | Gemini |
+| 2-4 용암의 악신 — 화산 폭발 | ✅ `ch2_4_lava_evil_god_concept.png` | ✅ `ch2_4_lava_evil_god_map.png` (Gemini + 보정) | Gemini |
+
+- 파일명 규칙(고정): 컨셉 `concepts/ch2_{1..4}_*_concept.png` · 맵 `maps/ch2_{1..4}_*_map.png` · 원본은 `raw/ch2_X_..._raw.png`, 그 밖의 작업물은 `work/`
+- **최종 검수 시트 (8/8)**: `ch2_southern_front_overview.png` (3126×1584) · `ch2_maps_grid_check.png` (1638×1832) → Drive `03_에피소드_컨셉·맵/2장_남부전선/` (+ GitHub `docs/sheets/` JPEG)
+- 좌표 가이드 마스크: `work/refs/board_layout_mask.png` (1320×1173) → Drive `03_에피소드_컨셉·맵/2장_남부전선/`
+- 진행 메모: `v22-ch2-southern-front/progress.md` · 메타: `work/manifest.json` (28파일 · 크기 · md5)
+
+---
+
+## 3. 2장 에셋 제작 완료 기록 — 제미나이(Gemini)가 마무리한 5장 (2026-12-25, 8/8 완성)
+
+**순서: 2-2 맵 → 2-3 컨셉 → 2-3 맵 → 2-4 컨셉 → 2-4 맵** — 전부 완료 (Gemini Nano Banana 3, 1회씩 성공)
+
+- Gemini 대화방: `https://gemini.google.com/app/6528939b013b51e9` (계정 윤찌 dmlfmdl1@gmail.com, 자동 모드 + '이미지 만들기' 도구)
+- Gemini가 프롬프트의 비율(맵 1.1253:1 → 2112×1876, 컨셉 3:2 → 2496×1664)을 그대로 출력.
+- Gemini 출력은 마스크보다 바닥을 안쪽에 그리는 경향 → 세 맵 모두 **바닥 4모서리 호모그래피 보정**(`work/process_map_2-{2,3,4}.py`) + 우하단 Gemini 별(✦) 워터마크 제거. 2-3 맵은 바닥 밝기 gain 1.3.
+- 검증(`work/check_map_grid.py`, 문 개수 체크 없음): 4맵 모두 1320×1173 · 바닥 면적 27.2% · 휘도 mean/std = 2-1 175.6/15.3 · 2-2 151.4/9.0 · 2-3 136.9/19.7 · 2-4 129.6/27.3 · 가이드 구조색 잔존 0%(붉은 점·파랑·하늘·연회색).
+- 검수 시트: `ch2_southern_front_overview.png` (8/8) · `ch2_maps_grid_check.png` — 최신본.
+- 상세 기록: `v22-ch2-southern-front/progress.md`.
+
+### 3-6. 다음 단계 (미착수)
+- 이 8장을 게임 2장 스테이지에 연결하는 코드 통합은 아직 안 함(게임 코드 · GitHub Pages 변경 없음).
+
+### (참고) 제작 당시 사용한 사양·레퍼런스
+
+#### 3-1. 사용한 첨부 레퍼런스
+- 맵 3장 모두: ① 해당 스테이지의 **컨셉 그림** (2-2는 `work/refs/concept_2-2_1024.jpg`; 2-3·2-4는 생성 후 1024px JPEG로 변환해 첨부) + ② **좌표 가이드 마스크** `work/refs/board_layout_mask_1024.jpg` (1024×910, 원본 1320×1173의 축소본)
+- 컨셉 그림 2장(2-3, 2-4): **레퍼런스 없이 텍스트만** — 자유 영화적 구도, 3:2 가로.
+
+#### 3-2. 사이즈·비율
+- **컨셉 그림**: 가로 와이드 **3:2 → 1536×1024** (비율이 다르면 왜곡 없이 중앙 크롭/리사이즈)
+- **게임 맵**: **1320×1173** (비율 **1.1253:1**, 정사각형보다 살짝 가로로 긴 9:8 정도). 다른 비율(1:1, 16:9 등)로 나오면 7×10 바닥 비율이 깨지므로 반드시 비율 확인·보정.
+- 프롬프트에 `aspect ratio 1.125:1 (1320×1173, slightly wider than square)` 명시.
+
+#### 3-3. 프롬프트 (`v22-ch2-southern-front/work/prompts/`)
+- 컨셉: `concept_2-3.txt`, `concept_2-4.txt`
+- 맵: `map_2-2.txt`, `map_2-3.txt`, `map_2-4.txt` — **게이트 7개 강제 문구를 완화한 버전으로 수정 후 사용**
+  - 변경 요지: "EXACTLY 7 enemy entrances/arches/gates… centered where the 7 dots are" → **"적 입구 존(상단 우측 엣지)만 지키고 문/아치/게이트 형태와 개수는 자유(없어도 OK). 자연 지형 입구·성벽 틈·협곡 어귀 등 테마에 맞게."** / 좌표(모서리 4점)·평행사변형 비율·30.5° 등각·학교 느낌 0%·가이드 색/점/선 잔존 금지·바닥 비움은 그대로 유지.
+- 마스크의 7개 붉은 점은 "적 입구 쪽 엣지 표시"일 뿐 → **점마다 문을 그릴 필요 없음**을 프롬프트에 명시.
+
+#### 3-4. 스테이지별 테마 한 줄 요약
+- **2-2 대장장이 마을 — 용암산 대장장이 마을**: 붉은 노을·화산재, 검은 현무암·녹슨 붉은빛, 용암 주황. 대장간 석조 가옥·거대한 용광로·굴뚝 연기, 벽면 뒤 용암산 사면과 가는 용암 줄기. 바닥은 따뜻한 회색 석판 광장에 화산재가 살짝(용암 금지).
+- **2-3 연합 방어 작전 — 성벽과 용암**: 타오르는 짙은 붉은 황혼, 검은 철·현무암 거대 남부 성벽과 방어 탑·화로·연합 깃발(파랑/금/진홍/청록, 문양만·글자 없음), 성벽 너머 흐르는 용암 강과 검은 연기. 바닥은 회갈색 요새 석판.
+- **2-4 용암의 악신 — 화산 폭발**: 화산 완전 분화 — 재 폭풍·화산 번개·마그마 기둥·화산탄. 흑요석·숯검정·강렬한 용암 금/주황, 대비되는 밝은 회색 현무암 바닥. 거대한 화구와 계단식 검은 현무암 절벽.
+
+#### 3-5. 제작 후 검증 (v22 work 스크립트)
+- `work/check_map_grid.py` (인자 없음) — 4맵 7×10 격자·바닥 외곽선 오버레이(`work/check_map_2-*.png`) + `ch2_maps_grid_check.png` 생성 (문 개수 체크 없음; **바닥 비율·평탄도·가이드 색 잔존 0%** 중심 판정)
+- `work/make_sheets.py` — `ch2_southern_front_overview.png` (8/8) 생성
+- `work/process_map_2-{2,3,4}.py` · `work/process_concept_2-{3,4}.py` — 리사이즈·호모그래피·워터마크 제거
+- `work/manifest.json`·`progress.md`·이 문서 최신화
+
+---
+
+## 4. 진행 이력 (요약)
+
+| 날짜(KST) | 버전/작업 | 내용 |
+|---|---|---|
+| 2026-12-24 | v25 | 하늘 전체 복원·드래그/낮밤 랜덤, 40명 덱·평타 모션·VFX |
+| 2026-12-25 08:00~10:50 | v21 | 에피소드 배경 8장, 악신 5종 컨셉·도트(v2 니벨리스 비율 수정) |
+| 2026-12-25 10:00~11:00 | v27 | 메인 타이틀 화면 (배경 2종·로고·버튼 4종) → 라이브 `b55dae9` |
+| 2026-12-25 12:06~12:20 | v22 | 2장 컨셉/맵 착수: 2-1 컨셉·맵, 2-2 컨셉 확보 → ChatGPT 주간 한도 소진으로 중단 |
+| 2026-12-25 12:29~13:10 | v22 | **제미나이로 남은 5장 완성 (8/8)** — 2-2 맵 · 2-3 컨셉/맵 · 2-4 컨셉/맵 · 검수 시트 갱신 |
+| 2026-12-25 12:54~13:20 | 허브 | **3사 AI 공용 허브 세팅** — Drive `디펜스 아카데미 허브`(38파일·58.9 MiB) + GitHub `docs/` 미러(문서 4편·JPEG 검수 시트 13장) |
+
+---
+
+## 5. AI별 역할 (지금 운영 방식)
+
+- **피클(총괄)**: 이 문서·검수 시트 관리, 각 AI에 작업 지시·취합·검증, 공용 허브(Drive·GitHub docs) 동기화.
+- **제미나이(Gemini)**: 이미지 생성 (v22 남은 5장 완료: 2-2 맵, 2-3 컨셉·맵, 2-4 컨셉·맵).
+- **지피티(ChatGPT)**: 컨셉·이미지 생성·기획 자문. **2026-12-25 12:19 기준 ChatGPT 이미지 주간 한도 소진 → 12월 27일 리셋** (그전까지 이미지 생성 불가).
+- **클로드(Claude)**: 게임 코드 통합·검증·아티팩트 갱신 (v22 이미지 단계에서는 코드 건드리지 않음).
+
+## 6. 절대 건드리지 말 것
+- 기존 1장 (`v21-episodes-and-evils/episodes/episode_01_academy_entrance.png`) 및 `v21-episodes-and-evils/` 일체
+- 게임 코드(`defense-academy-web/index.html`), GitHub Pages, Claude 아티팩트 (v22 이미지 단계에서는 수정 없음)
+- `v22-ch2-southern-front/concepts/ch2_1_*`, `maps/ch2_1_*`, `concepts/ch2_2_blacksmith_village_concept.png` (확정분)
+- Drive 허브의 공유 권한(`share`) — 사용자 본인 Drive 소유 그대로 두고 건드리지 않음
