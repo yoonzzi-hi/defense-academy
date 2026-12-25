@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>디펜스 아카데미 (프로토타입 v26.1)</title>
-<meta name="description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v26.1) — 영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
+<title>디펜스 아카데미 (프로토타입 v27)</title>
+<meta name="description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v27) — GPT 아트 메인 타이틀 화면(게임 시작·불러오기·옵션·종료)·영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
 <meta name="theme-color" content="#1d2b26">
 <link rel="canonical" href="https://yoonzzi-hi.github.io/defense-academy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="디펜스 아카데미">
-<meta property="og:title" content="디펜스 아카데미 (프로토타입 v26.1)">
-<meta property="og:description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v26.1) — 영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
+<meta property="og:title" content="디펜스 아카데미 (프로토타입 v27)">
+<meta property="og:description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v27) — GPT 아트 메인 타이틀 화면(게임 시작·불러오기·옵션·종료)·영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
 <meta property="og:url" content="https://yoonzzi-hi.github.io/defense-academy/">
-<meta property="og:image" content="https://yoonzzi-hi.github.io/defense-academy/og-preview.jpg?v=26.1">
+<meta property="og:image" content="https://yoonzzi-hi.github.io/defense-academy/og-preview.jpg?v=27">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="576">
-<meta property="og:image:alt" content="디펜스 아카데미 v26.1 미리보기 — 16장 덱 편성 화면과 40명 평타 모션·4속성 VFX가 터지는 전투 장면">
+<meta property="og:image:alt" content="디펜스 아카데미 v27 미리보기 — GPT 아트 메인 타이틀 화면과 16장 덱 편성·전투 장면">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="디펜스 아카데미 (프로토타입 v26.1)">
-<meta name="twitter:description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v26.1) — 영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
-<meta name="twitter:image" content="https://yoonzzi-hi.github.io/defense-academy/og-preview.jpg?v=26.1">
+<meta name="twitter:title" content="디펜스 아카데미 (프로토타입 v27)">
+<meta name="twitter:description" content="마법학교 2.5D 도트 오토디펜스 프로토타입 (v27) — GPT 아트 메인 타이틀 화면(게임 시작·불러오기·옵션·종료)·영웅 40명 중 16장 덱을 짜서 싸우는 덱 편성·40명 평타 모션·4속성 VFX·시너지 22종·C안 세로형(2:3) 도트 카드 UI로 10라운드를 막아라!">
+<meta name="twitter:image" content="https://yoonzzi-hi.github.io/defense-academy/og-preview.jpg?v=27">
 <style>
 body{touch-action:manipulation;overscroll-behavior:none}
 :root{--bg:#e7e4da;--ink:#20302a;--panel:#fbfaf5;--board:#2f5a49;--hi:#f2c14e;color-scheme:light dark;box-sizing:border-box}
@@ -297,8 +297,78 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 #synPop .ndn{margin-top:3px;font-size:11px;color:#ffb4a0}
 .nohero .spr{background-image:none!important;background:var(--ac)!important;border-radius:3px}
 
+
+/* ================= v27: 메인 타이틀 화면 (GPT 아트 에셋) ================= */
+html.title-open,html.title-open body{overflow:hidden}
+#titleScreen{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;background:#0f1a26;color:#f4eedb}
+#titleScreen.show{display:block}
+#tsBg{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0}
+#tsBg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+@media (orientation:portrait){#tsBg img{object-position:center 40%}}
+#tsScrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,12,22,.42) 0%,rgba(6,12,22,.06) 20%,rgba(6,12,22,0) 42%,rgba(6,12,22,.34) 66%,rgba(6,12,22,.72) 100%)}
+#tsInner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px))}
+#tsLogo{display:block;width:min(86vw,470px);height:auto;max-height:27vh;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.55));user-select:none;-webkit-user-drag:none;pointer-events:none}
+#tsMenu{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:clamp(6px,1.3vh,12px);width:100%}
+.tsBtn{display:block;position:relative;flex:none;width:min(64vw,300px);margin:0;padding:0;border:0;background:none;cursor:pointer;border-radius:14px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,filter .12s ease;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.tsBtn img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media (hover:hover){.tsBtn:hover{filter:brightness(1.14) drop-shadow(0 0 10px rgba(255,214,110,.5))}}
+.tsBtn:active{transform:scale(.96);filter:brightness(1.2) drop-shadow(0 0 8px rgba(255,214,110,.4))}
+.tsBtn:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+@media (orientation:landscape){
+ #tsInner{justify-content:flex-start;gap:1.2vh;padding:calc(8px + env(safe-area-inset-top,0px)) 12px calc(8px + env(safe-area-inset-bottom,0px))}
+ #tsLogo{width:auto;height:25vh;max-width:70vw;max-height:none}
+ #tsMenu{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;align-items:center;gap:1.4vh 3.2vw;margin-top:auto}
+ .tsBtn{width:min(29vw,300px)}
+}
+@media (orientation:landscape) and (max-height:430px){
+ #tsLogo{height:22vh}
+ .tsBtn{width:min(26vw,250px)}
+ #tsMenu{gap:1.2vh 2.6vw}
+}
+/* 토스트 */
+#tsToast{position:fixed;left:50%;bottom:calc(38px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:90;max-width:min(88vw,420px);padding:9px 16px;border-radius:22px;background:#0d1724ee;color:#ffe9ad;border:2px solid #e2b04a;font:700 13px/1.35 system-ui,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-shadow:0 6px 18px #0009;word-break:keep-all}
+#tsToast.show{opacity:1;transform:translate(-50%,0)}
+/* 픽셀 테마 모달 (옵션·종료 확인) */
+.daModal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(4,8,14,.68)}
+.daModal.show{display:flex}
+.daPanel{width:min(92vw,390px);max-height:90vh;overflow:auto;background:linear-gradient(180deg,#25355a 0%,#16213a 55%,#101a2d 100%);color:#f4eedb;border:3px solid #e2b04a;border-radius:12px;box-shadow:0 0 0 2px #2a1a08,0 0 0 6px #8a5a1c,0 16px 40px #000c;padding:14px 14px 14px}
+.daPanel.daSmall{width:min(90vw,330px);text-align:center}
+.daPanel h2{margin:0 0 8px;font:800 18px/1.25 system-ui,sans-serif;letter-spacing:.4px;color:#ffd97a;text-shadow:0 2px 0 #0009}
+.daSec{margin:10px 0 0;padding-top:10px;border-top:1px dashed #e2b04a66}
+.daSec>b{display:block;font:800 12px/1.2 system-ui,sans-serif;color:#ffd97a;margin-bottom:7px;letter-spacing:.3px}
+.daSeg{display:flex;gap:6px}
+.daSeg button{flex:1;padding:9px 4px;font:700 13px/1.15 system-ui,sans-serif;color:#f4eedb;background:#1a2740;border:2px solid #58688c;border-radius:8px;cursor:pointer}
+.daSeg button[aria-pressed=true]{background:#f2c14e;color:#2a1c04;border-color:#fff3c4}
+.daRow{display:flex;align-items:center;gap:8px;margin:7px 0;font:600 13px/1.2 system-ui,sans-serif}
+.daRow>span{flex:none;width:52px}
+.daRow input[type=range]{flex:1;min-width:0;accent-color:#f2c14e}
+.daRow>i{flex:none;width:30px;text-align:right;font:700 12px/1 system-ui,sans-serif;color:#ffe9ad;font-style:normal}
+.daRow input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;width:46px;height:24px;margin:0;border-radius:12px;border:2px solid #58688c;background:#1a2740;cursor:pointer;flex:none}
+.daRow input[type=checkbox]:checked{background:#f2c14e;border-color:#fff3c4}
+.daRow input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#f4eedb;transition:left .1s ease}
+.daRow input[type=checkbox]:checked::after{left:24px;background:#2a1c04}
+.daDanger{width:100%;padding:10px;font:700 13px/1.2 system-ui,sans-serif;color:#ffd6c8;background:#3a1a1a;border:2px solid #a8443a;border-radius:8px;cursor:pointer}
+.daDanger.arm{background:#a8261c;color:#fff;border-color:#ffb4a0}
+.daHint{margin-top:6px;font:400 11px/1.35 system-ui,sans-serif;opacity:.72}
+.daFoot{display:flex;justify-content:flex-end;margin-top:12px}
+.daCloseBtn{padding:9px 22px;font:800 14px/1.1 system-ui,sans-serif;color:#2a1c04;background:#f2c14e;border:2px solid #fff3c4;border-radius:9px;cursor:pointer}
+.daFoot2{display:flex;gap:8px;margin-top:14px}
+.daFoot2 button{flex:1;padding:11px 6px;font:800 14px/1.1 system-ui,sans-serif;border-radius:9px;cursor:pointer}
+#exitCancel{color:#f4eedb;background:#1a2740;border:2px solid #58688c}
+#exitOk{color:#fff;background:#a8261c;border:2px solid #ffb4a0}
+.daPanel p{margin:6px 0 0;font:500 13px/1.4 system-ui,sans-serif;color:#e9e2cd}
+/* 덱 편성·게임 화면에서 타이틀로 */
+#topLine{display:flex;align-items:center;gap:8px}
+#topLine h1{flex:1 1 auto;min-width:0}
+#toTitle{flex:none;padding:2px 9px;font:700 11px/1.15 system-ui,sans-serif;border:2px solid #c9a85a;border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+#dkTitleBtn{flex:none;padding:4px 8px;font:700 11px/1.15 system-ui,sans-serif;border:2px solid #c9a85a;border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+#deck #dkTitleBtn{font:700 11px/1.15 system-ui,sans-serif;padding:4px 8px}
+/* 기존 모바일 레이아웃(h1 숨김)에서는 헤더 줄 전체를 숨겨 높이 변화 0 — 타이틀 복귀는 덱 화면 ◀ 타이틀 버튼으로 */
+@media (max-width:760px) and (orientation:portrait){#topLine{display:none}}
+@media (orientation:landscape) and (max-height:520px){#topLine{display:none}}
+
 </style></head><body>
-<h1>디펜스 아카데미</h1>
+<div id="topLine"><h1>디펜스 아카데미</h1><button type="button" id="toTitle" aria-label="타이틀 화면으로">◀ 타이틀</button></div>
 <div id="app"><div id="main"><div id="info"></div>
 <div id="cw"><div id="cvw"><canvas id="c" width="880" height="664" aria-label="전장"></canvas><div id="banner"></div><div id="synbar"></div><div id="synPop"></div><div id="zoom"><button id="zo" aria-label="축소">−</button><button id="zf" aria-label="맞춤">맞춤</button><button id="zi" aria-label="확대">+</button></div></div></div>
 </div><div id="mid"><small id="bl" title="보관한 영웅을 선택한 뒤 전장 칸을 누르면 배치">보관 (구매한 영웅이 여기에 보관돼요)</small><div id="bench"></div></div><div id="side"><div id="scroll">
@@ -307,7 +377,8 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 </div></div><div id="pick"></div>
 <div id="deck" role="dialog" aria-label="덱 편성">
  <div class="dkTop">
-  <b class="dkTitle">디펜스 아카데미 <span>v26.1</span> 덱 편성</b>
+  <button type="button" id="dkTitleBtn" aria-label="타이틀 화면으로">◀ 타이틀</button>
+  <b class="dkTitle">디펜스 아카데미 <span>v27</span> 덱 편성</b>
   <div class="dkTabs"><button type="button" class="dkTab on" data-tab="rec">① 추천 덱</button><button type="button" class="dkTab" data-tab="custom">② 커스텀 덱</button></div>
   <div id="dkStats"></div>
  </div>
@@ -342,6 +413,49 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
     <button type="button" id="dkConfirm" class="pri" disabled>확정 · 시작</button>
    </div>
   </div>
+ </div>
+</div>
+<div id="titleScreen" role="dialog" aria-modal="true" aria-label="디펜스 아카데미 메인 타이틀 화면">
+ <picture id="tsBg"><source media="(orientation: portrait)" srcset="assets/title/title_bg_port.webp"><img id="tsBgImg" src="assets/title/title_bg_land.webp" alt="" aria-hidden="true" draggable="false"></picture>
+ <div id="tsScrim" aria-hidden="true"></div>
+ <div id="tsInner">
+  <img id="tsLogo" src="assets/title/title_logo.webp" alt="디펜스 아카데미" draggable="false">
+  <nav id="tsMenu" aria-label="메인 메뉴">
+   <button type="button" class="tsBtn" id="tsStart" aria-label="게임 시작"><img src="assets/title/btn_start.webp" alt="게임 시작" draggable="false"></button>
+   <button type="button" class="tsBtn" id="tsLoad" aria-label="불러오기"><img src="assets/title/btn_load.webp" alt="불러오기" draggable="false"></button>
+   <button type="button" class="tsBtn" id="tsOptions" aria-label="옵션"><img src="assets/title/btn_options.webp" alt="옵션" draggable="false"></button>
+   <button type="button" class="tsBtn" id="tsExit" aria-label="종료"><img src="assets/title/btn_exit.webp" alt="종료" draggable="false"></button>
+  </nav>
+ </div>
+</div>
+<div id="tsToast" role="status" aria-live="polite"></div>
+<div id="optModal" class="daModal" role="dialog" aria-modal="true" aria-label="옵션">
+ <div class="daPanel">
+  <h2>옵션</h2>
+  <div class="daSec"><b>배경 시간대</b>
+   <div class="daSeg" id="optBg">
+    <button type="button" data-bg="random" aria-pressed="true">랜덤</button>
+    <button type="button" data-bg="day" aria-pressed="false">낮 고정</button>
+    <button type="button" data-bg="night" aria-pressed="false">밤 고정</button>
+   </div>
+  </div>
+  <div class="daSec"><b>소리</b>
+   <label class="daRow"><span>음소거</span><input type="checkbox" id="optMute" aria-label="음소거"></label>
+   <label class="daRow"><span>효과음</span><input type="range" id="optSfx" min="0" max="100" step="5" value="70" aria-label="효과음 볼륨"><i id="optSfxV">70</i></label>
+   <label class="daRow"><span>배경음</span><input type="range" id="optBgm" min="0" max="100" step="5" value="40" aria-label="배경음 볼륨"><i id="optBgmV">40</i></label>
+  </div>
+  <div class="daSec"><b>저장 데이터</b>
+   <button type="button" id="optReset" class="daDanger">저장 데이터 초기화</button>
+   <div id="optResetHint" class="daHint">저장된 덱과 진행 스냅샷을 지웁니다. 한 번 더 누르면 초기화됩니다.</div>
+  </div>
+  <div class="daFoot"><button type="button" id="optClose" class="daCloseBtn">닫기</button></div>
+ </div>
+</div>
+<div id="exitModal" class="daModal" role="dialog" aria-modal="true" aria-label="게임 종료 확인">
+ <div class="daPanel daSmall">
+  <h2 id="exitTitle">게임을 종료할까요?</h2>
+  <p id="exitMsg">진행 중인 저장 데이터는 유지됩니다.</p>
+  <div class="daFoot2"><button type="button" id="exitCancel">취소</button><button type="button" id="exitOk">종료</button></div>
  </div>
 </div>
 <script>
@@ -418,7 +532,7 @@ let slots=4;
 const WT=r=>r<2?{2:3,3:2,4:.25}:r<4?{2:2,3:3,4:1}:r<7?{2:1.5,3:2,4:1.5}:{2:1,3:1,4:1};
 const deal=()=>{const w=WT(round),pool=activeDeck().filter(u=>w[u.cost]>0).map(u=>({u,w:w[u.cost]})),n=buff.six?6:4;hand=[];while(hand.length<n&&pool.length){let r=Math.random()*pool.reduce((t,p)=>t+p.w,0),i=0;for(;i<pool.length-1;i++){r-=pool[i].w;if(r<=0)break}hand.push(pool.splice(i,1)[0].u)}slots=n;sel=null};
 let round,gate,buff,used,team,foes,queue,shots,phase,sel,timer,speed=1;
-function reset(){bgNow=Math.random()<.5?'낮':'밤';round=0;gate=10;buff={};used=[];team=[];bench=[];shield=0;foes=[];queue=[];shots=[];vfx=[];fxq=[];phase='set';reroll=0;gold=10;left=0;deal();plan();ui()}
+function reset(){bgNow=typeof pickBg==='function'?pickBg():(Math.random()<.5?'낮':'밤');round=0;gate=10;buff={};used=[];team=[];bench=[];shield=0;foes=[];queue=[];shots=[];vfx=[];fxq=[];phase='set';reroll=0;gold=10;left=0;deal();plan();ui()}
 const b=k=>buff[k]||0,cap=()=>10+round*2+b('cost')*2+(buff.wide?5:0),spent=()=>team.reduce((s,u)=>s+u.cost,0);
 const count=(k,v)=>new Set(team.filter(u=>u[k]==v).map(u=>u.n)).size+(k=='el'&&buff.elem==v?1:0);
 const maxHp=u=>u.hp*M[u.star-1]*(1+.15*b('hp')+((u.m||{}).hp||0));
@@ -475,7 +589,7 @@ function start(){
  if(phase=='end')return openDeck();
  if(!team.length)return;
  if(!queue.length)plan();
- team.forEach(u=>{u.m=mod(u);u.cur=maxHp(u);u.t=0;u.n3=0;u.hc=0;u.sh=0;u.shT=0;u.shUsed=0;u.mossT=0;u.bAT=u.bDT=u.bST=0;u.bAV=u.bDV=u.bSV=0;u.up=0;u.pk=0;if(u.m.roy)addSh(u,maxHp(u)*u.m.roy,4)});foes=[];timer=0;slain=false;left=25+5*round;phase='fight';sel=null;ui()
+ team.forEach(u=>{u.m=mod(u);u.cur=maxHp(u);u.t=0;u.n3=0;u.hc=0;u.sh=0;u.shT=0;u.shUsed=0;u.mossT=0;u.bAT=u.bDT=u.bST=0;u.bAV=u.bDV=u.bSV=0;u.up=0;u.pk=0;if(u.m.roy)addSh(u,maxHp(u)*u.m.roy,4)});foes=[];timer=0;slain=false;left=25+5*round;phase='fight';sel=null;ui();if(typeof saveSnap==='function')saveSnap()
 }
 const adj=(a,u)=>a!=u&&((a.row==u.row&&Math.abs(a.l-u.l)==1)||(a.l==u.l&&Math.abs(a.row-u.row)==1));
 const atkVal=u=>u.atk*M[u.star-1]*(1+.1*b('atk')+(u.m.atk||0)+(u.job=='사수'?.2*b('bow'):0)+(u.m.wild&&u.cur<=maxHp(u)*.5?u.m.wild:0)+(u.m.solo&&!team.some(a=>a.cur>0&&adj(a,u))?u.m.solo:0)+(u.bAT>0?u.bAV:0)+(u.up||0)*.02);
@@ -572,10 +686,10 @@ function step(dt){
  }
  foes=foes.filter(f=>{if(f.hp<=0){gold+=f.g;if(f.boss)slain=true;return false}if(f.y>=ROWS){if(shield>0)shield--;else gate-=f.boss?5:1;info();return false}return true});
  if(left<=0){gate-=foes.reduce((s,f)=>s+(f.boss?5:1),0)+queue.reduce((s,q)=>s+(q.k=='보스'?5:1),0);foes=[];queue=[]}
- if(gate<=0){phase='end';ui()}
+ if(gate<=0){phase='end';if(typeof clearSnap==='function')clearSnap();ui()}
  else if(!queue.length&&!foes.length){
   round++;shots=[];
-  if(round==WAVES.length){phase='end';ui()}else if(slain&&round==5)legend();else choose()
+  if(round==WAVES.length){phase='end';if(typeof clearSnap==='function')clearSnap();ui()}else if(slain&&round==5)legend();else choose()
  }
 }
 function shot(a,z,c){shots.push({a,z,c,t:.12});a.atkT=.2;const dx=(z.l-a.l-(z.y-a.y))*44,dy=(z.l-a.l+(z.y-a.y))*26,n=Math.hypot(dx,dy)||1;a.lx=dx/n*5;a.ly=dy/n*3;fxShot(a,z,dx)}
@@ -597,7 +711,7 @@ function choose(){
  const p=$('pick');p.style.display='flex';p.innerHTML='<b>'+round+'라운드 성공. 효과 하나를 고르세요</b>';
  [...CARDS].sort(()=>Math.random()-.5).slice(0,3).forEach(([n,d,k])=>{
   const btn=document.createElement('button');btn.textContent=n+': '+d;
-  btn.onclick=()=>{if(k=='gate')gate=Math.min(10,gate+3);else if(k=='reroll')reroll+=2;else buff[k]=b(k)+1;used.push(n);p.style.display='none';phase='set';deal();plan();ui()};
+  btn.onclick=()=>{if(k=='gate')gate=Math.min(10,gate+3);else if(k=='reroll')reroll+=2;else buff[k]=b(k)+1;used.push(n);p.style.display='none';phase='set';deal();plan();ui();if(typeof saveSnap==='function')saveSnap()};
   p.append(btn)})
 }
 function info(){$('info').textContent=`라운드 ${Math.min(round+1,WAVES.length)}/${WAVES.length}, 교문 ${Math.max(0,gate)}/10, 코스트 ${spent()}/${cap()}, 골드 ${Math.floor(gold)}${shield?', 결계 '+shield:''}${phase=='fight'?', 남은 시간 '+Math.max(0,Math.ceil(left))+'초':''}`}
@@ -855,7 +969,7 @@ function toggleHero(nm){if(dkSel.has(nm))dkSel.delete(nm);else{if(dkSel.size>=16
 function openDeck(){const sv=loadSavedDeck();dkSel=new Set(sv||REC_DECK);dkTab=(sv&&sv.join('|')!==REC_DECK.join('|'))?'custom':'rec';dkFilter='전체';dkSort='cost';dkOpen=true;
  const sd=$('dkSide');if(sd)sd.classList.remove('open');$('deck').classList.add('show');renderDeck()}
 function closeDeck(){dkOpen=false;$('deck').classList.remove('show')}
-function beginGame(names){const v=deckValid(names);if(!v.ok)return;setDeck(names);saveDeck(names);closeDeck();reset();fit()}
+function beginGame(names){const v=deckValid(names);if(!v.ok)return;setDeck(names);saveDeck(names);closeDeck();reset();fit();if(typeof saveSnap==='function')saveSnap()}
 function bootDeck(){const sv=loadSavedDeck();if(sv)setDeck(sv);openDeck()}
 document.querySelectorAll('.dkTab').forEach(b=>b.onclick=()=>{dkTab=b.dataset.tab;renderDeck()});
 $('dkEdit').onclick=()=>{dkTab='custom';dkSel=new Set(REC_DECK);renderDeck()};
@@ -918,5 +1032,91 @@ $('go').onclick=start;
 $('sell').onclick=sellSel;
 $('re').onclick=()=>{if(phase!='set')return;if(reroll)reroll--;else if(gold>=2)gold-=2;else return;deal();ui()};
 $('speed').onclick=()=>{speed=speed%3+1;$('speed').textContent=`속도 ${speed}배`};
-bootDeck();reset();fit();requestAnimationFrame(loop);
+
+/* ================= v27: 메인 타이틀 화면 · 옵션 · 불러오기 · 종료 ================= */
+const OPTS_KEY='da_opts_v27',SNAP_KEY='da_save_v27';
+const OPTS={bg:'random',sfx:70,bgm:40,muted:false};
+function loadOpts(){try{const o=JSON.parse(localStorage.getItem(OPTS_KEY)||'null');if(o&&typeof o==='object'){if(o.bg==='random'||o.bg==='day'||o.bg==='night')OPTS.bg=o.bg;if(typeof o.sfx==='number'&&isFinite(o.sfx))OPTS.sfx=Math.max(0,Math.min(100,o.sfx|0));if(typeof o.bgm==='number'&&isFinite(o.bgm))OPTS.bgm=Math.max(0,Math.min(100,o.bgm|0));OPTS.muted=!!o.muted}}catch(e){}}
+function saveOpts(){try{localStorage.setItem(OPTS_KEY,JSON.stringify(OPTS))}catch(e){}}
+function pickBg(){return OPTS.bg==='day'?'낮':OPTS.bg==='night'?'밤':(Math.random()<.5?'낮':'밤')}
+
+/* ---- 미니 WebAudio 사운드 (효과음·배경음) ---- */
+let AC=null,sfxG=null,bgmG=null,bgmTimer=null,bgmStep=0;
+const BGM_NOTES=[262,330,392,523,392,330,294,392,440,392,330,294];
+function applyVol(){if(!AC)return;const m=OPTS.muted?0:1;try{sfxG.gain.value=Math.pow(OPTS.sfx/100,1.5)*.5*m;bgmG.gain.value=Math.pow(OPTS.bgm/100,1.5)*.26*m}catch(e){}}
+function audioCtx(){if(AC)return AC;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();sfxG=AC.createGain();bgmG=AC.createGain();sfxG.connect(AC.destination);bgmG.connect(AC.destination);applyVol()}catch(e){AC=null}return AC}
+function bgmTick(){try{if(!AC||AC.state!=='running')return;if(OPTS.muted||OPTS.bgm<=0)return;const c=AC,t=c.currentTime,f=BGM_NOTES[bgmStep%BGM_NOTES.length];bgmStep++;
+ const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.06);g.gain.exponentialRampToValueAtTime(.001,t+1.05);o.connect(g);g.connect(bgmG);o.start(t);o.stop(t+1.1);
+ if(bgmStep%4===0){const o2=c.createOscillator(),g2=c.createGain();o2.type='sine';o2.frequency.value=f/2;g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.7,t+.08);g2.gain.exponentialRampToValueAtTime(.001,t+1.5);o2.connect(g2);g2.connect(bgmG);o2.start(t);o2.stop(t+1.6)}}catch(e){}}
+function bgmEnsure(){if(!bgmTimer)bgmTimer=setInterval(bgmTick,1150)}
+function sfx(kind){if(OPTS.muted||OPTS.sfx<=0)return;try{const c=audioCtx();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});bgmEnsure();
+ const t=c.currentTime;const tone=(f,d,ty,v,at)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty||'square';o.frequency.setValueAtTime(f,t+(at||0));g.gain.setValueAtTime(0,t+(at||0));g.gain.linearRampToValueAtTime(v||.4,t+(at||0)+.01);g.gain.exponentialRampToValueAtTime(.0008,t+(at||0)+d);o.connect(g);g.connect(sfxG);o.start(t+(at||0));o.stop(t+(at||0)+d+.02)};
+ if(kind==='click')tone(660,.07,'square',.32);
+ else if(kind==='start'){tone(523,.12,'square',.36);tone(659,.12,'square',.36,.1);tone(784,.22,'square',.4,.2)}
+ else if(kind==='round'){tone(392,.12,'triangle',.42);tone(523,.18,'triangle',.42,.1)}
+ else if(kind==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,.22,'square',.38,i*.12))}
+ else if(kind==='lose'){[392,330,262].forEach((f,i)=>tone(f,.26,'triangle',.42,i*.16))}
+ }catch(e){}}
+
+/* ---- 타이틀 표시/숨김 · 토스트 ---- */
+function showTitle(){const t=$('titleScreen');if(!t)return;t.classList.add('show');document.documentElement.classList.add('title-open')}
+function hideTitle(){const t=$('titleScreen');if(!t)return;t.classList.remove('show');document.documentElement.classList.remove('title-open')}
+let tsToastT=null;
+function toast(msg){const el=$('tsToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(tsToastT);tsToastT=setTimeout(()=>el.classList.remove('show'),2800)}
+
+/* ---- 진행 스냅샷 (da_save_v27) ---- */
+function loadSnap(){try{const s=JSON.parse(localStorage.getItem(SNAP_KEY)||'null');if(s&&s.v===27&&Array.isArray(s.deck))return s}catch(e){}return null}
+function saveSnap(){try{if(phase==='end')return;localStorage.setItem(SNAP_KEY,JSON.stringify({v:27,deck:deckNames.slice(),round,gate,gold:Math.floor(gold),buff,shield,reroll,used,ts:Date.now()}))}catch(e){}}
+function clearSnap(){try{localStorage.removeItem(SNAP_KEY)}catch(e){}}
+function resumeSnap(s){setDeck(s.deck.slice());closeDeck();reset();round=Math.max(0,Math.min(WAVES.length-1,s.round|0));gate=Math.max(1,Math.min(10,s.gate|0));gold=Math.max(0,s.gold|0);buff=(s.buff&&typeof s.buff==='object')?s.buff:{};shield=s.shield|0;reroll=s.reroll|0;used=Array.isArray(s.used)?s.used:[];team=[];bench=[];hand=[];foes=[];queue=[];shots=[];vfx=[];fxq=[];phase='set';sel=null;plan();deal();ui();fit()}
+
+/* ---- 타이틀 메뉴 버튼 ---- */
+function titleStart(){sfx('start');hideTitle();openDeck()}
+function titleLoad(){
+ const sn=loadSnap(),sv=loadSavedDeck();
+ if(sn&&deckValid(sn.deck).ok&&(sn.round|0)>=1){resumeSnap(sn);hideTitle();sfx('round');toast(`라운드 ${round+1}부터 이어서 불러왔어요`);return}
+ if(sn&&deckValid(sn.deck).ok){saveDeck(sn.deck);hideTitle();openDeck();sfx('round');toast('최근 덱을 불러왔어요');return}
+ if(sv){hideTitle();openDeck();sfx('round');toast('저장된 덱을 불러왔어요');return}
+ sfx('lose');toast('저장된 데이터가 아직 없어요');
+}
+function titleExit(){sfx('click');$('exitTitle').textContent='게임을 종료할까요?';$('exitMsg').textContent='진행 중인 저장 데이터는 유지됩니다.';$('exitOk').style.display='';$('exitModal').classList.add('show')}
+function closeExit(){$('exitModal').classList.remove('show')}
+
+/* ---- 옵션 ---- */
+let optResetStep=false,optResetT=null;
+function optResetArm(on){optResetStep=!!on;const b=$('optReset');if(!b)return;b.classList.toggle('arm',optResetStep);b.textContent=optResetStep?'한 번 더 누르면 초기화됩니다':'저장 데이터 초기화';if(!optResetStep)clearTimeout(optResetT)}
+function syncOptsUI(){
+ document.querySelectorAll('#optBg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bg===OPTS.bg)));
+ $('optMute').checked=OPTS.muted;$('optSfx').value=OPTS.sfx;$('optSfxV').textContent=OPTS.sfx;$('optBgm').value=OPTS.bgm;$('optBgmV').textContent=OPTS.bgm;optResetArm(false);
+}
+function openOpts(){syncOptsUI();$('optModal').classList.add('show')}
+function closeOpts(){$('optModal').classList.remove('show')}
+function applyBgOpt(){if(OPTS.bg==='day')bgNow='낮';else if(OPTS.bg==='night')bgNow='밤';else bgNow=Math.random()<.5?'낮':'밤';if(typeof info==='function')info()}
+
+function wireTitleUI(){
+ $('tsStart').onclick=titleStart;
+ $('tsLoad').onclick=()=>{sfx('click');titleLoad()};
+ $('tsOptions').onclick=()=>{sfx('click');openOpts()};
+ $('tsExit').onclick=titleExit;
+ document.querySelectorAll('#optBg button').forEach(b=>b.onclick=()=>{OPTS.bg=b.dataset.bg;saveOpts();syncOptsUI();applyBgOpt();sfx('click')});
+ $('optMute').onchange=()=>{OPTS.muted=$('optMute').checked;applyVol();saveOpts();sfx('click')};
+ $('optSfx').oninput=()=>{OPTS.sfx=+$('optSfx').value;$('optSfxV').textContent=OPTS.sfx;applyVol();saveOpts()};
+ $('optSfx').onchange=()=>{sfx('click')};
+ $('optBgm').oninput=()=>{OPTS.bgm=+$('optBgm').value;$('optBgmV').textContent=OPTS.bgm;applyVol();saveOpts()};
+ $('optClose').onclick=()=>{sfx('click');closeOpts()};
+ $('optReset').onclick=()=>{sfx('click');if(!optResetStep){optResetArm(true);optResetT=setTimeout(()=>optResetArm(false),5000);return}
+  try{localStorage.removeItem(SNAP_KEY);localStorage.removeItem('da_deck_v26');localStorage.removeItem(OPTS_KEY)}catch(e){}
+  optResetArm(false);toast('저장 데이터를 초기화했어요')};
+ $('optModal').addEventListener('click',e=>{if(e.target===$('optModal'))closeOpts()});
+ $('exitCancel').onclick=()=>{sfx('click');closeExit()};
+ $('exitOk').onclick=()=>{sfx('click');let closed=false;try{window.close();closed=!!window.closed}catch(e){}
+  if(closed){closeExit()}else{$('exitTitle').textContent='종료 요청';$('exitMsg').textContent='브라우저 탭을 닫아 주세요';$('exitOk').style.display='none';toast('브라우저 탭을 닫아 주세요')}};
+ $('exitModal').addEventListener('click',e=>{if(e.target===$('exitModal'))closeExit()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('optModal').classList.contains('show'))closeOpts();else if($('exitModal').classList.contains('show'))closeExit()}});
+ $('dkTitleBtn').onclick=()=>{sfx('click');closeDeck();showTitle()};
+ $('toTitle').onclick=()=>{sfx('click');showTitle()};
+}
+wireTitleUI();
+
+loadOpts();reset();fit();showTitle();requestAnimationFrame(loop);
 </script></body></html>
