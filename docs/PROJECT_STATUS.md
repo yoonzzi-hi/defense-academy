@@ -2,7 +2,7 @@
 
 > **제미나이 · 지피티 · 클로드 공용 마스터 문서 (3사 AI 공용 허브)**
 > 이 문서 하나만 먼저 읽으면 현재 버전·확보 에셋·남은 할 일·핵심 규칙이 전부 파악됩니다.
-> 마지막 갱신: **2026-12-26 15:06 KST** · 갱신자: 클로드
+> 마지막 갱신: **2026-12-26 18:05 KST** · 갱신자: 피클(v34 — 클로드 v33 위에 v32 작업물 병합·배포)
 >
 > **이 문서의 사본 2곳 (같은 내용):**
 > - Google Drive 공용 허브 루트: `디펜스 아카데미 허브 / 00_PROJECT_STATUS.md`
@@ -15,12 +15,12 @@
 | 항목 | 내용 |
 |---|---|
 | 프로젝트 | **디펜스 아카데미** — 7레인 × 10행 등각 타워/카드 디펜스 게임 (40명 영웅, 4기숙사) |
-| 현재 라이브 배포 | **v33 영웅 스킬·방어력·상태이상·시너지 22종 개편** — https://yoonzzi-hi.github.io/defense-academy/?v=33 |
-| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `c75f5fe` (GitHub Pages, branch `main`) |
+| 현재 라이브 배포 | **v34 = v33(영웅 스킬·방어력·상태이상·시너지 22종) + v32 병합 (무한모드·일반 병종 4종·1-2 출격 스토리 직행·44장 순차 해금)** — https://yoonzzi-hi.github.io/defense-academy/?v=34 |
+| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `421d6d0` (v34, GitHub Pages branch `main`) · 직전 `c75f5fe`(v33) |
 | 공용 허브 (Drive) | **디펜스 아카데미 허브** — https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89 |
 | 공용 허브 (GitHub 미러) | https://github.com/yoonzzi-hi/defense-academy/tree/main/docs |
-| 최근 완료 작업 | **v33 영웅 스킬·방어력·상태이상·시너지 22종 개편 (2026-12-26 15:06)** — 상세는 2-11 · v31 스토리·튜토리얼은 그대로 유지 (2-10) |
-| 다음 단계 (미착수) | 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작 및 통합(4장 「생명을 삼키는 숲」) · 2장 자연 난이도(실플레이) 튜닝 · **안드로이드 실기기에서 v31 스토리 자동 진행 템포·튜토리얼 말풍선 가독성·v30 라이브 타이틀 프레임 체감 확인** |
+| 최근 완료 작업 | **v34 v33+v32 병합 배포 (2026-12-26 18:00, `421d6d0`)** — 무한모드 버튼·무한 웨이브 44장 전면 해금 · 일반 병종 4종(불검병·물창병·땅방패병·바람궁병) · 튜토리얼→각성→1-2 출격 스토리→1-2 전투 직행 · 44장 순차 해금 — 상세는 2-12 · v33(2-11)·v31(2-10) 그대로 유지 |
+| 다음 단계 (미착수) | 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작 및 통합(4장 「생명을 삼키는 숲」) · 2장 자연 난이도(실플레이) 튜닝 · **안드로이드 실기기에서 v34 무한모드 버튼 터치감·1-2 출격 스토리 자동 템포·일반 병종 4종 가독성 확인** · 2-11에 적힌 v33 남은 버그 4건(불러오기 배치 소실·바르가스 교문 통과·`pcTitle` id 중복·타이틀 중 전투 시간) |
 
 ---
 
@@ -51,7 +51,7 @@
 | `docs/episode_and_evil_lore.md` | 에피소드·악신 기획안 (ChatGPT 원문 정리) |
 | `docs/claude_episode_evil_prompts.md` | 에피소드 배경·악신 프롬프트 (Claude 원문) |
 | `docs/claude_motion_and_deck_plan.md` | 16장 덱 편성 설계 · 평타 모션/VFX 규격 · 프롬프트 |
-| `docs/sheets/` | 경량 JPEG(각 1 MB 이하) 검수 시트 15장: `heroes40_master_sheet.jpg` · `synergy_icons_22_check.jpg` · `all40_attack_motion_sheet_p1.jpg` · `all40_attack_motion_sheet_p2.jpg` · `evils_concepts_sheet.jpg` · `evils_sprites_sheet_v2.jpg` · `nibelis_v1_vs_v2_compare.jpg` · `episode_01_academy_entrance.jpg` · `ch2_southern_front_overview.jpg` · `ch2_maps_grid_check.jpg` · `title_live_412x915.jpg` · `title_live_915x412.jpg` · `title_mockup_concept.jpg` · `v31_story_storyboard_sheet.jpg` · `v31_tutorial_steps_sheet.jpg` |
+| `docs/sheets/` | 경량 JPEG(각 1 MB 이하) 검수 시트 18장: `heroes40_master_sheet.jpg` · `synergy_icons_22_check.jpg` · `all40_attack_motion_sheet_p1.jpg` · `all40_attack_motion_sheet_p2.jpg` · `evils_concepts_sheet.jpg` · `evils_sprites_sheet_v2.jpg` · `nibelis_v1_vs_v2_compare.jpg` · `episode_01_academy_entrance.jpg` · `ch2_southern_front_overview.jpg` · `ch2_maps_grid_check.jpg` · `title_live_412x915.jpg` · `title_live_915x412.jpg` · `title_mockup_concept.jpg` · `v31_story_storyboard_sheet.jpg` · `v31_tutorial_steps_sheet.jpg` · `v34_basic_units_sheet.jpg` · `v34_title_endless_sheet.jpg` · `v34_flow_and_unlock_sheet.jpg` |
 
 ---
 
@@ -225,6 +225,28 @@
 - **전용 그림 필요**: 고룡(지금은 코드로 그린 임시 그림), 상태이상 적 3종(기존 그림에 색만 입힘)
 - **남은 버그**: 불러오기 시 배치 영웅·벤치 소실 · 바르가스가 교문을 통과해도 클리어 · 엔딩 `타이틀로` 버튼(`pcTitle` id 중복) · 타이틀을 열어도 전투 시간 진행
 
+---
+
+### 2-12. v34 v33+v32 병합 — 무한모드 · 일반 병종 4종 · 1-2 출격 스토리 직행 · 44장 순차 해금 (2026-12-26 18:00, 커밋 `421d6d0`)
+- 라이브: https://yoonzzi-hi.github.io/defense-academy/?v=34 · 로컬 산출물: `downloads/defense-academy/v29-v32-endless-unlock-soldiers/` (`v34_notes.md` · `work/verify_v34.py` · `work/live_check_v34.py` · `verify_shots/v34_*.png`)
+- **병합 경위**: v32 작업물(사용자 요청 `#18204`)은 v31 `index.html` 위에 만들어져 있었는데, 그 사이 저장소에는 클로드의 **v33(`c75f5fe`)**이 먼저 배포됨 → 사용자 확정에 따라 **v33 위에 v32 기능을 병합해 v34로 배포**(v33 기능 100% 보존, 사용자 지시).
+- **v33 보존**: `data/hero_kits.js` **파일 불변**(sha256 `0de51016…`, 40명 키트) · 성장 유형 5종 · 40명 마나(초당 8)/액티브 스킬 · 방어력 `defMul`/`ENEMY_DEF` · 상태이상 적 3종(`STATUS_FOES`) · 시너지 22종(속성 4·직업 6·특성 12) GDD 개편 · v33의 루크/테오/잭/피코 등 공격 수식·`start()` 초기화(`mp`·`dev`·`ccT`)·`comboTick` 그대로 (병합 시 v33에서 바뀐 앵커 4곳만 재적응: trait 표·웨이브 클리어 블록·dmg 수식·`dcardEl`).
+- **새 데이터 `data/basic_kits.js`** (hero_kits.js 다음에 로드, `Object.assign(KITS,…)`): 일반 병종 4종 키트 — `불검병`(일반형, 마나 70, def 10, 불꽃 검격: 앞 1명 200%+화상 2초) · `물창병`(70/12, 밀물 찌르기: 같은 열 뒤쪽 3타일 180%) · `땅방패병`(80/16, 철벽 방패: 본인 최대체력 15% 보호막 4초) · `바람궁병`(60/5, 연속 사격: 앞 1명 160% 2회). KITS 총 **44개**(영웅 40 + 일반병 4). 수치는 v33 임시값 규칙을 따름.
+- **일반 병종 4종 (1코스트 · 속성별 기본 아카데미 병사 — 생성 출처: Gemini(Nano Banana 3) 브라우저 생성)**: `불검병`(불·전사·HP 180/ATK 18/SPD 1.0/RNG 1.2 · 불꽃 검격: 3타 125%+화상 2초 8%/초) · `물창병`(물·수호자·210/15/1.1/1.4 · 밀물 찌르기: 3타 시 사거리 안 다른 적 60%) · `땅방패병`(땅·수호자·260/10/1.2/1.1 · 철벽 방패: 피격 3회마다 2초 받는 피해 -15%, `tb(D,.15,2)`) · `바람궁병`(바람·사수·130/17/0.9/2.6 · 연속 사격: 4타 2연사 각 55%)
+  - 아틀라스 `assets/units_basic/basic_units_atlas.webp`(448×224, 4열×2행 112px 셀 — 0행 SW 앞모습/카드, 1행 NE 뒷모습/전장, lossless 69,826B) · 512 원본 `basic_units/{bul,mul,ttang,baram}_{sw,ne}_512.png` · 원본 `basic_units/raw/*_sheet_raw.png`(2048×2048, 제미나이) → 마젠타 `#FF00FF` 역혼합 키잉(unmixing+despill, 잔상 **0px** 실측, 8셀 전부) · 우하단 ✦ 워터마크 제거 · 기존 `heroes40_game_atlas_v2.webp`·`atk_NE_atlas.webp`·`vfx_atlas_AB.webp` 불변 · `이미지 생성은 images CLI가 아니라 브라우저 Gemini(Nano Banana 3) 사용`(사용자 지시 `#18246`; 로컬 CLI 생성본은 `work/deprecated_local_gen/`에 격리, 미사용)
+  - `일반병` 시너지: 2명 HP +15%·ATK +10% / 4명 HP +30%·ATK +25% (`SYN.trait.일반병`) — v33 속성/직업 시너지와 합산(예: 불검병 5인 편성 시 불 2 공격력 +15%·전사 2 관통 +10%·일반병 4 HP +30%·ATK +25% → `mod(불검병).atk=0.40, pierce=0.10, hp=0.30`). 시너지 아이콘은 CSS 배지(`.ic.ic-basic`) · 상점 카드(1코스트 표기·잘림 0)·구매·배치·합성(★→★★→★★★)·공격(기울기 모션 + 4속성 VFX: slash_arc/ground_shockwave/arrow_projectile) 전부 동작.
+  - 코스트 1 가중치 상점 확률표(`WT`에 1코 추가) · 덱 편성 합계에 1코 표시(1코 x · 2코 x · 3코 x · 4코 x) · 44장(영웅 40 + 일반병 4) 로스터.
+- **메인화면(타이틀) `무한모드` 버튼**: 기존 `title_ui_land/port.webp` 불변 + 별도 오버레이 레이어 `assets/title_v30/title_ui_endless_land.webp`(1280×720)·`title_ui_endless_port.webp`(756×1344) — 기존 '불러오기' 프레임(흑철 금속+금빛 모서리 리벳) 복제·'무한모드' 텍스트는 Noto Serif CJK KR 금빛 그라데이션. `게임 시작` 위 5버튼 스택(간격 10px), 기존 레이어와 알파 겹침 **0px** · 4뷰포트(1280×720·915×412·412×915·360×740) 비겹침·클리핑 0·히트박스 오차 ≤0.02px(`#tsEndless` data-box 512,390,767,436 / `#tsEndlessPort` 196,857,561,923, elementFromPoint 5/5) · v30 라이브 타이틀 엔진 100% 유지.
+- **무한모드**: 타이틀 → 즉시 덱 편성(∞ 무한모드 배지 + 최고 기록 `da_endless_best_v32`) → **44장 전면 해금**(추천/커스텀 16덱, 일반병 4종 포함 가능) → 라운드 0부터, 10라운드 이후 절차 웨이브(HP×(1.5+0.3r)·D×(1+0.12r), 5라운드마다 보스/바르가스 교대), 교문 함락 시 종료 모달 + 최고 라운드 저장(`#endlessEnd`, 다시 도전/타이틀) · `MODE='story'|'endless'`로 스토리 해금·세이브(`da_save_v28`)와 완전 분리(무한모드에선 스냅샷 저장 안 함). `verify_v34` 실측: 10라운드 클리어 → 라운드 11 진입, 14라운드 보스·19라운드 바르가스, 12웨이브에서 교문 함락 → `da_endless_best_v32='12'` 신기록 배너.
+- **튜토리얼 → 1-2 출격 스토리 → 1-2 전투 직행**: 타이틀[게임 시작] → 0장 자동 4컷 → 제1장 카드 → 1-1 스토리 자동 17줄 → 실전 튜토리얼(루크+레온) → 지휘관 각성 6줄 → **`#ch1PostCut` 1-2 출격 스토리**(5줄: 발터(교직원·가칭) → 루크 → 내레이션 → 안내 자막 "※ 스토리를 진행할수록 새로운 영웅 동료가 합류합니다. (우측 상단 편성으로 언제든 교체 가능)" · 자동 진행 또는 우상단 `건너뛰기 ▶|`) → **곧바로 1-2 전투 화면**(덱 화면 안 거침, 해금 10장 자동 풀·라운드 1 준비 상태) · 전투 중 언제든 상단 `편성` 버튼(`#rosterBtn`, 대기 중 활성)으로 동료 확인·교체.
+  - 신규 일러스트 `assets/ch1_intro/ch1_05_first_mission.webp`(1280×720 q82 166,902B; 루트 PNG 1,594,971B) — **Gemini(Nano Banana 3) 16:9 생성**, 아카데미 훈련장 안뜰 아침, 루크·동기들(라비/모아/다몬/루안)+일반 병사 4종 정렬, 글자·워터마크 0(우하단 ✦은 `cv2.seamlessClone`로 제거, 잔여 밝은 별 픽셀 0).
+- **스토리 순차 해금(44장, `da_unlock_v32`)**: 초기 10장(루크·라비·레온·모아·다몬·루안 + 불검병·물창병·땅방패병·바람궁병) → `1-2` +3(이그젤·포롱·모스=13) → `1-3` +3(브란·유나·엘라=16) → `1-4` +4(아일라·레인·루루·제트=20) → `1-5` +3(셀린·세아·리에=23) → `2-1` +3(잭·리아·시온=26) → `2-2` +3(피아·톨리·키오=29) → `2-3` +4(노아·니아·베른·카이=33) → `2-4` +4(루비·네리스·피코·아르=37) → 3~5장 예정 7명(니코·테오·미오 / 하린·미레아·세린 / 로웬)은 프롤로그 내 잠금 유지. 클리어 시 **🎉 새 동료 합류!** 모달(`#unlockModal`) · 잠금 카드는 어둡게+🔒+조건 배지(탭 시 조건 토스트만) · 상점 풀은 해금분만(해금 ≤15장이면 해금 전원 자동 편성, 16장 이상이면 자동 16덱/저장 덱, **미해금 노출 0건** — deal 150회 실측) · CH.2 바로 체험은 23장 해금 상태(1-2~1-5 클리어 반영) · 옵션 `저장 데이터 초기화` 시 `da_unlock_v32`·`da_endless_best_v32`도 삭제. 세이브 키 호환: `da_unlock_v32`, `da_endless_best_v32`, `da_ch1_intro_seen_v31`, `da_save_v28`, `da_ch0_seen_v29` 유지.
+- **버전 라벨 v34**: `<title>디펜스 아카데미 (프로토타입 v34)</title>` · description/og/twitter 3곳 · `og-preview.jpg?v=34` · 덱 화면 `v34` · `data/hero_kits.js?v=34` + `data/basic_kits.js?v=34`.
+- **검증**: `work/verify_v34.py` → **98/98 PASS** (`verify_v34_results.json`; 기존 v32 93항목 + v33 회귀 5항목 — KITS 44(40+4)·성장/방어/마나/스킬, 루크 액티브 발동(`casts=1`,`mp=0`)+방어력 피해식 `100×100/(100+22)`, 2장 웨이브5 '불씨 낙서' 스폰·상태이상·무오류, 일반병 방어력 `100×100/(100+16)`, 콘솔 0·404 0) · 4단계 실행(static,regress 25 · title,endless 46 · skips,unlock 46 · story 29).
+- **라이브 검증**: `work/live_check_v34.py` → **26/26 PASS** (`live_check_v34_results.json`) — `?v=34` HTTP 200·로컬과 sha256 일치(`e161827e…`)·Pages build `built`(421d6d0)·에셋 24종 200 + `data/hero_kits.js`·`data/basic_kits.js` 200·sha 일치 · 라이브 타이틀 5버튼·KITS 44 · 무한모드 44장→라운드 10+→기록 12 · 스토리 스킵→1-2 출격 스토리→1-2 전투(10장 풀)→해금 배너(13장) · 412×915·360×740·915×412 타이틀+무한모드 탭 · 콘솔 0·404 0.
+- **검수 시트**: `basic_units_sheet.png`(1920×1830 — 일반 병종 4종 SW/NE 512 확대·스탯·고유 능력·아틀라스 2×·전장/전투 캡처) · `v34_title_endless_sheet.png`(1920×1076 — 4뷰포트 타이틀+버튼 확대) · `v34_flow_and_unlock_sheet.png`(1920×1546 — 각성→1-2 출격 스토리→1-2 전투 직행·잠금/해금 동료·해금 배너·프롤로그 엔딩·무한모드) → GitHub `docs/sheets/v34_*.jpg` 미러(505KB·337KB·687KB) · `verify_shots/v34_*.png`(22장) · 라이브 `v34_live_*.png`(9장).
+- **한계**: 안드로이드 실기기 미확인(헤드리스 Chromium 4뷰포트) — 무한모드 버튼 터치 크기·1-2 출격 스토리 자동 템포·일반 병종 스프라이트 112px 가독성은 실기기 확인 필요 · 일반 병종 4종의 키트 수치(마나 60~80, def 5~16, 액티브)는 v33 임시값 규칙에 따른 초안 · 2-11에 적힌 v33의 남은 버그 4건은 이번 병합에서 손대지 않음 · 3장 이후 스토리·해금은 미구현(예정 7명 잠금 유지).
+
 ## 3. 2장 에셋 제작 완료 기록 — 제미나이(Gemini)가 마무리한 5장 (2026-12-25, 8/8 완성)
 
 **순서: 2-2 맵 → 2-3 컨셉 → 2-3 맵 → 2-4 컨셉 → 2-4 맵** — 전부 완료 (Gemini Nano Banana 3, 1회씩 성공)
@@ -285,6 +307,7 @@
 | 2026-12-26 08:00~08:45 | **v30** | **움직이는 메인화면(라이브 타이틀) 배포 (`3d2a7c1`)** — 시안 B Canvas 오버레이 업그레이드 · 배경/UI 분리 `assets/title_v30`(가로·세로 클린 배경+투명 UI) · 군세 68/42 · 27~33px/s · pre-warm 연속 루프 · 4속성 탄막→사망 소멸/다리·절벽 추락 · 추가 영상 0MB · 검증 85/85 PASS · 10초 프리뷰 MP4·시트 |
 | 2026-12-26 13:05~14:05 | **v31** | **0장~1-1 스토리·실전 튜토리얼 연동 배포 (`6cdb649`)** — 0장 자동 진행(진행 바) → 제1장 카드(폰트 통일) → 1-1 스토리(루크 발견·교직원 발터(가칭) 제안·속성석 흑↔백 폭주, `assets/ch1_intro` 4장, 17줄 자동) → 실제 UI 위 실전 튜토리얼 4단계(카드 구입→배치→흑백 미니언→불+전사 시너지 발동·격퇴) → 지휘관 각성 → 덱(1-2부터) · `da_ch1_intro_seen_v31` · 검증 90/90 + 라이브 30/30 PASS · v30 라이브 타이틀·v29·v28 회귀 100% |
 | 2026-12-26 15:06 | **v33** | **영웅 스킬·방어력·상태이상·시너지 개편 배포 (`c75f5fe`)** — 상세 2-11 (v32는 미배포 작업본) |
+| 2026-12-26 16:30~18:05 | **v34** | **v33+v32 병합 배포 (`421d6d0`)** — 무한모드 버튼·무한 웨이브(44장 전면 해금)·일반 병종 4종(제미나이 나노 바나나 3)·튜토리얼→각성→1-2 출격 스토리(`ch1_05_first_mission`)→1-2 전투 직행·44장 순차 해금 · 검증 98/98 · 라이브 26/26 — 상세 2-12 |
 
 ---
 
