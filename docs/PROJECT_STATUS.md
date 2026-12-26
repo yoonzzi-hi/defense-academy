@@ -2,7 +2,7 @@
 
 > **제미나이 · 지피티 · 클로드 공용 마스터 문서 (3사 AI 공용 허브)**
 > 이 문서 하나만 먼저 읽으면 현재 버전·확보 에셋·남은 할 일·핵심 규칙이 전부 파악됩니다.
-> 마지막 갱신: **2026-12-26 08:45 KST** · 갱신자: 피클
+> 마지막 갱신: **2026-12-26 13:58 KST** · 갱신자: 피클
 >
 > **이 문서의 사본 2곳 (같은 내용):**
 > - Google Drive 공용 허브 루트: `디펜스 아카데미 허브 / 00_PROJECT_STATUS.md`
@@ -15,12 +15,12 @@
 | 항목 | 내용 |
 |---|---|
 | 프로젝트 | **디펜스 아카데미** — 7레인 × 10행 등각 타워/카드 디펜스 게임 (40명 영웅, 4기숙사) |
-| 현재 라이브 배포 | **v30 움직이는 메인화면(실시간 Canvas 라이브 타이틀)** — https://yoonzzi-hi.github.io/defense-academy/?v=30 |
-| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `3d2a7c1` (GitHub Pages, branch `main`) |
+| 현재 라이브 배포 | **v31 0장~1-1 스토리·실전 튜토리얼 연동** — https://yoonzzi-hi.github.io/defense-academy/?v=31 |
+| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `6cdb649` (GitHub Pages, branch `main`) |
 | 공용 허브 (Drive) | **디펜스 아카데미 허브** — https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89 |
 | 공용 허브 (GitHub 미러) | https://github.com/yoonzzi-hi/defense-academy/tree/main/docs |
-| 최근 완료 작업 | **v30 움직이는 메인화면 제작·배포 (2026-12-26 08:40)** — 시안 B(실시간 HTML5 Canvas 오버레이) 업그레이드 · 배경/UI 분리 `assets/title_v30/`(가로+세로 클린 배경·투명 UI 레이어) · 군세 68(가로)/42(세로) · 27~33px/s 저속 행군 · pre-warm 연속 루프 · 4속성 탄막 → 사망 소멸/아치 다리·협곡 절벽 추락 · 추가 영상 0MB · v29 기능 100% 유지 |
-| 다음 단계 (미착수) | 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작 및 통합(4장 「생명을 삼키는 숲」) · 2장 자연 난이도(실플레이) 튜닝 · **안드로이드 실기기에서 v30 라이브 타이틀 프레임·발열 체감 확인** |
+| 최근 완료 작업 | **v31 0장~1-1 스토리·실전 튜토리얼 연동 제작·배포 (2026-12-26 13:50)** — 0장 자동 진행(하단 진행 바) → 제1장 카드(폰트 통일) → 1-1 스토리(루크 발견·교직원 발터(가칭) 제안·속성석 흑↔백 폭주, 4장면 일러스트 4장 · 17줄 자동) → **실제 UI 위 실전 튜토리얼 4단계**(카드 구입→전장 배치→흑백 미니언→불 2 +15%·전사 2 +10% 시너지 발동·격퇴) → 지휘관 각성 → 덱(1-2부터) · `assets/ch1_intro/` 4장 · 검증 90/90 + 라이브 30/30 PASS · v30 라이브 타이틀·v29·v28 기능 100% 유지 |
+| 다음 단계 (미착수) | 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작 및 통합(4장 「생명을 삼키는 숲」) · 2장 자연 난이도(실플레이) 튜닝 · **안드로이드 실기기에서 v31 스토리 자동 진행 템포·튜토리얼 말풍선 가독성·v30 라이브 타이틀 프레임 체감 확인** |
 
 ---
 
@@ -51,7 +51,7 @@
 | `docs/episode_and_evil_lore.md` | 에피소드·악신 기획안 (ChatGPT 원문 정리) |
 | `docs/claude_episode_evil_prompts.md` | 에피소드 배경·악신 프롬프트 (Claude 원문) |
 | `docs/claude_motion_and_deck_plan.md` | 16장 덱 편성 설계 · 평타 모션/VFX 규격 · 프롬프트 |
-| `docs/sheets/` | 경량 JPEG(각 1 MB 이하) 검수 시트 13장: `heroes40_master_sheet.jpg` · `synergy_icons_22_check.jpg` · `all40_attack_motion_sheet_p1.jpg` · `all40_attack_motion_sheet_p2.jpg` · `evils_concepts_sheet.jpg` · `evils_sprites_sheet_v2.jpg` · `nibelis_v1_vs_v2_compare.jpg` · `episode_01_academy_entrance.jpg` · `ch2_southern_front_overview.jpg` · `ch2_maps_grid_check.jpg` · `title_live_412x915.jpg` · `title_live_915x412.jpg` · `title_mockup_concept.jpg` |
+| `docs/sheets/` | 경량 JPEG(각 1 MB 이하) 검수 시트 15장: `heroes40_master_sheet.jpg` · `synergy_icons_22_check.jpg` · `all40_attack_motion_sheet_p1.jpg` · `all40_attack_motion_sheet_p2.jpg` · `evils_concepts_sheet.jpg` · `evils_sprites_sheet_v2.jpg` · `nibelis_v1_vs_v2_compare.jpg` · `episode_01_academy_entrance.jpg` · `ch2_southern_front_overview.jpg` · `ch2_maps_grid_check.jpg` · `title_live_412x915.jpg` · `title_live_915x412.jpg` · `title_mockup_concept.jpg` · `v31_story_storyboard_sheet.jpg` · `v31_tutorial_steps_sheet.jpg` |
 
 ---
 
@@ -193,6 +193,27 @@
 - **프리뷰 영상·시트**: `v30_live_title_land_10s.mp4` (1280×720·24fps·10.0s·H.264 faststart·1.52MB) · `v30_live_title_port_10s.mp4` (412×916·24fps·10.0s·0.71MB) · `v30_verify_sheet.png` (초기·명중+추락 확대·10초 뒤·세로 + 실측 수치) · 캡처 `verify_shots/v30_1280x720.png`·`v30_915x412.png`·`v30_412x915.png`·`v30_360x740.png`·`v30_reduced_motion_1280x720.png`
 - **한계**: 안드로이드 실기기 미확인(헤드리스 Chromium 4뷰포트만) — 실기기 프레임·발열 체감은 사용자 확인 필요 · 세로는 계단 지그재그가 길어 완주 39.1초(속도는 가로와 동일 27~33px/s) · 세로 추락 일부는 '게임 시작' 버튼 뒤로 지나가며 사라짐
 
+### 2-10. v31 0장~1-1 스토리·실전 튜토리얼 연동 — 게임 반영·배포 완료 ✅ (2026-12-26, 커밋 `6cdb649`)
+- 라이브: https://yoonzzi-hi.github.io/defense-academy/?v=31 · 로컬: `downloads/defense-academy/v28-v31-ch1-intro-tutorial/`
+- 사용자 요청(`#18144`): "게임 시작을 누르면 프롤로그가 자동으로 플레이되고 프롤로그 이후 자동으로 스토리가 진행됐으면해(오른쪽 상단에 스킵버튼) 1장 스토리가 시작되면 기억을 잃은 플레이어를 주인공 일행 중 루크가 발견하고 학교로 데려오고 … 교직원 중 악신 추종자가 입학을 제안 … 속성석 판정에서 검정·흰색이 반복 반응하며 폭주 >> 튜토리얼 시작, 카드 구입·배치·미니언 출현·시너지 효과 설명 → 지휘관 클래스임이 밝혀짐"
+- **일러스트 4장 (`images` CLI 1회 생성 성공 · 재생성 0 · 글자·워터마크 0)**: `raw/ch1_0{1..4}_raw.png`(1344×756) → `ch1_0*.png`(1280×720) → 게임 `assets/ch1_intro/` WebP q82 — `ch1_01_luke_finds.webp` 84,384B(새벽 안개 아카데미 앞, 루크가 쓰러진 주인공에게 손을 내밂 · 실제 게임 루크 외형 일치) · `ch1_02_faculty_proposal.webp` 111,326B(중앙 강당, 4기숙사 깃발·스테인드글라스, 온화한 미소의 안경 쓴 중년 로브 교직원 — 복선용 촛불·그림자) · `ch1_03_stone_berserk.webp` 148,966B(속성석이 4원소 색이 아닌 흑·백 에너지로 균열·폭주) · `ch1_04_commander_awakening.webp` 131,482B(방패·지휘봉·빛줄기 은빛 지휘관 문양 현현) — **합 476,158B ≈ 465KB** (q82 · 목표 30~90KB보다 큰 2장은 디테일이 많은 밝은 장면 탓)
+- **교직원 가칭 '발터'** — 정식 이름·정체 미정(추후 변경 가능) · 코드 주석 `가칭(정식 이름·정체 미정, 추후 변경 가능)` · **스포일러 금지**: 악신 추종자임을 직접 말하지 않고 온화한 미소·"그릇은 스스로 빛을 택하는군" 복선 1줄로만 처리
+- **자동 진행 컷신**: 0장 프롤로그(기존 4컷)에 글자 수 기반 자동 타이머(`ch0DurOf` 3.6~5.4초) + 하단 3px 진행 바(`#ch0AutoBar`) 추가 · 1-1 스토리 `#ch1Cut`(3장면 17줄 · 같은 자동 진행 `c1Dur` 3.2~5.2초 · 탭 즉시 넘김 · Space/Enter/Esc) · 화자별 대화창: 내레이션=중앙 하단 다크 자막 바(`#c1NarrBar`), 루크=`heroes40_game_atlas_v2.webp` SW(0,0) 도트 초상(`#c1Port`), 나=`?` 문양, 발터=안경 쓴 실루엣 SVG 배지 · 우상단 `건너뛰기 ▶|`
+- **속성석 폭주 연출**: 1-1 3장면 3번째 줄부터 `#ch1Cut.berserk` — `#c1FlashW`(흰 섬광, 0.36s steps 0~49.9%)↔`#c1FlashB`(검은 섬광 50~100%) 번갈 반짝임 + `#c1Art` 화면 흔들림(c1Shake) + low sawtooth 사운드 · 마지막 줄 뒤 자동으로 실제 전투 화면(튜토리얼)으로 전환
+- **흐름**: 타이틀 `게임 시작`(항상 0장부터) → 0장 자동 → (건너뛰어도) `#ch0Card` 제1장 타이틀 카드 → 1-1 스토리 → 실전 튜토리얼 → 지휘관 각성 → 덱 편성(`da_ch1_intro_seen_v31`=`1`, CH.1 · 토스트) → `이 덱으로 시작` → **`1-2`부터** (1-1은 튜토리얼로 대체 · `reset()`의 `round=1`). 건너뛰기 4곳: 0장 중→카드+1-1 스토리 / 1-1 중→튜토리얼 / 튜토리얼 중→지휘관 1줄 요약 카드(`#ch1Card`)→덱 / 각성 중→덱. 덱 `#dkCh0Replay` 문구 `↻ 0장~1-1 스토리 다시 보기`(재생은 전체 흐름)
+- **실전 인터랙티브 튜토리얼 (`TUT`, `#tutLayer`)**: 실제 상점·보드·전투·시너지 UI 위에 스포트라이트 링(`#tutSpot` / 보관 카드 보조 링 `#tutSpot2`, 9999px 반지름 그림자로 주변 디밍) + 말풍선(`#tutBubble` STEP n/4 · 버튼 `#tutBtn`) · 시작 골드 20 · 고정 상점 `['루크','레온','이그젤','브란']`(불 기숙사) · `tutLayoutBubble`가 뷰포트·타깃·건너뛰기 버튼을 피해 후보 위치 자동 선택(가로=상점 아래 빈 공간/보드 아래, 세로=보드 상단 띠)
+  - **Step 1 카드 구입**: 루크 카드 스포트라이트 → 실제 `buy()`로 골드 20→17 · 보관함 루크
+  - **Step 2 전장 배치**: 타일(3,6) 스포트라이트 + 보관 루크 보조 링 → 선택 후 타일 탭 → 실제 `place()` · `team=[루크(3,6)]`
+  - **Step 3 미니언 출현**: 속성석이 부른 흑백·혼돈 미니언(기존 `지각` 스프라이트에 `filter: grayscale(1) contrast(1.12) brightness(1.12)` + 흑/백 링 · 상단 출현 구역에 흑↔백 파동·균열 글로우 `TUT.drawBG` · 파도 시작 흑백 플래시 `TUT.drawFx`) 1파(3마리, 통로=루크 통로) 자동 교전 → 교문 10/10
+  - **Step 4 시너지 효과**: 레온 영입(골드 18→14)·타일(2,6) 배치 → 실제 `SYN` 발동: **불 기숙사 2명 → 공격력 +15%**, **전사 2명 → 공격력 +10%** (`mod(luke).atk=0.25` · `atkVal 32→40`) — `#synbar`의 `불 2/3`·`전사 2/3` 배지 점등·펄스, 그 칩에 스포트라이트, 말풍선에 실제 효과 수치(`SYN`·`MN`에서 생성) + `전투 계속 ▶`(0.65초 아밍 가드·7초 자동) → 흑백 미니언 2파(낙서·지각 짝 8마리) 격퇴(교문 10/10) → 자동으로 각성 컷신
+  - **소프트락 방지**: 골드 부족 시 자동 보충(`tutSafety`) · 지정 카드/단계만 구매·배치 허용(`allowBuy`/`allowPlace`) · 판매·리롤·속도·전투 시작·타이틀 복귀 차단 · 드래그 이동 차단 · 타임아웃 9999초
+- **지휘관 각성 (`#ch1Cut[data-set=awaken]`)**: `CLASS AWAKENED · 지휘관 COMMANDER · 무채색 — 모든 원소를 이끄는 자` 배너 + `ch1_04` · 6줄 자동(루크 환영 · 발터의 의미심장한 1줄) → 덱
+- **기타**: 1장 타이틀 카드 폰트 통일(`.ch0CardT`·`.ch0Line`에서 Georgia 제거, `Noto Serif CJK KR` 우선 — 숫자 `1`·한글 폰트 섞임 수정) · 옵션 초기화 시 `da_ch1_intro_seen_v31`도 삭제 · CH.2를 골라 둔 유저의 선택은 각성 완료 후에도 유지 · v30 타이틀 마크업·엔진 JS **바이트 단위 동일**(`S06`/`S07`), 기존 `assets/` 전부 불변
+- **검증**: `v28-v31-ch1-intro-tutorial/work/verify_v31.py` → **90/90 PASS** (`verify_v31_results.json`) — 1280×720 **풀 오토**(탭 0회: 0장 4컷 3.86/5.49/5.71초 간격 자동 → 카드 → 1-1 17줄 자동 · 흑백 번갈 반짝임 표본 확인 → 튜토리얼 진입까지 100.7초) · 스킵 4종 + 다시 보기 · 실전 튜토리얼 실제 클릭/탭 완주(구매→배치→미니언→레온→시너지→격퇴→각성→덱→1-2) · 4뷰포트(412×915·915×412·1280×720·360×740) 말풍선·스포트라이트·건너뛰기 버튼 지오메트리(뷰포트 안·타깃/버튼과 비겹침·클리핑 0·오버플로 0) + 컷신 레이아웃 · v30 회귀(히트박스 0.016px·군세 63~68·탄막/사망/추락·reduced-motion·visibilitychange·옵션/종료/불러오기·CH.2→2-4 바르가스→9/9 엔딩) · 콘솔 0·404 0. HTML 1,632,203B
+- **라이브 검증**: `live_check_v31.py` → **30/30 PASS** (`verify_v31_live_results.json`) — HTTP 200·로컬과 sha256 일치(`be016d48…`)·Pages build `built`(6cdb649)·에셋 20종 200·1280 라이브 풀 라우트(타이틀→0장→1-1→튜토리얼 실조작 완주→각성→덱→1-2)·412/915 모바일 뷰포트·콘솔 0·404 0
+- **검수 시트·캡처**: `v31_story_storyboard_sheet.png`(1920×1496 — 0장→카드→1-1 3장면→각성 + 모바일 컷신) · `v31_tutorial_steps_sheet.png`(1920×1496 — 튜토리얼 4단계 1280 + 412·915) · `verify_shots/v31_*.png`(풀 오토 · 컷신 · 각 뷰포트 튜토리얼) · 라이브 `v31_live_*.png` → GitHub `docs/sheets/*.jpg` 미러
+- **한계**: 안드로이드 실기기 미확인(헤드리스 Chromium 4뷰포트만) — 실기기 터치 체감·스토리 17줄 자동 100초 템포·사운드 음색은 사용자 확인 필요 · 세로 모바일에서는 말풍선을 보드 상단 띠(출현 구역) 위에 띄움 · 교직원 이름 '발터'는 가칭(7장 공개 시 변경 가능) · 3장 이후 미구현
+
 ---
 
 ## 3. 2장 에셋 제작 완료 기록 — 제미나이(Gemini)가 마무리한 5장 (2026-12-25, 8/8 완성)
@@ -253,6 +274,7 @@
 | 2026-12-25 14:00~18:35 | **v28** | **프롤로그 체험판 배포 (`9f9b49f`)** — 제미나이 A안 타이틀(픽셀 히트박스) · 1~2장 9스테이지 · 바르가스 보스 · 스토리 카드 · 클리어 엔딩 · CH.1/CH.2 시작 선택 · `assets/title_v28`·`assets/ch2` · 검증 144/144 PASS |
 | 2026-12-25 20:00~20:45 | **v29** | **0장 프롤로그 컷신 배포 (`1f65fa7`)** — 「아리송한 기억」 4컷 컷신(제미나이 3장 `assets/ch0`) · 타이틀→컷신→제1장 카드→덱(CH.1)→1-1 · 건너뛰기/다시 보기 · `da_ch0_seen_v29` · 엔딩 제3장 예고 수정 · 검증 71/71 PASS |
 | 2026-12-26 08:00~08:45 | **v30** | **움직이는 메인화면(라이브 타이틀) 배포 (`3d2a7c1`)** — 시안 B Canvas 오버레이 업그레이드 · 배경/UI 분리 `assets/title_v30`(가로·세로 클린 배경+투명 UI) · 군세 68/42 · 27~33px/s · pre-warm 연속 루프 · 4속성 탄막→사망 소멸/다리·절벽 추락 · 추가 영상 0MB · 검증 85/85 PASS · 10초 프리뷰 MP4·시트 |
+| 2026-12-26 13:05~14:05 | **v31** | **0장~1-1 스토리·실전 튜토리얼 연동 배포 (`6cdb649`)** — 0장 자동 진행(진행 바) → 제1장 카드(폰트 통일) → 1-1 스토리(루크 발견·교직원 발터(가칭) 제안·속성석 흑↔백 폭주, `assets/ch1_intro` 4장, 17줄 자동) → 실제 UI 위 실전 튜토리얼 4단계(카드 구입→배치→흑백 미니언→불+전사 시너지 발동·격퇴) → 지휘관 각성 → 덱(1-2부터) · `da_ch1_intro_seen_v31` · 검증 90/90 + 라이브 30/30 PASS · v30 라이브 타이틀·v29·v28 회귀 100% |
 
 ---
 
@@ -265,7 +287,7 @@
 
 ## 6. 절대 건드리지 말 것
 - 기존 1장 (`v21-episodes-and-evils/episodes/episode_01_academy_entrance.png`) 및 `v21-episodes-and-evils/` 일체(원본)
-- 기존 `assets/title/`(v27 GPT 타이틀 백업)과 `assets/title_v28/`·`assets/title_v30/`·`assets/ch2/`·`assets/ch0/` 원본 파일 — 지우지 말 것 (v30은 `title_v28`을 대체하지 않고 나란히 보존)
+- 기존 `assets/title/`(v27 GPT 타이틀 백업)과 `assets/title_v28/`·`assets/title_v30/`·`assets/ch2/`·`assets/ch0/`·`assets/ch1_intro/` 원본 파일 — 지우지 말 것 (v31도 이전 에셋을 대체하지 않고 나란히 보존)
 - `v22-ch2-southern-front/concepts/ch2_1_*`, `maps/ch2_1_*`, `concepts/ch2_2_blacksmith_village_concept.png` (확정분 원본)
-- 이전 버전 폴더 `v22-*`·`v23-*` 백업 — 삭제·훼손 금지
+- 이전 버전 폴더 `v22-*`~`v27-v30-live-title/`·`v28-v31-ch1-intro-tutorial/` 백업 — 삭제·훼손 금지
 - Drive 허브의 공유 권한(`share`) — 사용자 본인 Drive 소유 그대로 두고 건드리지 않음
