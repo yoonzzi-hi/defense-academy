@@ -2,7 +2,7 @@
 
 > **제미나이 · 지피티 · 클로드 공용 마스터 문서 (3사 AI 공용 허브)**
 > 이 문서 하나만 먼저 읽으면 현재 버전·확보 에셋·남은 할 일·핵심 규칙이 전부 파악됩니다.
-> 마지막 갱신: **2026-12-26** · 갱신자: 클로드(v37 — 총기 이펙트·대기석·카드 글씨)
+> 마지막 갱신: **2026-12-27** · 갱신자: 피클(v38 — 일반병 16종 v2 풀세트·검병 휘두르기·?unitView=sw)
 >
 > **이 문서의 사본 2곳 (같은 내용):**
 > - Google Drive 공용 허브 루트: `디펜스 아카데미 허브 / 00_PROJECT_STATUS.md`
@@ -15,12 +15,12 @@
 | 항목 | 내용 |
 |---|---|
 | 프로젝트 | **디펜스 아카데미** — 7레인 × 10행 등각 타워/카드 디펜스 게임 (40명 영웅, 4기숙사) |
-| 현재 라이브 배포 | **v37 = 총기 이펙트·전장 아래 대기석·카드 글씨 비율 (2-15) + v36 = 저장하고 나가기·최종보스 패배 규칙·버그 수정 (2-14) + v35: v27 픽셀 타이틀 복원(+∞ 무한모드 5번째 버튼) + 레트로 픽셀 RPG UI 통일(UI UX Pro Max 감사) + 일반 병종 16종(4직업×4속성) + 스토리 진행도 기반 영웅 모집(56장 로스터)** — https://yoonzzi-hi.github.io/defense-academy/?v=36 |
-| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `4acf22d` (v35, GitHub Pages branch `main`) · 직전 `421d6d0`(v34) · `c75f5fe`(v33) |
+| 현재 라이브 배포 | **v38 = 일반 병종 16종 v2 풀세트(SW 전면부 16컷·NE 후면부 16컷·NE 공격모션 4프레임 64컷, 검병 4종 휘두르기 교체) + `?unitView=sw` 전면부 전장 토글 (2-16) + v37(2-15) + v36(2-14) + v35: v27 픽셀 타이틀·레트로 픽셀 RPG UI·일반 병종 16종·스토리 모집(56장)** — https://yoonzzi-hi.github.io/defense-academy/?v=38 · 전면부 미리보기 `?v=38&unitView=sw` |
+| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `8a9619a` (v38, GitHub Pages branch `main`) · 직전 `5b9d299`(v37 docs)·`b4e590d`(v37)·`1a88268`(v36)·`4acf22d`(v35) |
 | 공용 허브 (Drive) | **디펜스 아카데미 허브** — https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89 |
 | 공용 허브 (GitHub 미러) | https://github.com/yoonzzi-hi/defense-academy/tree/main/docs |
-| 최근 완료 작업 | **v35 배포 (2026-12-26 19:45, `4acf22d`)** — UI UX Pro Max 감사·레트로 픽셀 RPG 통일(v27 픽셀 타이틀 복원 + ∞ 무한모드 버튼) · 일반 병종 16종(검병·방패병·궁수·사제 × 불·물·땅·바람, Gemini 13종 신규) · 스토리 진행도 기반 영웅 모집(`STORY_RECRUITS`) — 상세는 2-13 · v34 v33+v32 병합(2-12)·v33(2-11)·v31(2-10) 그대로 유지 |
-| 다음 단계 (미착수) | 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작 및 통합(4장 「생명을 삼키는 숲」) · 2장 자연 난이도(실플레이) 튜닝 · **안드로이드 실기기에서 v34 무한모드 버튼 터치감·1-2 출격 스토리 자동 템포·일반 병종 4종 가독성 확인** · 2-11에 적힌 v33 남은 버그 4건(불러오기 배치 소실·바르가스 교문 통과·`pcTitle` id 중복·타이틀 중 전투 시간) |
+| 최근 완료 작업 | **v38 배포 (2026-12-27 21:55, `8a9619a`)** — 일반병 16종 v2 풀세트(전면부 SW 16컷 · 후면부 NE 16컷 · NE 공격모션 4프레임 64컷, ChatGPT 생성 · 검병 4종 '휘두르기' 교체) · `?unitView=sw` 전면부 전장 토글 · 일반병 VFX 스케일 0.6/투명도 0.8 — 상세는 2-16 · v37(2-15)·v36(2-14)·v35(2-13) 그대로 유지 |
+| 다음 단계 (미착수) | 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작 및 통합(4장 「생명을 삼키는 숲」) · 2장 자연 난이도(실플레이) 튜닝 · **안드로이드 실기기에서 v38 일반병 v2 가독성·검병 휘두르기 모션 320ms 페이스·VFX 0.6 스케일·`?unitView=sw` 확인** · v35 검수에서 남은 항목(v31 `ch1_01`~`04` 미사용 등) |
 
 ---
 
@@ -51,7 +51,7 @@
 | `docs/episode_and_evil_lore.md` | 에피소드·악신 기획안 (ChatGPT 원문 정리) |
 | `docs/claude_episode_evil_prompts.md` | 에피소드 배경·악신 프롬프트 (Claude 원문) |
 | `docs/claude_motion_and_deck_plan.md` | 16장 덱 편성 설계 · 평타 모션/VFX 규격 · 프롬프트 |
-| `docs/sheets/` | 경량 JPEG(각 1 MB 이하) 검수 시트 21장: `heroes40_master_sheet.jpg` · `synergy_icons_22_check.jpg` · `all40_attack_motion_sheet_p1.jpg` · `all40_attack_motion_sheet_p2.jpg` · `evils_concepts_sheet.jpg` · `evils_sprites_sheet_v2.jpg` · `nibelis_v1_vs_v2_compare.jpg` · `episode_01_academy_entrance.jpg` · `ch2_southern_front_overview.jpg` · `ch2_maps_grid_check.jpg` · `title_live_412x915.jpg` · `title_live_915x412.jpg` · `title_mockup_concept.jpg` · `v31_story_storyboard_sheet.jpg` · `v31_tutorial_steps_sheet.jpg` · `v34_basic_units_sheet.jpg` · `v34_title_endless_sheet.jpg` · `v34_flow_and_unlock_sheet.jpg` · `v35_basic_units_16_sheet.jpg` · `v35_ui_before_after_sheet.jpg` · `v35_story_recruit_sheet.jpg` |
+| `docs/sheets/` | 경량 JPEG(각 1 MB 이하) 검수 시트 24장: `heroes40_master_sheet.jpg` · `synergy_icons_22_check.jpg` · `all40_attack_motion_sheet_p1.jpg` · `all40_attack_motion_sheet_p2.jpg` · `evils_concepts_sheet.jpg` · `evils_sprites_sheet_v2.jpg` · `nibelis_v1_vs_v2_compare.jpg` · `episode_01_academy_entrance.jpg` · `ch2_southern_front_overview.jpg` · `ch2_maps_grid_check.jpg` · `title_live_412x915.jpg` · `title_live_915x412.jpg` · `title_mockup_concept.jpg` · `v31_story_storyboard_sheet.jpg` · `v31_tutorial_steps_sheet.jpg` · `v34_basic_units_sheet.jpg` · `v34_title_endless_sheet.jpg` · `v34_flow_and_unlock_sheet.jpg` · `v35_basic_units_16_sheet.jpg` · `v35_ui_before_after_sheet.jpg` · `v35_story_recruit_sheet.jpg` · `v38_basic_units_16_sw_ne.jpg` · `v38_basic_units_16_atk_ne.jpg` · `v38_stage_placement_sw_vs_ne.jpg` |
 
 ---
 
@@ -283,6 +283,20 @@
 - 세로 화면 상점은 4장 한 줄(5장 이상이면 3열, 아래로 스크롤). 유닛 상세 창 그림 축소.
 - 검증: 56종 × 6개 화면 크기에서 이름·수치·고유능력 칸 이탈 0건, 구매→배치→회수→판매, 튜토리얼, 저장 34항목 통과.
 
+### 2-16. v38 일반병 16종 v2 풀세트(SW·NE·공격모션) · 검병 휘두르기 · ?unitView=sw 전면부 전장 토글 (2026-12-27, 라이브 배포 완료)
+- 라이브: https://yoonzzi-hi.github.io/defense-academy/?v=38 · 전면부 전장: `?v=38&unitView=sw` · 코드 커밋 `8a9619a` · 로컬 산출물: `downloads/defense-academy/v32-basic-units-v2-fullset/` (`work/build_v38_assets.py`→`work/build_v38_report.json` · `work/make_v38_sheets.py` · `work/compose_v38_stage_preview.py` · `work/verify_v38.py`→`verify_v38_results.json` · `work/live_check_v38.py`→`live_check_v38_results.json`)
+- **사용자 요청(2026-12-27)**: ① "항상 그림체와 전면부, 후면부, 공격모션까지 셋트로 에셋을 만들어줘 / 이제 불 말고 다른 속성 일반병도 작업 실시해줘" → Claude 4~5차 지시문 원문(`prompts/claude_5th/*.txt`) 그대로 ChatGPT 생성 · ② "전면부 스테이지 배치했을 때 모습으로 둘 다 뽑아줘" · ③ 21:20 추가 "**검병 모션은 찌르는게 아니고 휘두르는 모션으로 해줘**".
+- **에셋 생성(ChatGPT 6.2 Sol 높음, 대화방 `https://chatgpt.com/c/6b2a0953-caf8-83e8-9ca4-2ff5e17be8f5`)**:
+  - Phase 1 — 일반병 v2 SW·NE: 2×2 마젠타 시트 8장(`raw/{sw|ne}_{fire|water|earth|wind}.png`, 1254×1254) → 512 정규화 32컷 `draft_512/{el}_{job}_{sw|ne}_512.png` (키 470px·발끝 494·마젠타 잔상 0/0, `work/metrics_v2.json`).
+  - Phase 2 — NE 공격모션 4프레임: 16종 `atk/raw/{el}_{job}_atk_NE_2x2_raw.png` → `atk/strips/{el}_{job}_atk_NE_4f_2048x512.png` (16종×4=64프레임, `work/qa_atk_v32.json` — clip 0·magenta 0·발끝 494·높이 470±2). 방패병·궁병·사제 12종은 5차 지시문 결과 그대로 합격.
+  - **검병 4종 휘두르기 교체**: 5차 검병 블록 결과가 '찌르기'로 읽혀 사용자 피드백 → **Claude 6차 답변**(`claude_swordsman_slash_prompt.md`, 완성 프롬프트 `prompts/claude_6th/atk_{fire|water|earth|wind}_swordsman_slash.txt`)으로 4장 재생성(불=불검사의 4단 베기·물=워터 검사 4컷 베기·땅=어스 검사의 대각선 베기·바람=바람 검사의 4프레임 검격) — F2 큰 백스윙(검 위로)·F3 대각선 내려베기(검끝이 손보다 아래, 전완과 꺾임)·F4 가드 복귀, `previews/check_atk_{el}_swordsman.png` 육안 검수. 구 찌르기 파일은 `atk/backup_thrust/`에 보관.
+  - ChatGPT 사용량: 생성 전 5시간 39%/주간 91% → 2장 후 37%/90% → 검병 4장 후 **33%/90%**.
+- **아틀라스**: `assets/units_basic/basic_units_atlas_v38.webp` **1792×224**(16열×2행 112px, lossless, 381,328B — row0=SW 전면 3/4, row1=NE 후면 3/4, col=BASIC_LIST 순서: 검병4·방패병4·궁병4·사제4 × 불·물·땅·바람) · `basic_atk_NE_atlas_v38.webp` **1792×448**(16열×4행 112px, lossless, 742,680B — slot→row=slot>>2, col=(slot%4)*4+f) · `basic_atk_NE_manifest_v38.json`(24,603B — slot_order=BASIC_LIST, cells 64). 정적·공격 모두 마젠타 잔상 0/0(공격은 정적과 같은 despill로 외곽선 와인 톤 통일, 소스 soft 315px→0). `basic_units_atlas_v35.webp`(314,956B) 보존.
+- **index.html v38**: `BASIC_ATLAS`→v38 · `BATK` 아틀라스·manifest 프리로드 + JS 매핑 정합 검증(`window.__v38.manifestOk`) · `basicAtkFrame`(70/70/90/90ms=320ms, 기존 `fxShot`의 `min(320, 0.9×유효 간격)`·VFX 140ms 그대로 사용) · **기본은 v23.2 규칙대로 NE 뒷모습 유지** · `?unitView=sw` → 전장의 일반병·영웅이 SW(앞모습 row 0) 정적으로 표시, 공격모션 프레임은 NE에서만 재생(sw 모드에서는 정적 유지 + 시작 토스트 안내) · 일반병 VFX 스케일 0.6·불투명도 0.8(Claude 5차 지침, 영웅은 기존 그대로) · meta/title/og `?v=38`, data JS `?v=38`.
+- **검증**: `work/verify_v38.py` **25/25 PASS**(`verify_v38_results.json` — 1280×720·412×915·915×412, 콘솔 0·404 0) — 일반병 16종 전수 단일 유닛 전투 4프레임(마스크 15) 16/16(B07) · 실전투 1-5(16종+영웅 4명) 4프레임 재생 및 VFX alpha 0.8 실사용(B02·B04) · `?unitView=sw` frMask 0·VFX spawn 137(C02) · NE vs SW 보드 픽셀 차이 63.65%(D01) · v36 저장(`da_save_v28` 20키)·v37 대기석 8칸·일시정지 회귀(B05)·타이틀 5버튼·무한모드 56장(G01) PASS. `work/live_check_v38.py` **13/13 PASS** — `?v=38` HTTP 200·sha256 `e1dc1eb2960c299a` 로컬 일치·Pages build `built`(8a9619a)·에셋 15종 200 크기 일치·data JS sha 일치·NE/SW 토글·412×915·콘솔 0·404 0.
+- **검수 시트**: `previews/basic_units_16_v2_sw_ne_sheet.png`(1836×1810 — 16종 SW·NE 짝) · `previews/basic_units_16_atk_NE_sheet.png`(2662×1052 — 16종×4프레임) · `previews/stage_placement_sw_vs_ne_preview.png`(1408×1165 — 실전투 캡처 위 NE vs SW 비교+확대) → GitHub `docs/sheets/v38_*.jpg`(634/610/585 KB). 라이브 캡처: `previews/v38_live_battle_ne_1280x720.png` · `v38_live_battle_sw_1280x720.png` · `v38_live_battle_412x915.png` · `v38_live_shop_sw_1280x720.png`.
+- **한계**: 안드로이드 실기기 미확인(헤드리스 Chromium) — 112px에서 휘두르기 궤적 가독성·320ms 페이스·VFX 0.6 스케일 체감·철모 청보라/외곽선 톤 확인 필요. `?unitView=sw` 에서는 공격 프레임 미재생(정적 SW 유지).
+
 ## 3. 2장 에셋 제작 완료 기록 — 제미나이(Gemini)가 마무리한 5장 (2026-12-25, 8/8 완성)
 
 **순서: 2-2 맵 → 2-3 컨셉 → 2-3 맵 → 2-4 컨셉 → 2-4 맵** — 전부 완료 (Gemini Nano Banana 3, 1회씩 성공)
@@ -347,6 +361,7 @@
 | 2026-12-26 18:12~19:55 | **v35** | **UI UX Pro Max 감사·v27 픽셀 타이틀 복원(+∞ 무한모드)·레트로 픽셀 RPG 통일 · 일반 병종 16종(4직업×4속성, 제미나이 나노 바나나 3 시트 7장) · 스토리 진행도 기반 영웅 모집(`STORY_RECRUITS`, 56장) 배포 (`4acf22d`)** · 검증 126/126 · 라이브 15/15 — 상세 2-13 |
 | 2026-12-26 | **v36** | **저장하고 나가기·최종보스 패배 규칙·버그 정리** — 상세 2-14 |
 | 2026-12-26 | **v37** | **총기 이펙트 크기 수정·전장 아래 대기석·카드 글씨 비율** — 상세 2-15 |
+| 2026-12-27 | **v38** | **일반병 16종 v2 풀세트(SW·NE 32컷 + NE 공격모션 64프레임, 검병 4종 휘두르기 교체)·`?unitView=sw` 전면부 전장 토글** — 상세 2-16 |
 
 ---
 
