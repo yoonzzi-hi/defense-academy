@@ -1,0 +1,1636 @@
+{
+ "version": 38,
+ "atlas": "basic_atk_NE_atlas_v38.webp",
+ "bytes": 742680,
+ "format": "WEBP RGBA lossless (method 6)",
+ "size": [
+  1792,
+  448
+ ],
+ "cell": 112,
+ "cols": 16,
+ "rows": 4,
+ "frameCount": 4,
+ "count": 16,
+ "layout": "16열×4행(64칸 = 16종×4프레임). slot(0..15, BASIC_LIST 순서) → row = slot//4, col = (slot%4)*4 + frame(0..3). JS formula: col=((slot%4)*4+f), row=(slot>>2).",
+ "slot_order": [
+  "불검병",
+  "물검병",
+  "땅검병",
+  "바람검병",
+  "불방패병",
+  "물방패병",
+  "땅방패병",
+  "바람방패병",
+  "불궁병",
+  "물궁병",
+  "땅궁병",
+  "바람궁병",
+  "불사제",
+  "물사제",
+  "땅사제",
+  "바람사제"
+ ],
+ "slot_order_keys": [
+  "fire_swordsman",
+  "water_swordsman",
+  "earth_swordsman",
+  "wind_swordsman",
+  "fire_shield",
+  "water_shield",
+  "earth_shield",
+  "wind_shield",
+  "fire_archer",
+  "water_archer",
+  "earth_archer",
+  "wind_archer",
+  "fire_priest",
+  "water_priest",
+  "earth_priest",
+  "wind_priest"
+ ],
+ "source": "atk/strips/{el}_{job}_atk_NE_4f_2048x512.png (512×512 정규화 4프레임 → 정적과 같은 despill → 112 cell 프리멀티플라이드 Lanczos)",
+ "postprocess": "despill: spill=max(0,min(R,B)-G-18); R,B -= spill*0.75 (v35 정적 스프라이트와 동일 톤; 소스 strips 파일은 미변경)",
+ "normalization": {
+  "source_canvas": 512,
+  "char_height_px": 470,
+  "foot_baseline_y": 494,
+  "center_x": 256,
+  "cell_char_height_px": 102.812,
+  "cell_foot_baseline_px": 108.062
+ },
+ "playback": {
+  "frames": 4,
+  "frame_ms": [
+   70,
+   70,
+   90,
+   90
+  ],
+  "total_ms": 320,
+  "f3_start_ms": 140,
+  "dur_rule": "min(320, 0.9 × 유효 공격 간격)",
+  "note": "F1 준비 → F2 당김/조준 → F3 타격/발사(VFX·투사체 생성은 140ms 지점) → F4 복귀. 공격 사이 NE 대기 스프라이트. 반대 타깃은 좌우 반전. unitView=sw(전면부) 모드에서는 정적 SW 유지."
+ },
+ "static_atlas": {
+  "file": "basic_units_atlas_v38.webp",
+  "bytes": 381328,
+  "size": [
+   1792,
+   224
+  ],
+  "cell": 112,
+  "cols": 16,
+  "rows": 2,
+  "layout": "16열×2행. slot(0..15)=column. row 0 = SW 전면 3/4, row 1 = NE 후면 3/4. 단일 slot→col (row 없음).",
+  "units": [
+   {
+    "slot": 0,
+    "name": "불검병",
+    "key": "fire_swordsman",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 1,
+    "name": "물검병",
+    "key": "water_swordsman",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 2,
+    "name": "땅검병",
+    "key": "earth_swordsman",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 3,
+    "name": "바람검병",
+    "key": "wind_swordsman",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 4,
+    "name": "불방패병",
+    "key": "fire_shield",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 5,
+    "name": "물방패병",
+    "key": "water_shield",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 6,
+    "name": "땅방패병",
+    "key": "earth_shield",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 7,
+    "name": "바람방패병",
+    "key": "wind_shield",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 8,
+    "name": "불궁병",
+    "key": "fire_archer",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 9,
+    "name": "물궁병",
+    "key": "water_archer",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 10,
+    "name": "땅궁병",
+    "key": "earth_archer",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 11,
+    "name": "바람궁병",
+    "key": "wind_archer",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 12,
+    "name": "불사제",
+    "key": "fire_priest",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 13,
+    "name": "물사제",
+    "key": "water_priest",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 14,
+    "name": "땅사제",
+    "key": "earth_priest",
+    "sw_row": 0,
+    "ne_row": 1
+   },
+   {
+    "slot": 15,
+    "name": "바람사제",
+    "key": "wind_priest",
+    "sw_row": 0,
+    "ne_row": 1
+   }
+  ]
+ },
+ "units": [
+  {
+   "slot": 0,
+   "name": "불검병",
+   "key": "fire_swordsman",
+   "el": "불",
+   "job": "검병",
+   "row": 0,
+   "col0": 0,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 0,
+     "row": 0,
+     "x": 0,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 1,
+     "row": 0,
+     "x": 112,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 2,
+     "row": 0,
+     "x": 224,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 3,
+     "row": 0,
+     "x": 336,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/fire_swordsman_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 1,
+   "name": "물검병",
+   "key": "water_swordsman",
+   "el": "물",
+   "job": "검병",
+   "row": 0,
+   "col0": 4,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 4,
+     "row": 0,
+     "x": 448,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 5,
+     "row": 0,
+     "x": 560,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 6,
+     "row": 0,
+     "x": 672,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 7,
+     "row": 0,
+     "x": 784,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/water_swordsman_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 2,
+   "name": "땅검병",
+   "key": "earth_swordsman",
+   "el": "땅",
+   "job": "검병",
+   "row": 0,
+   "col0": 8,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 8,
+     "row": 0,
+     "x": 896,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 9,
+     "row": 0,
+     "x": 1008,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 10,
+     "row": 0,
+     "x": 1120,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 11,
+     "row": 0,
+     "x": 1232,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/earth_swordsman_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 3,
+   "name": "바람검병",
+   "key": "wind_swordsman",
+   "el": "바람",
+   "job": "검병",
+   "row": 0,
+   "col0": 12,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 12,
+     "row": 0,
+     "x": 1344,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 13,
+     "row": 0,
+     "x": 1456,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 14,
+     "row": 0,
+     "x": 1568,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 15,
+     "row": 0,
+     "x": 1680,
+     "y": 0,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/wind_swordsman_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 4,
+   "name": "불방패병",
+   "key": "fire_shield",
+   "el": "불",
+   "job": "방패병",
+   "row": 1,
+   "col0": 0,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 0,
+     "row": 1,
+     "x": 0,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 1,
+     "row": 1,
+     "x": 112,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 2,
+     "row": 1,
+     "x": 224,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 3,
+     "row": 1,
+     "x": 336,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/fire_shield_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 5,
+   "name": "물방패병",
+   "key": "water_shield",
+   "el": "물",
+   "job": "방패병",
+   "row": 1,
+   "col0": 4,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 4,
+     "row": 1,
+     "x": 448,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 5,
+     "row": 1,
+     "x": 560,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 6,
+     "row": 1,
+     "x": 672,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 7,
+     "row": 1,
+     "x": 784,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/water_shield_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 6,
+   "name": "땅방패병",
+   "key": "earth_shield",
+   "el": "땅",
+   "job": "방패병",
+   "row": 1,
+   "col0": 8,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 8,
+     "row": 1,
+     "x": 896,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 9,
+     "row": 1,
+     "x": 1008,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 10,
+     "row": 1,
+     "x": 1120,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 11,
+     "row": 1,
+     "x": 1232,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/earth_shield_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 7,
+   "name": "바람방패병",
+   "key": "wind_shield",
+   "el": "바람",
+   "job": "방패병",
+   "row": 1,
+   "col0": 12,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 12,
+     "row": 1,
+     "x": 1344,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 13,
+     "row": 1,
+     "x": 1456,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 14,
+     "row": 1,
+     "x": 1568,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 15,
+     "row": 1,
+     "x": 1680,
+     "y": 112,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/wind_shield_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 8,
+   "name": "불궁병",
+   "key": "fire_archer",
+   "el": "불",
+   "job": "궁병",
+   "row": 2,
+   "col0": 0,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 0,
+     "row": 2,
+     "x": 0,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 1,
+     "row": 2,
+     "x": 112,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 2,
+     "row": 2,
+     "x": 224,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 3,
+     "row": 2,
+     "x": 336,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/fire_archer_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 9,
+   "name": "물궁병",
+   "key": "water_archer",
+   "el": "물",
+   "job": "궁병",
+   "row": 2,
+   "col0": 4,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 4,
+     "row": 2,
+     "x": 448,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 5,
+     "row": 2,
+     "x": 560,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 6,
+     "row": 2,
+     "x": 672,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 7,
+     "row": 2,
+     "x": 784,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/water_archer_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 10,
+   "name": "땅궁병",
+   "key": "earth_archer",
+   "el": "땅",
+   "job": "궁병",
+   "row": 2,
+   "col0": 8,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 8,
+     "row": 2,
+     "x": 896,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 9,
+     "row": 2,
+     "x": 1008,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 10,
+     "row": 2,
+     "x": 1120,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 11,
+     "row": 2,
+     "x": 1232,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/earth_archer_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 11,
+   "name": "바람궁병",
+   "key": "wind_archer",
+   "el": "바람",
+   "job": "궁병",
+   "row": 2,
+   "col0": 12,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 12,
+     "row": 2,
+     "x": 1344,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 13,
+     "row": 2,
+     "x": 1456,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 14,
+     "row": 2,
+     "x": 1568,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 15,
+     "row": 2,
+     "x": 1680,
+     "y": 224,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/wind_archer_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 12,
+   "name": "불사제",
+   "key": "fire_priest",
+   "el": "불",
+   "job": "사제",
+   "row": 3,
+   "col0": 0,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 0,
+     "row": 3,
+     "x": 0,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 1,
+     "row": 3,
+     "x": 112,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 2,
+     "row": 3,
+     "x": 224,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 3,
+     "row": 3,
+     "x": 336,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/fire_priest_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 13,
+   "name": "물사제",
+   "key": "water_priest",
+   "el": "물",
+   "job": "사제",
+   "row": 3,
+   "col0": 4,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 4,
+     "row": 3,
+     "x": 448,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 5,
+     "row": 3,
+     "x": 560,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 6,
+     "row": 3,
+     "x": 672,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 7,
+     "row": 3,
+     "x": 784,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/water_priest_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 14,
+   "name": "땅사제",
+   "key": "earth_priest",
+   "el": "땅",
+   "job": "사제",
+   "row": 3,
+   "col0": 8,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 8,
+     "row": 3,
+     "x": 896,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 9,
+     "row": 3,
+     "x": 1008,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 10,
+     "row": 3,
+     "x": 1120,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 11,
+     "row": 3,
+     "x": 1232,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/earth_priest_atk_NE_4f_2048x512.png"
+  },
+  {
+   "slot": 15,
+   "name": "바람사제",
+   "key": "wind_priest",
+   "el": "바람",
+   "job": "사제",
+   "row": 3,
+   "col0": 12,
+   "frames": [
+    {
+     "frame": 1,
+     "col": 12,
+     "row": 3,
+     "x": 1344,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 2,
+     "col": 13,
+     "row": 3,
+     "x": 1456,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 3,
+     "col": 14,
+     "row": 3,
+     "x": 1568,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "frame": 4,
+     "col": 15,
+     "row": 3,
+     "x": 1680,
+     "y": 336,
+     "w": 112,
+     "h": 112
+    }
+   ],
+   "source": "atk/strips/wind_priest_atk_NE_4f_2048x512.png"
+  }
+ ],
+ "cells": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "fire_swordsman",
+   "ko": "불검병",
+   "slot": 0,
+   "frame": 1
+  },
+  {
+   "x": 112,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "fire_swordsman",
+   "ko": "불검병",
+   "slot": 0,
+   "frame": 2
+  },
+  {
+   "x": 224,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "fire_swordsman",
+   "ko": "불검병",
+   "slot": 0,
+   "frame": 3
+  },
+  {
+   "x": 336,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "fire_swordsman",
+   "ko": "불검병",
+   "slot": 0,
+   "frame": 4
+  },
+  {
+   "x": 448,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "water_swordsman",
+   "ko": "물검병",
+   "slot": 1,
+   "frame": 1
+  },
+  {
+   "x": 560,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "water_swordsman",
+   "ko": "물검병",
+   "slot": 1,
+   "frame": 2
+  },
+  {
+   "x": 672,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "water_swordsman",
+   "ko": "물검병",
+   "slot": 1,
+   "frame": 3
+  },
+  {
+   "x": 784,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "water_swordsman",
+   "ko": "물검병",
+   "slot": 1,
+   "frame": 4
+  },
+  {
+   "x": 896,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "earth_swordsman",
+   "ko": "땅검병",
+   "slot": 2,
+   "frame": 1
+  },
+  {
+   "x": 1008,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "earth_swordsman",
+   "ko": "땅검병",
+   "slot": 2,
+   "frame": 2
+  },
+  {
+   "x": 1120,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "earth_swordsman",
+   "ko": "땅검병",
+   "slot": 2,
+   "frame": 3
+  },
+  {
+   "x": 1232,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "earth_swordsman",
+   "ko": "땅검병",
+   "slot": 2,
+   "frame": 4
+  },
+  {
+   "x": 1344,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "wind_swordsman",
+   "ko": "바람검병",
+   "slot": 3,
+   "frame": 1
+  },
+  {
+   "x": 1456,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "wind_swordsman",
+   "ko": "바람검병",
+   "slot": 3,
+   "frame": 2
+  },
+  {
+   "x": 1568,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "wind_swordsman",
+   "ko": "바람검병",
+   "slot": 3,
+   "frame": 3
+  },
+  {
+   "x": 1680,
+   "y": 0,
+   "w": 112,
+   "h": 112,
+   "key": "wind_swordsman",
+   "ko": "바람검병",
+   "slot": 3,
+   "frame": 4
+  },
+  {
+   "x": 0,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "fire_shield",
+   "ko": "불방패병",
+   "slot": 4,
+   "frame": 1
+  },
+  {
+   "x": 112,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "fire_shield",
+   "ko": "불방패병",
+   "slot": 4,
+   "frame": 2
+  },
+  {
+   "x": 224,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "fire_shield",
+   "ko": "불방패병",
+   "slot": 4,
+   "frame": 3
+  },
+  {
+   "x": 336,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "fire_shield",
+   "ko": "불방패병",
+   "slot": 4,
+   "frame": 4
+  },
+  {
+   "x": 448,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "water_shield",
+   "ko": "물방패병",
+   "slot": 5,
+   "frame": 1
+  },
+  {
+   "x": 560,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "water_shield",
+   "ko": "물방패병",
+   "slot": 5,
+   "frame": 2
+  },
+  {
+   "x": 672,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "water_shield",
+   "ko": "물방패병",
+   "slot": 5,
+   "frame": 3
+  },
+  {
+   "x": 784,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "water_shield",
+   "ko": "물방패병",
+   "slot": 5,
+   "frame": 4
+  },
+  {
+   "x": 896,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "earth_shield",
+   "ko": "땅방패병",
+   "slot": 6,
+   "frame": 1
+  },
+  {
+   "x": 1008,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "earth_shield",
+   "ko": "땅방패병",
+   "slot": 6,
+   "frame": 2
+  },
+  {
+   "x": 1120,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "earth_shield",
+   "ko": "땅방패병",
+   "slot": 6,
+   "frame": 3
+  },
+  {
+   "x": 1232,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "earth_shield",
+   "ko": "땅방패병",
+   "slot": 6,
+   "frame": 4
+  },
+  {
+   "x": 1344,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "wind_shield",
+   "ko": "바람방패병",
+   "slot": 7,
+   "frame": 1
+  },
+  {
+   "x": 1456,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "wind_shield",
+   "ko": "바람방패병",
+   "slot": 7,
+   "frame": 2
+  },
+  {
+   "x": 1568,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "wind_shield",
+   "ko": "바람방패병",
+   "slot": 7,
+   "frame": 3
+  },
+  {
+   "x": 1680,
+   "y": 112,
+   "w": 112,
+   "h": 112,
+   "key": "wind_shield",
+   "ko": "바람방패병",
+   "slot": 7,
+   "frame": 4
+  },
+  {
+   "x": 0,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "fire_archer",
+   "ko": "불궁병",
+   "slot": 8,
+   "frame": 1
+  },
+  {
+   "x": 112,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "fire_archer",
+   "ko": "불궁병",
+   "slot": 8,
+   "frame": 2
+  },
+  {
+   "x": 224,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "fire_archer",
+   "ko": "불궁병",
+   "slot": 8,
+   "frame": 3
+  },
+  {
+   "x": 336,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "fire_archer",
+   "ko": "불궁병",
+   "slot": 8,
+   "frame": 4
+  },
+  {
+   "x": 448,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "water_archer",
+   "ko": "물궁병",
+   "slot": 9,
+   "frame": 1
+  },
+  {
+   "x": 560,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "water_archer",
+   "ko": "물궁병",
+   "slot": 9,
+   "frame": 2
+  },
+  {
+   "x": 672,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "water_archer",
+   "ko": "물궁병",
+   "slot": 9,
+   "frame": 3
+  },
+  {
+   "x": 784,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "water_archer",
+   "ko": "물궁병",
+   "slot": 9,
+   "frame": 4
+  },
+  {
+   "x": 896,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "earth_archer",
+   "ko": "땅궁병",
+   "slot": 10,
+   "frame": 1
+  },
+  {
+   "x": 1008,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "earth_archer",
+   "ko": "땅궁병",
+   "slot": 10,
+   "frame": 2
+  },
+  {
+   "x": 1120,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "earth_archer",
+   "ko": "땅궁병",
+   "slot": 10,
+   "frame": 3
+  },
+  {
+   "x": 1232,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "earth_archer",
+   "ko": "땅궁병",
+   "slot": 10,
+   "frame": 4
+  },
+  {
+   "x": 1344,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "wind_archer",
+   "ko": "바람궁병",
+   "slot": 11,
+   "frame": 1
+  },
+  {
+   "x": 1456,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "wind_archer",
+   "ko": "바람궁병",
+   "slot": 11,
+   "frame": 2
+  },
+  {
+   "x": 1568,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "wind_archer",
+   "ko": "바람궁병",
+   "slot": 11,
+   "frame": 3
+  },
+  {
+   "x": 1680,
+   "y": 224,
+   "w": 112,
+   "h": 112,
+   "key": "wind_archer",
+   "ko": "바람궁병",
+   "slot": 11,
+   "frame": 4
+  },
+  {
+   "x": 0,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "fire_priest",
+   "ko": "불사제",
+   "slot": 12,
+   "frame": 1
+  },
+  {
+   "x": 112,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "fire_priest",
+   "ko": "불사제",
+   "slot": 12,
+   "frame": 2
+  },
+  {
+   "x": 224,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "fire_priest",
+   "ko": "불사제",
+   "slot": 12,
+   "frame": 3
+  },
+  {
+   "x": 336,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "fire_priest",
+   "ko": "불사제",
+   "slot": 12,
+   "frame": 4
+  },
+  {
+   "x": 448,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "water_priest",
+   "ko": "물사제",
+   "slot": 13,
+   "frame": 1
+  },
+  {
+   "x": 560,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "water_priest",
+   "ko": "물사제",
+   "slot": 13,
+   "frame": 2
+  },
+  {
+   "x": 672,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "water_priest",
+   "ko": "물사제",
+   "slot": 13,
+   "frame": 3
+  },
+  {
+   "x": 784,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "water_priest",
+   "ko": "물사제",
+   "slot": 13,
+   "frame": 4
+  },
+  {
+   "x": 896,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "earth_priest",
+   "ko": "땅사제",
+   "slot": 14,
+   "frame": 1
+  },
+  {
+   "x": 1008,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "earth_priest",
+   "ko": "땅사제",
+   "slot": 14,
+   "frame": 2
+  },
+  {
+   "x": 1120,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "earth_priest",
+   "ko": "땅사제",
+   "slot": 14,
+   "frame": 3
+  },
+  {
+   "x": 1232,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "earth_priest",
+   "ko": "땅사제",
+   "slot": 14,
+   "frame": 4
+  },
+  {
+   "x": 1344,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "wind_priest",
+   "ko": "바람사제",
+   "slot": 15,
+   "frame": 1
+  },
+  {
+   "x": 1456,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "wind_priest",
+   "ko": "바람사제",
+   "slot": 15,
+   "frame": 2
+  },
+  {
+   "x": 1568,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "wind_priest",
+   "ko": "바람사제",
+   "slot": 15,
+   "frame": 3
+  },
+  {
+   "x": 1680,
+   "y": 336,
+   "w": 112,
+   "h": 112,
+   "key": "wind_priest",
+   "ko": "바람사제",
+   "slot": 15,
+   "frame": 4
+  }
+ ],
+ "qa": {
+  "atk_cells_min_opaque": 3798,
+  "atk_cells_max_opaque": 5242,
+  "atk_magenta_left_total": 0,
+  "atk_spill_soft_total_before_despill": 315,
+  "atk_spill_soft_total": 0,
+  "atk_bottom_values": [
+   108,
+   109
+  ],
+  "atk_height_range": [
+   98,
+   104
+  ],
+  "static_cells_min_opaque": 4019,
+  "static_cells_max_opaque": 5421,
+  "static_magenta_left_total": 0,
+  "static_spill_soft_total": 0,
+  "static_bottom_values": [
+   108,
+   109
+  ]
+ }
+}
