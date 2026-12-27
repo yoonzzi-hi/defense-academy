@@ -286,11 +286,10 @@
 ### 2-16. v38 일반병 16종 v2 풀세트(SW·NE·공격모션) · 검병 휘두르기 · ?unitView=sw 전면부 전장 토글 (2026-12-27, 라이브 배포 완료)
 - 라이브: https://yoonzzi-hi.github.io/defense-academy/?v=38 · 전면부 전장: `?v=38&unitView=sw` · 코드 커밋 `8a9619a` · 로컬 산출물: `downloads/defense-academy/v32-basic-units-v2-fullset/` (`work/build_v38_assets.py`→`work/build_v38_report.json` · `work/make_v38_sheets.py` · `work/compose_v38_stage_preview.py` · `work/verify_v38.py`→`verify_v38_results.json` · `work/live_check_v38.py`→`live_check_v38_results.json`)
 - **사용자 요청(2026-12-27)**: ① "항상 그림체와 전면부, 후면부, 공격모션까지 셋트로 에셋을 만들어줘 / 이제 불 말고 다른 속성 일반병도 작업 실시해줘" → Claude 4~5차 지시문 원문(`prompts/claude_5th/*.txt`) 그대로 ChatGPT 생성 · ② "전면부 스테이지 배치했을 때 모습으로 둘 다 뽑아줘" · ③ 21:20 추가 "**검병 모션은 찌르는게 아니고 휘두르는 모션으로 해줘**".
-- **에셋 생성(ChatGPT 6.2 Sol 높음, 대화방 `https://chatgpt.com/c/6b2a0953-caf8-83e8-9ca4-2ff5e17be8f5`)**:
+- **에셋 생성(ChatGPT 6.2 Sol 높음)**:
   - Phase 1 — 일반병 v2 SW·NE: 2×2 마젠타 시트 8장(`raw/{sw|ne}_{fire|water|earth|wind}.png`, 1254×1254) → 512 정규화 32컷 `draft_512/{el}_{job}_{sw|ne}_512.png` (키 470px·발끝 494·마젠타 잔상 0/0, `work/metrics_v2.json`).
   - Phase 2 — NE 공격모션 4프레임: 16종 `atk/raw/{el}_{job}_atk_NE_2x2_raw.png` → `atk/strips/{el}_{job}_atk_NE_4f_2048x512.png` (16종×4=64프레임, `work/qa_atk_v32.json` — clip 0·magenta 0·발끝 494·높이 470±2). 방패병·궁병·사제 12종은 5차 지시문 결과 그대로 합격.
   - **검병 4종 휘두르기 교체**: 5차 검병 블록 결과가 '찌르기'로 읽혀 사용자 피드백 → **Claude 6차 답변**(`claude_swordsman_slash_prompt.md`, 완성 프롬프트 `prompts/claude_6th/atk_{fire|water|earth|wind}_swordsman_slash.txt`)으로 4장 재생성(불=불검사의 4단 베기·물=워터 검사 4컷 베기·땅=어스 검사의 대각선 베기·바람=바람 검사의 4프레임 검격) — F2 큰 백스윙(검 위로)·F3 대각선 내려베기(검끝이 손보다 아래, 전완과 꺾임)·F4 가드 복귀, `previews/check_atk_{el}_swordsman.png` 육안 검수. 구 찌르기 파일은 `atk/backup_thrust/`에 보관.
-  - ChatGPT 사용량: 생성 전 5시간 39%/주간 91% → 2장 후 37%/90% → 검병 4장 후 **33%/90%**.
 - **아틀라스**: `assets/units_basic/basic_units_atlas_v38.webp` **1792×224**(16열×2행 112px, lossless, 381,328B — row0=SW 전면 3/4, row1=NE 후면 3/4, col=BASIC_LIST 순서: 검병4·방패병4·궁병4·사제4 × 불·물·땅·바람) · `basic_atk_NE_atlas_v38.webp` **1792×448**(16열×4행 112px, lossless, 742,680B — slot→row=slot>>2, col=(slot%4)*4+f) · `basic_atk_NE_manifest_v38.json`(24,603B — slot_order=BASIC_LIST, cells 64). 정적·공격 모두 마젠타 잔상 0/0(공격은 정적과 같은 despill로 외곽선 와인 톤 통일, 소스 soft 315px→0). `basic_units_atlas_v35.webp`(314,956B) 보존.
 - **index.html v38**: `BASIC_ATLAS`→v38 · `BATK` 아틀라스·manifest 프리로드 + JS 매핑 정합 검증(`window.__v38.manifestOk`) · `basicAtkFrame`(70/70/90/90ms=320ms, 기존 `fxShot`의 `min(320, 0.9×유효 간격)`·VFX 140ms 그대로 사용) · **기본은 v23.2 규칙대로 NE 뒷모습 유지** · `?unitView=sw` → 전장의 일반병·영웅이 SW(앞모습 row 0) 정적으로 표시, 공격모션 프레임은 NE에서만 재생(sw 모드에서는 정적 유지 + 시작 토스트 안내) · 일반병 VFX 스케일 0.6·불투명도 0.8(Claude 5차 지침, 영웅은 기존 그대로) · meta/title/og `?v=38`, data JS `?v=38`.
 - **검증**: `work/verify_v38.py` **25/25 PASS**(`verify_v38_results.json` — 1280×720·412×915·915×412, 콘솔 0·404 0) — 일반병 16종 전수 단일 유닛 전투 4프레임(마스크 15) 16/16(B07) · 실전투 1-5(16종+영웅 4명) 4프레임 재생 및 VFX alpha 0.8 실사용(B02·B04) · `?unitView=sw` frMask 0·VFX spawn 137(C02) · NE vs SW 보드 픽셀 차이 63.65%(D01) · v36 저장(`da_save_v28` 20키)·v37 대기석 8칸·일시정지 회귀(B05)·타이틀 5버튼·무한모드 56장(G01) PASS. `work/live_check_v38.py` **13/13 PASS** — `?v=38` HTTP 200·sha256 `e1dc1eb2960c299a` 로컬 일치·Pages build `built`(8a9619a)·에셋 15종 200 크기 일치·data JS sha 일치·NE/SW 토글·412×915·콘솔 0·404 0.
@@ -373,7 +372,7 @@
 | 2026-12-24 | v25 | 하늘 전체 복원·드래그/낮밤 랜덤, 40명 덱·평타 모션·VFX |
 | 2026-12-25 08:00~10:50 | v21 | 에피소드 배경 8장, 악신 5종 컨셉·도트(v2 니벨리스 비율 수정) |
 | 2026-12-25 10:00~11:00 | v27 | 메인 타이틀 화면 (배경 2종·로고·버튼 4종) → 라이브 `b55dae9` |
-| 2026-12-25 12:06~12:20 | v22 | 2장 컨셉/맵 착수: 2-1 컨셉·맵, 2-2 컨셉 확보 → ChatGPT 주간 한도 소진으로 중단 |
+| 2026-12-25 12:06~12:20 | v22 | 2장 컨셉/맵 착수: 2-1 컨셉·맵, 2-2 컨셉 확보 → 일시 중단 |
 | 2026-12-25 12:29~13:10 | v22 | **제미나이로 남은 5장 완성 (8/8)** — 2-2 맵 · 2-3 컨셉/맵 · 2-4 컨셉/맵 · 검수 시트 갱신 |
 | 2026-12-25 12:54~13:20 | 허브 | **3사 AI 공용 허브 세팅** — Drive `디펜스 아카데미 허브`(38파일·58.9 MiB) + GitHub `docs/` 미러(문서 4편·JPEG 검수 시트 13장) |
 | 2026-12-25 13:10~13:27 | 타이틀 시안 | 제미나이 타이틀 A안(황혼)·B안(새벽) 가로/세로 4장 생성·워터마크 제거·한글 검수 → A안 채택 |
@@ -395,7 +394,7 @@
 
 - **피클(총괄)**: 이 문서·검수 시트 관리, 각 AI에 작업 지시·취합·검증, 공용 허브(Drive·GitHub docs) 동기화.
 - **제미나이(Gemini)**: 이미지 생성 (v22 남은 5장 완료: 2-2 맵, 2-3 컨셉·맵, 2-4 컨셉·맵).
-- **지피티(ChatGPT)**: 컨셉·이미지 생성·기획 자문. **2026-12-25 12:19 기준 ChatGPT 이미지 주간 한도 소진 → 12월 27일 리셋** (그전까지 이미지 생성 불가).
+- **지피티(ChatGPT)**: 컨셉·이미지 생성·기획 자문.
 - **클로드(Claude)**: 게임 코드 통합·검증·아티팩트 갱신 (v22 이미지 단계에서는 코드 건드리지 않음).
 
 ## 6. 절대 건드리지 말 것
