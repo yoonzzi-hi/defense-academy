@@ -2,7 +2,7 @@
 
 > **제미나이 · 지피티 · 클로드 공용 마스터 문서 (3사 AI 공용 허브)**
 > 이 문서 하나만 먼저 읽으면 현재 버전·확보 에셋·남은 할 일·핵심 규칙이 전부 파악됩니다.
-> 마지막 갱신: **2026-12-27** · 갱신자: 피클(v38 — 일반병 16종 v2 풀세트·검병 휘두르기·?unitView=sw)
+> 마지막 갱신: **2026-12-27** · 갱신자: 피클(v39 — ?debug=1 FPS·전투 로그 패널 · WCAG 색 대비 자동검사·보정)
 >
 > **이 문서의 사본 2곳 (같은 내용):**
 > - Google Drive 공용 허브 루트: `디펜스 아카데미 허브 / 00_PROJECT_STATUS.md`
@@ -15,12 +15,12 @@
 | 항목 | 내용 |
 |---|---|
 | 프로젝트 | **디펜스 아카데미** — 7레인 × 10행 등각 타워/카드 디펜스 게임 (40명 영웅, 4기숙사) |
-| 현재 라이브 배포 | **v38 = 일반 병종 16종 v2 풀세트(SW 전면부 16컷·NE 후면부 16컷·NE 공격모션 4프레임 64컷, 검병 4종 휘두르기 교체) + `?unitView=sw` 전면부 전장 토글 (2-16) + v37(2-15) + v36(2-14) + v35: v27 픽셀 타이틀·레트로 픽셀 RPG UI·일반 병종 16종·스토리 모집(56장)** — https://yoonzzi-hi.github.io/defense-academy/?v=38 · 전면부 미리보기 `?v=38&unitView=sw` |
-| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `8a9619a` (v38, GitHub Pages branch `main`) · 직전 `5b9d299`(v37 docs)·`b4e590d`(v37)·`1a88268`(v36)·`4acf22d`(v35) |
+| 현재 라이브 배포 | **v39 = `?debug=1` 전용 FPS 오버레이·전투 로그 JSON 복사 패널 + WCAG 2.1 색 대비 자동검사·가독성 보정 6곳 (2-17) + v38 일반병 16종 v2 풀세트·`?unitView=sw`(2-16) + v37(2-15) + v36(2-14) + v35** — https://yoonzzi-hi.github.io/defense-academy/?v=39 · 디버그 `?v=39&debug=1` · 디버그+전면부 `?v=39&debug=1&unitView=sw` |
+| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `a6caf60` (v39, GitHub Pages branch `main`) · 직전 `8a9619a`(v38)·`bd39f85`(v38 docs)·`5b9d299`(v37 docs)·`b4e590d`(v37)·`1a88268`(v36)·`4acf22d`(v35) |
 | 공용 허브 (Drive) | **디펜스 아카데미 허브** — https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89 |
 | 공용 허브 (GitHub 미러) | https://github.com/yoonzzi-hi/defense-academy/tree/main/docs |
-| 최근 완료 작업 | **v38 배포 (2026-12-27 21:55, `8a9619a`)** — 일반병 16종 v2 풀세트(전면부 SW 16컷 · 후면부 NE 16컷 · NE 공격모션 4프레임 64컷, ChatGPT 생성 · 검병 4종 '휘두르기' 교체) · `?unitView=sw` 전면부 전장 토글 · 일반병 VFX 스케일 0.6/투명도 0.8 — 상세는 2-16 · v37(2-15)·v36(2-14)·v35(2-13) 그대로 유지 |
-| 다음 단계 (미착수) | 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작 및 통합(4장 「생명을 삼키는 숲」) · 2장 자연 난이도(실플레이) 튜닝 · **안드로이드 실기기에서 v38 일반병 v2 가독성·검병 휘두르기 모션 320ms 페이스·VFX 0.6 스케일·`?unitView=sw` 확인** · v35 검수에서 남은 항목(v31 `ch1_01`~`04` 미사용 등) |
+| 최근 완료 작업 | **v39 배포 (2026-12-27 22:30, `a6caf60`)** — `?debug=1` 전용 FPS·전투 로그 JSON 디버그 패널(일반 모드 DOM 0) · 3뷰포트 WCAG 색 대비 자동검사(보정 전 18실패→보정 후 0, 최저 4.97:1) · `ch1_01~04` 12참조 확인(삭제 보류) — 상세는 2-17 · v38(2-16)·v37(2-15)·v36(2-14)·v35(2-13) 그대로 유지 |
+| 다음 단계 (미착수) | 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작 및 통합(4장 「생명을 삼키는 숲」) · 2장 자연 난이도(실플레이) 튜닝 · **안드로이드 실기기에서 `?debug=1` FPS(전투 중 12유닛+VFX 50fps 이상)·320ms 공격모션·VFX 0.6·속성 식별·`?unitView=sw` 확인** · Claude 과제 3 밸런스(전투 로그 JSON 실플레이 3전략×3~5판 분석) · `ch1_01~04`는 현역(12참조)이라 삭제 보류 — 새 일러스트 교체 시에만 대체 |
 
 ---
 
@@ -297,6 +297,31 @@
 - **검수 시트**: `previews/basic_units_16_v2_sw_ne_sheet.png`(1836×1810 — 16종 SW·NE 짝) · `previews/basic_units_16_atk_NE_sheet.png`(2662×1052 — 16종×4프레임) · `previews/stage_placement_sw_vs_ne_preview.png`(1408×1165 — 실전투 캡처 위 NE vs SW 비교+확대) → GitHub `docs/sheets/v38_*.jpg`(634/610/585 KB). 라이브 캡처: `previews/v38_live_battle_ne_1280x720.png` · `v38_live_battle_sw_1280x720.png` · `v38_live_battle_412x915.png` · `v38_live_shop_sw_1280x720.png`.
 - **한계**: 안드로이드 실기기 미확인(헤드리스 Chromium) — 112px에서 휘두르기 궤적 가독성·320ms 페이스·VFX 0.6 스케일 체감·철모 청보라/외곽선 톤 확인 필요. `?unitView=sw` 에서는 공격 프레임 미재생(정적 SW 유지).
 
+### 2-17. v39 ?debug=1 FPS·전투 로그 디버그 패널 · WCAG 색 대비 자동검사·보정 (2026-12-27, 라이브 배포 완료)
+- 라이브: https://yoonzzi-hi.github.io/defense-academy/?v=39 · 디버그: `?v=39&debug=1` · 디버그+전면부: `?v=39&debug=1&unitView=sw` · 코드 커밋 `a6caf60` (GitHub Pages built 확인) · 로컬 산출물: `downloads/defense-academy/v33-v39-debug-contrast/` (`work/contrast_audit_v39.py`→`contrast_audit_report.md`·`contrast_audit_raw.json`, `work/verify_v39.py`→`verify_v39_results.json`, `work/live_check_v39.py`→`live_check_v39_results.json`, `work/ch1_refs_report.md`, `work/make_contrast_before_after_v39.py`).
+- Claude 7차 최우선 과제 중 **쿼터 0원·기존 화면 무영향** 준비 항목: ① `?debug=1` FPS 오버레이·전투 로그 JSON(과제 1·3 준비) ② 3뷰포트 WCAG 색 대비 자동검사·보정(과제 2) ③ `ch1_01~04` 참조 현황 확인(과제 2 정정). 이미지 생성 0회.
+- **`?debug=1` 디버그 패널(일반 모드 영향 0)**: `DEBUG=(new URLSearchParams(location.search).get('debug')==='1')`일 때만 DOM 생성. 일반 `?v=39`에서는 `#dbgPanel` 0개·`window.__debug` 없음·로그 수집 0·주기 갱신 0(verify B01). 우하단 고정 272×177(≤520px: 248×177, bottom 56px로 모바일 하단 버튼줄 위), **접기/펼치기**·**로그 JSON 복사**·**로그 초기화** 버튼.
+  - 표시: 실시간 FPS(최근 30프레임 이동평균 현재·평균·최저·최소순간·표본) · 해상도/DPR/뷰(NE·SW) · 활성 유닛(아군·적)/VFX 수 · 모드/스테이지/phase/골드/교문 · 누적 라운드 로그 요약.
+  - 전투 로그 자동 수집(스키마 `defense-academy-debug-log-v1`, `window.__v39.log`): 라운드별 `stageId`·`result`(win/lose/aborted)·`cleared`·`runCleared`·시작/종료 `gold`·`hp`(교문)·`lineup`(영웅/일반병 수·코스트 합계·유닛 목록·성급)·`durationSec`·`counters`(`motionStarts`·`motionHeroStarts`·`motionBasicStarts`·`motionFrames`·`attackIntervalClamped`·`motionDurationClamped`·`swStaticAttacks`)·`vfxSpawned`·`loseReason`, `fps`, `env`, `totals`.
+  - 후크(`if(DEBUG)` 가드): `start()`→`dbgRoundStart`, `step()` 승리/패배→`dbgRoundEnd('win'/'lose')`, `reset()`→`dbgAbort`('aborted'), `loop()`→`dbgFrame`, `fxShot()`→`dbgMotion`, `fxNoteAtk()`→`dbgMotionFrame`.
+  - 복사: `navigator.clipboard.writeText` 성공 시 상태줄 `복사 완료 ✓` + 토스트(`전투 로그 JSON을 복사했어요 (N라운드)`), 실패(권한 거부·비보안 컨텍스트) 시 `#dbgFallback` 텍스트 모달(전체 선택·닫기)로 폴백.
+  - `?debug=1&unitView=sw` 병행: 전면부 정적 전장에서도 패널·로그 수집(`swStaticAttacks`만 증가, `motionFrames` 0).
+- **WCAG 2.1 색 대비 자동검사·보정**: 3뷰포트(1280×720·412×915·915×412) × 8화면(타이틀·덱 편성·1-2 상점·1-2 전투·1-5 전투·상세카드 일반병/영웅·일시정지·옵션 모달)의 실제 렌더링 DOM 텍스트를 같은 순간 스크린샷 픽셀 배경 샘플링으로 대비 계산(일반 4.5:1, 큰 글씨·아이콘 3.0:1; 비활성 disabled·가려짐/잘림·캔버스 텍스트 제외; text-shadow·반투명·배경 변동 큰 항목은 '수동확인' 분리).
+  - **보정 전(v38 `8a9619a`)**: 노드 1,046 · 실패 **18**(확정 14 + 수동확인 4) → **보정 후(v39 `a6caf60`)**: 노드 1,042 · 실패 **0** · 최저 대비 **4.97:1**(`#re` 리롤 버튼).
+  - 실제 확정 실패 → CSS 6곳만 미세 보정(레트로 픽셀 RPG 톤 유지):
+    1. `.tier-1{--m:#d08a4e;--h:#f5c48f;--s:#b06a3a}` 추가 — 1코스트 카드에 `--m/--h/--s`가 없어 `#unitCard` 판매 버튼·비용 배지 배경이 사라진 상태(어두운 글자) → 판매 `1.10~1.71 → 6.90`, 비용 배지 `1.35 → 6.54`
+    2. `.cb` 글자색 `#1d1209 → #120b05`
+    3. `#unitCard .uc-sell` 글자색 `#1d1209 → #120b05`
+    4. `.bench-card.tier-1 .cb` 그라디언트 `#f0b07a/#c8743a/#7d4420 → #f5c48f/#d08a4e/#b06a3a`
+    5. `#re` 리롤 버튼 그라디언트 `#6b98ec/#3a6fd8/#274b9c → #4270c8/#2f5fc4/#1f4088` — 흰 글씨 `3.99~4.04 → 4.97~5.01`
+    6. `.ic.ic-basic`의 `background-image:none!important`가 `background:linear-gradient(...)`를 지워 '일' 배지 배경이 투명(1.51~1.78:1)이던 것 → `background:linear-gradient(...)!important`로 복원 `7.29~7.60`
+  - 오탐 구분: 타이틀은 글자가 이미지 버튼(webp)에 포함되어 DOM 검사 제외(수동), 캔버스 내부 텍스트(피해 숫자·`패배` 등)는 DOM 밖으로 제외, 비활성(disabled)·가려진 글씨·잘린 배지는 집계 제외. 최종 잔여 '수동확인' 0건.
+  - 비교 이미지: `previews/contrast_before_after_v39.png` → GitHub `docs/sheets/v39_contrast_before_after.jpg`.
+- **`ch1_01~04` 참조 현황(삭제 보류)**: Claude가 "참조 0건"으로 가정했으나 실제 `index.html`에 **12건 현역 참조**(CSS `#c1Back` L561–564 · HTML `#ch1Cut .c1Img` L1315–1318 · JS `CH1_STORY`/`CH1_AWAKEN` 장면 데이터 L2561/2568/2576/2586). v31 1-1 스토리·지휘관 각성 컷신에서 전체 화면 일러스트+블러 배경으로 실사용. 4장 합 476,158B, sha256 보존 — **삭제하지 않음**(상세 `work/ch1_refs_report.md`).
+- **검증**: `work/verify_v39.py` **30/30 PASS**(`verify_v39_results.json`) — 일반 `?v=39` 패널 DOM 0(B01)·manifest/아틀라스/ch1 4장 로드(B02)·v36 저장·v37 대기석 8칸(B03)·NE 16종 4프레임 16/16(B04)·SW 16종 정적(C02)·`?debug=1` 패널·FPS 갱신(D01)·접기/펼치기(D02)·1-2 승리 로그(D03)·클립보드 복사(D04)·권한 거부 폴백 모달(D05)·로그 초기화(D06)·간격/길이 클램프 카운트·reset 중단 로그(D07)·1-5 패배 로그(D08)·`?debug=1&unitView=sw`(E01·E02)·412×915·915×412 패널 적합(F01·G01) — 콘솔 오류 0·404 0. `work/live_check_v39.py` **14/14 PASS** — `?v=39` HTTP 200 1,744,847B·sha256 `034b01017feff13b…`·Pages built `a6caf60`·에셋 15종 200·`?v=39&debug=1` 로그·JSON 복사·`?v=39&debug=1&unitView=sw`·412×915.
+- **캡처**: `previews/debug_panel_1280x720.png` · `previews/debug_panel_412x915.png` · `previews/contrast_before_after_v39.png` → GitHub `docs/sheets/v39_debug_panel.jpg`·`v39_debug_panel_mobile.jpg`·`v39_contrast_before_after.jpg`.
+- **한계**: 안드로이드 실기기 미확인(헤드리스 Chromium DPR 1/2) — 폰에서 `?debug=1`로 12유닛+VFX 시 50fps 이상인지, 320ms 공격모션·VFX 0.6 체감은 실기기 확인 몫. 1280×720에서는 패널이 우하단 하단 버튼줄 일부를 덮을 수 있어 접기로 피한다(모바일은 하단 버튼줄 위에 표시).
+
 ## 3. 2장 에셋 제작 완료 기록 — 제미나이(Gemini)가 마무리한 5장 (2026-12-25, 8/8 완성)
 
 **순서: 2-2 맵 → 2-3 컨셉 → 2-3 맵 → 2-4 컨셉 → 2-4 맵** — 전부 완료 (Gemini Nano Banana 3, 1회씩 성공)
@@ -362,6 +387,7 @@
 | 2026-12-26 | **v36** | **저장하고 나가기·최종보스 패배 규칙·버그 정리** — 상세 2-14 |
 | 2026-12-26 | **v37** | **총기 이펙트 크기 수정·전장 아래 대기석·카드 글씨 비율** — 상세 2-15 |
 | 2026-12-27 | **v38** | **일반병 16종 v2 풀세트(SW·NE 32컷 + NE 공격모션 64프레임, 검병 4종 휘두르기 교체)·`?unitView=sw` 전면부 전장 토글** — 상세 2-16 |
+| 2026-12-27 | **v39** | **`?debug=1` FPS·전투 로그 JSON 디버그 패널 + WCAG 색 대비 자동검사·보정(tier-1 변수·판매 버튼·리롤 버튼·일반병 아이콘) + `ch1_01~04` 12참조 확인(삭제 보류)** — 상세 2-17 |
 
 ---
 
