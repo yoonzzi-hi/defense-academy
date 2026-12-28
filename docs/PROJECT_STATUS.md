@@ -2,7 +2,7 @@
 
 > **제미나이 · 지피티 · 클로드 공용 마스터 문서 (3사 AI 공용 허브)**
 > 이 문서 하나만 먼저 읽으면 현재 버전·확보 에셋·남은 할 일·핵심 규칙이 전부 파악됩니다.
-> 마지막 갱신: **2026-12-27** · 갱신자: 피클(v39 — ?debug=1 FPS·전투 로그 패널 · WCAG 색 대비 자동검사·보정)
+> 마지막 갱신: **2026-12-28** · 갱신자: 피클(v40 — 가로 전용 전환 · 회전 안내 오버레이 · 1장 스토리 정합 · 저장 shim)
 >
 > **이 문서의 사본 2곳 (같은 내용):**
 > - Google Drive 공용 허브 루트: `디펜스 아카데미 허브 / 00_PROJECT_STATUS.md`
@@ -15,12 +15,12 @@
 | 항목 | 내용 |
 |---|---|
 | 프로젝트 | **디펜스 아카데미** — 7레인 × 10행 등각 타워/카드 디펜스 게임 (40명 영웅, 4기숙사) |
-| 현재 라이브 배포 | **v39 = `?debug=1` 전용 FPS 오버레이·전투 로그 JSON 복사 패널 + WCAG 2.1 색 대비 자동검사·가독성 보정 6곳 (2-17) + v38 일반병 16종 v2 풀세트·`?unitView=sw`(2-16) + v37(2-15) + v36(2-14) + v35** — https://yoonzzi-hi.github.io/defense-academy/?v=39 · 디버그 `?v=39&debug=1` · 디버그+전면부 `?v=39&debug=1&unitView=sw` |
-| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `a6caf60` (v39, GitHub Pages branch `main`) · 직전 `8a9619a`(v38)·`bd39f85`(v38 docs)·`5b9d299`(v37 docs)·`b4e590d`(v37)·`1a88268`(v36)·`4acf22d`(v35) |
+| 현재 라이브 배포 | **v40 = 가로 전용 전환(세로 CSS·분기·세로 에셋 제거, 회전 안내 오버레이+루프 정지, 전체화면 가로 고정 토글, manifest landscape/fullscreen) + 1장 스토리 정합(1-2 흑백의 교정·1-3 오작동하는 홀로그램+엘라·1-4 네 가지 색 하나의 팀+잿빛 문지기+브란·라비+에필로그, 임시 1-5 통합, `data/story_ch1.js` 분리, v28→v29 저장 shim) (2-18) + v39(2-17)·v38(2-16)·v37~v35** — https://yoonzzi-hi.github.io/defense-academy/?v=40 · 디버그 `?v=40&debug=1` · 전면부 `?v=40&debug=1&unitView=sw` |
+| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `3d9eb63` (v40, GitHub Pages branch `main`) · 직전 `a6caf60`(v39)·`8a9619a`(v38)·`bd39f85`(v38 docs)·`5b9d299`(v37 docs)·`b4e590d`(v37)·`1a88268`(v36)·`4acf22d`(v35) |
 | 공용 허브 (Drive) | **디펜스 아카데미 허브** — https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89 |
 | 공용 허브 (GitHub 미러) | https://github.com/yoonzzi-hi/defense-academy/tree/main/docs |
-| 최근 완료 작업 | **v39 배포 (2026-12-27 22:30, `a6caf60`)** — `?debug=1` 전용 FPS·전투 로그 JSON 디버그 패널(일반 모드 DOM 0) · 3뷰포트 WCAG 색 대비 자동검사(보정 전 18실패→보정 후 0, 최저 4.97:1) · `ch1_01~04` 12참조 확인(삭제 보류) — 상세는 2-17 · v38(2-16)·v37(2-15)·v36(2-14)·v35(2-13) 그대로 유지 |
-| 다음 단계 (미착수) | 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작 및 통합(4장 「생명을 삼키는 숲」) · 2장 자연 난이도(실플레이) 튜닝 · **안드로이드 실기기에서 `?debug=1` FPS(전투 중 12유닛+VFX 50fps 이상)·320ms 공격모션·VFX 0.6·속성 식별·`?unitView=sw` 확인** · Claude 과제 3 밸런스(전투 로그 JSON 실플레이 3전략×3~5판 분석) · `ch1_01~04`는 현역(12참조)이라 삭제 보류 — 새 일러스트 교체 시에만 대체 |
+| 최근 완료 작업 | **v40 배포 (2026-12-28 21:30, `3d9eb63`)** — 가로 전용 전환(세로 CSS 15블록·세로 분기·세로 에셋 5장 archive 이동, `#rot` 회전 오버레이+Loop 정지, `⛶ 전체화면 · 가로 고정`, manifest+아이콘 192/512) · 1장 스토리 정합(`data/story_ch1.js` 분리, 1-2 「흑백의 교정」 중복 0, 1-3 브리핑+인트로+엘라, 1-4 브리핑 2장면+보스 「잿빛 문지기」 HP 900+브란·라비+에필로그, 임시 1-5 삭제+`loadSnap` v29 shim, 영웅 유실 0 마이그레이션) · 신규 이미지 에셋 0장 · 검증 27/27 PASS·라이브 5/5 PASS — 상세는 2-18 · v39(2-17)·v38(2-16) 그대로 유지 |
+| 다음 단계 (미착수) | **v41a 허브 조작 MVP**(`Loop` 모드 전환·허브 캔버스·탭 이동+조이스틱·임시 배경 광장/불 기숙사·`da_hub_v40`) → v41b 허브 아트 → v42 구역 확장 → v43 1장 완성(다중 웨이브·홀로그램 스프라이트·`HERO_PARTY` 축소) · **안드로이드 실기기에서 v40 확인(회전 오버레이 표시/복귀 시 재개·`⛶ 전체화면 · 가로 고정` 토글·가로 주소창 가림·터치감)과 `?debug=1` FPS(전투 중 12유닛+VFX 50fps 이상)·320ms 공격모션·VFX 0.6·속성 식별·`?unitView=sw`** · 2장 자연 난이도(실플레이) 튜닝 · 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작·통합 |
 
 ---
 
@@ -321,6 +321,27 @@
 - **캡처**: `previews/debug_panel_1280x720.png` · `previews/debug_panel_412x915.png` · `previews/contrast_before_after_v39.png` → GitHub `docs/sheets/v39_debug_panel.jpg`·`v39_debug_panel_mobile.jpg`·`v39_contrast_before_after.jpg`.
 - **한계**: 안드로이드 실기기 미확인(헤드리스 Chromium DPR 1/2) — 폰에서 `?debug=1`로 12유닛+VFX 시 50fps 이상인지, 320ms 공격모션·VFX 0.6 체감은 실기기 확인 몫. 1280×720에서는 패널이 우하단 하단 버튼줄 일부를 덮을 수 있어 접기로 피한다(모바일은 하단 버튼줄 위에 표시).
 
+### 2-18. v40 가로 전용 전환 · 1장 스토리 정합 (2026-12-28, 라이브 배포 완료)
+- 라이브: https://yoonzzi-hi.github.io/defense-academy/?v=40 · 디버그: `?v=40&debug=1` · 코드 커밋 `3d9eb63` (GitHub Pages built 확인) · 신규 이미지 에셋 **0장**(매니페스트 아이콘 2장은 기존 타이틀 아트 로컬 리사이즈)·로컬 산출물: `downloads/defense-academy/v40-work/` (`verify_v40.py` → `verify_v40_results.json` **27/27 PASS**, `live_check_v40.py` → `live_check_v40_results.json` **5/5 PASS**, 캡처 6장 `v40_title_1280x720.png`·`v40_portrait_overlay_412x915.png`·`v40_ch1_2_story_1280x720.png`·`v40_ch1_3_intro_1280x720.png`·`v40_ch1_4_boss_1280x720.png`·`v40_battle_915x412.png`).
+- **가로 전용(Landscape-only)**:
+  - CSS `@media (orientation:portrait)` 블록 15곳 전부 삭제(세로 전용 레이아웃·`--rows`/cqh 계산 포함) — `index.html`에 `portrait` 문자열 0건, `(orientation:landscape) and (max-height:520px)` 소형 가로 쿼리 16곳 유지. JS 세로 분기(`tutLayoutBubble` portrait 후보열) 삭제.
+  - 세로 전용 에셋 5장(`assets/title/title_bg_port.webp`, `assets/title_v30/title_bg_port.webp`·`title_ui_port.webp`·`title_ui_endless_port.webp`, `assets/title_v28/title_A_port.webp`) `git mv` → `archive/title_v30_portrait/` 보존, 참조 0건(라이브 옛 경로 404 확인).
+  - **회전 안내 오버레이 `#rot`**: `innerHeight>innerWidth && (pointer:coarse || innerWidth<900)`일 때만 표시(데스크톱 세로 창 1000×1200은 막지 않음). 문구 "가로 화면으로 돌려서 플레이해 주세요 / 회전이 안 되면 화면 자동 회전을 켜 주세요". 표시 중 `Loop.setPause('rot', true)`로 메인 루프·ch0/ch1/CP/튜토리얼 루프 정지(전투 `playTime`·`timer`·`left` 정지 검증), 가로 복귀 시 120ms+rAF 후 자동 해제 + `last = performance.now()`로 dt 폭주 방지. `visibilitychange`도 `Loop.setPause('hidden')`에 연동.
+  - **타이틀 `⛶ 전체화면 · 가로 고정` 토글 `#tsFull`**: `requestFullscreen()` + `screen.orientation.lock('landscape')`를 try/catch·Promise 거부 무시로 호출(iOS 등 미지원 안전 폴백), 전체화면 해제 시 `orientation.unlock()`. 헤드리스 Chromium에서 켜기/끄기·라벨·`aria-pressed` 정상 확인.
+  - `manifest.webmanifest` 추가(`display:"fullscreen"`, `orientation:"landscape"`, `start_url:"./?v=40"`, 192/512 아이콘 `assets/icons/icon-192.png`·`icon-512.png` — 기존 타이틀 아트 중앙 크롭+로고 합성 로컬 생성). `meta description` "모바일 가로 전용 오토 디펜스" 반영, `user-scalable=no` 미추가, `?debug=1` 패널 유지.
+  - 5개 가로 뷰포트(1280×720·1920×1080·915×412·850×380·780×360) 타이틀·덱 편성·전투 세트 화면 넘침 0·콘솔 0·404 0. 412×915 터치 에뮬레이션 진입 시 `#rot` 전체화면 표시 → 915×412 전환 시 자동 해제 확인.
+- **1장 스토리 정합 + `data/story_ch1.js` 분리**:
+  - 1장 대본(`STORY_CH1`: `spk`·`story`(1-1)·`awaken`·`post`(1-2 상단 패널)·`intro`(1-2/1-3/1-4)·`briefs`(1-3/1-4 전투 전 컷신)·`recruits`(1-2/1-3/1-4))을 `data/story_ch1.js?v=40`로 분리 로드(대사 한 줄 최대 52자, 70자 이내 보장 · 자동 재생 3줄 오버플로 0 검증). 1장 스포일러 금지어(적대 세력 명칭·발터 정체) grep 0건.
+  - 0장→1-1 유지 + `ch1_02` 끝에 발터 "빈 그릇일수록 많은 색을 담을 수 있단다…" 복선 1줄 보강(1-1 스토리 17→18줄). `CH1_POST` 교체본 "제1장 · 1-2 — 흑백의 교정"(9줄 — 같은 줄이 ch1_02에 있어 중복 제외) → `STORY_RECRUITS['1-2']` 교체본 "1-2 — 흑백의 교정"(10줄: 호루라기→이그젤·아일라 합류) 순서로 이어붙여 중복 대사 0건. 두 컷신 모두 제목 "1-2 — 흑백의 교정" 통일(옛 "무채색 판별식"·"첫 실전 임무" 제거). 기존 1-2 전투 유지.
+  - `STAGES` 8스테이지 정합(1-5 삭제, 1-4에 보스 통합): 1-1 기억을 잃은 입학생 · 1-2 흑백의 교정 · 1-3 오작동하는 홀로그램 · 1-4 네 가지 색, 하나의 팀 · 2-1~2-4. `STAGES` 이름 복붙 제거, `intro`·`brief` 필드로 1장 인트로 카드 3장 연결.
+  - **1-3**: 전투 전 브리핑 컷신(`ch1_3pre`, 아일라·모아·이그젤·다몬·루안·루크 — 영웅 초상은 heroes40 아틀라스 재사용) + 인트로 카드("1-3 오작동하는 홀로그램") → 1-3 전투(기존 낙서 8·지각 6 스탯/구성 유지, 5개 열 개방) → 클리어 후 엘라 합류(`STORY_RECRUITS['1-3']` 신설, 8줄).
+  - **1-4**: 전투 전 2장면 브리핑(`ch1_4pre`: 장면1 임무 브리핑 — 기존 `ch1_05_first_mission` 배치 / 장면2 결성 8줄) + 인트로 카드(보스 「잿빛 문지기」) → 전투: `잿빛 낙서 12 · 잿빛 지각 8 · 잿빛 골렘 4`(기존 스프라이트 로컬 채도 제거 필터, 스탯 동일) + 보스 「잿빛 문지기」(`E['잿빛 문지기']` = 구 임시 1-5 '보스' HP 900, `MON` 스프라이트 별칭, 제한 45초로 구 1-5와 동일) → 클리어 후 브란·라비 합류 + 에필로그(발터의 색 빠진 속성석 복선, "— 제2장으로") 12줄.
+  - **저장 호환 shim**: `saveSnap` `v:29`·`ch:round>=4?2:1`, `loadSnap` `migrateSnapV29` — 구 v28 저장은 `round>=4 → round-1` 후 v29 재저장(구 1-5 저장 round 4→3 1-4, 2-1 round 5→4, 2-4 round 8→7). v28 케이스 8종(0·2·3·4·5·6·7·8) 전부 정확 복원 검증. `applyCh2Start` round=4·`trialRecruitedV35` ['1-2','1-3','1-4']로 CH.2 바로 체험 25장(엘라 포함) 유지, 라운드 배너 `BN` 인덱스도 8스테이지 기준으로 정정.
+  - **영웅 유실 0 마이그레이션**: 구 `da_story_recruits_v35` done에 `'1-4'`가 있고 `'1-3'`이 없으면 `'1-3'` 추가 후 재저장 → 기존 보유 영웅 12명(이그젤·아일라·브란·엘라·라비·잭·시온·톨리·피아·레온·베른·네리스) 전원 유지·해금 풀 32장(20+12) 검증. `HERO_PARTY`는 v43 예정대로 미변경.
+  - 클리어 엔딩 표기 `STAGES.length` 동적 → `8 / 8 (1-1 ~ 2-4)`, 기본값 `0 / 8`. `dkTitle`·`?debug=1` 패널 표기 v40, `window.__v40`·`window.__rot`·`window.Loop` 검증 API 노출.
+- **v38·v39 보존**: 일반병 아틀라스 v38(SW·NE 16종+NE 공격모션 4프레임)·`?unitView=sw`, `?debug=1` FPS·전투 로그 JSON(`appVersion:'v40'`), WCAG 색 대비 보정 6곳 그대로. 무한모드 56장·라운드 1 클리어 카드 정상, `?debug=1` 2-1 승리 로그 수집 확인.
+- **미구현/한계(정직 표기)**: ① 1-3 5라운드·1-4 10라운드 다중 웨이브는 현행 단일 웨이브 엔진을 유지(스탯 총량은 클로드 턴 2 규격과 동일: 1-3 낙서 8·지각 6 / 1-4 구 1-5 구성+보스 HP 900·45초) — 다중 웨이브는 v43 과제. ② 홀로그램 전용 스프라이트·신규 컷 4장(`ch1_06~09`)은 신규 에셋 0장 원칙이라 기존 `ch1_01~05` 재사용(인트로·브리핑 배경). ③ 허브(`data/hub_data.js`·`da_hub_v40`·`sq_*`)·`HERO_PARTY` 축소는 v41a~v43 예정대로 미착수. ④ 안드로이드 실기기 회전 잠금·주소창 가림·터치 전체화면 토글은 실기기 확인 필요(헤드리스 Chromium 검증만 완료).
+
 ## 3. 2장 에셋 제작 완료 기록 — 제미나이(Gemini)가 마무리한 5장 (2026-12-25, 8/8 완성)
 
 **순서: 2-2 맵 → 2-3 컨셉 → 2-3 맵 → 2-4 컨셉 → 2-4 맵** — 전부 완료 (Gemini Nano Banana 3, 1회씩 성공)
@@ -387,6 +408,7 @@
 | 2026-12-26 | **v37** | **총기 이펙트 크기 수정·전장 아래 대기석·카드 글씨 비율** — 상세 2-15 |
 | 2026-12-27 | **v38** | **일반병 16종 v2 풀세트(SW·NE 32컷 + NE 공격모션 64프레임, 검병 4종 휘두르기 교체)·`?unitView=sw` 전면부 전장 토글** — 상세 2-16 |
 | 2026-12-27 | **v39** | **`?debug=1` FPS·전투 로그 JSON 디버그 패널 + WCAG 색 대비 자동검사·보정(tier-1 변수·판매 버튼·리롤 버튼·일반병 아이콘) + `ch1_01~04` 12참조 확인(삭제 보류)** — 상세 2-17 |
+| 2026-12-28 | **v40** | **가로 전용 전환(세로 CSS 15블록·분기·세로 에셋 5장 archive 제거, `#rot` 회전 오버레이+Loop 정지, `⛶ 전체화면 · 가로 고정`, manifest+아이콘 192/512) + 1장 스토리 정합(`data/story_ch1.js` 분리, 1-2 「흑백의 교정」, 1-3 오작동하는 홀로그램+엘라, 1-4 네 가지 색 하나의 팀+잿빛 문지기 HP 900+브란·라비+에필로그, 임시 1-5 통합+`loadSnap` v29 shim, 영웅 유실 0)** — 상세 2-18 |
 
 ---
 
