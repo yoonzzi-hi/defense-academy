@@ -4,7 +4,7 @@
   "description": "모바일 가로 전용 오토 디펜스",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "./?v=40",
+  "start_url": "./?v=41",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
