@@ -14,10 +14,10 @@
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | **배포 완료** — GitHub Pages `main` 반영 (코드 커밋 해시: 「0. 한눈에 보기」 참조) |
+| 상태 | **배포 완료** — GitHub Pages `main` 반영 (코드 커밋 `02e86ff`, 빌드 `built`) · 직전 `20f9247`(v40 docs) |
 | 라이브 | https://yoonzzi-hi.github.io/defense-academy/?v=41 · `?v=41&hub=1` · `?v=41&hub=dorm_fire` / `dorm_water` / `dorm_earth` / `dorm_wind` / `training` · 디버그 `?v=41&debug=1` |
 | 검증 | `downloads/defense-academy/v41-deploy-qa/verify_v41.py` — **로컬 PASS 28/28 · FAIL 0 · 콘솔 에러 0 · HTTP 404 0** (`verify_v41_results.json`, 스크린샷 + 추가부) |
-| 라이브 검증 | `downloads/defense-academy/v41-deploy-qa/live_check_v41.py` — 8개 URL HTTP 200 · 콘솔 에러 0 · 404 0 · 라이브 `index.html` sha256 로컬 일치 · `assets/hub_v41/` 16파일 HTTP 200 |
+| 라이브 검증 | `downloads/defense-academy/v41-deploy-qa/live_check_v41.py` — **PASS 12/12 · FAIL 0** · 8개 URL HTTP 200 · 콘솔 에러 0 · 404 0 · 라이브 `index.html`/`hub_v41.js`/`data/hub_data.js`/manifest sha256 로컬 일치 · `assets/hub_v41/` 16파일 HTTP 200 + sha256 일치 · 라이브 불 기숙사 문 → 광장(1128,452) 복귀 확인 (`live_check_v41_results.json`, 캡처 7장) |
 | 새 파일 | `data/hub_data.js` (맵 6개 독립 데이터) · `hub_v41.js` (허브 엔진 · 영웅 테스트 · 시나리오 복습) · `assets/hub_v41/` (맵 6 + 캐릭터 10 = 16파일, **1,340,998 B**) |
 | 수정 파일 | `index.html` (v41 표기, `?v=41`, `#tsHub`/`#hubBtn`, lab 훅, 스크립트 태그) · `manifest.webmanifest` (`start_url ./?v=41`) · 이 문서 |
 | 4대 기숙사 v2 | 불 `dorm_fire.webp`(부채꼴 화산석 대장간 대홀) · 물 `dorm_water.webp`(타원 수족관 파빌리온) · 땅 `dorm_earth.webp`(비대칭 L자 석굴 온실 아트리움) · 바람 `dorm_wind.webp`(팔각 하늘 전망대) **모두 교체 완료** + `data/hub_data.js` 좌표·오목 walkPoly·obstacles 확정 (출입구 `to_plaza` 1곳만, 테라스 문 제거, `artNote` 삭제) |
@@ -42,6 +42,14 @@
 - **② 시나리오 복습 (`MODE='practice'`)**: 클리어 스테이지(1-1~2-4, `ep:<id>:done` 또는 저장 `round`/1장 intro·영입 이력으로 판정)만 선택 가능 · 아무것도 안 깼으면 **1-1 연습 체험** 안내·버튼 · 컷신 `[건너뛰기(기본)|재생]` · 덱 `[현재 덱|추천 덱]` · 상단 **`연습 모드 · 보상/진행도 무영향`** 배지 + 바로 종료 버튼 · 클리어/패배 결과 모달([다시 하기][다른 스테이지][훈련장으로]).
   - 안전장치: 시작 시 전역 스냅샷 + `finally` 격 복원, 연습 중 localStorage 무변경·종료 시 전체 원복(검증 R11).
 
+### 라이브 검증 (2026-12-29, `live_check_v41.py` — PASS 12/12 · FAIL 0)
+
+- L01 라이브 `index.html`·`hub_v41.js`·`data/hub_data.js`·`manifest.webmanifest` sha256 로컬 일치 (index 1,746,750 B · hub_v41.js 83,874 B · hub_data.js 18,977 B)
+- L02 `assets/hub_v41/` 16파일 HTTP 200 + sha256 일치 (1,340,998 B)
+- L03~L10 8개 URL HTTP 200 · 콘솔 에러 0 · 404 0 — `?v=41` · `?v=41&hub=1` · `?v=41&hub=dorm_fire` · `?v=41&hub=dorm_water` · `?v=41&hub=dorm_earth` · `?v=41&hub=dorm_wind` · `?v=41&hub=training` · `?v=41&debug=1`
+- L11 훈련장 → 실습교관 → 영웅 테스트(lab) 56종 UI 정상 · L12 불 기숙사 문 앞→키보드 보행으로 광장(1128,452) 복귀
+- 캡처( `downloads/defense-academy/v41-deploy-qa/` ): `v41_live_plaza.png` · `v41_live_fire.png` · `v41_live_water.png` · `v41_live_earth.png` · `v41_live_wind.png` · `v41_live_training.png` · `v41_live_lab.png`
+
 ### ★ 기숙사 맵 교체하는 방법 (교체 지점)
 
 - **4대 기숙사 v2 모두 교체 완료**(2026-12-29): `assets/hub_v41/maps/dorm_{fire,water,earth,wind}.webp` 덮어쓰기 + `data/hub_data.js`의 `maps.dorm_*` 객체마다 `walkPoly` · `obstacles` · `spawns`(default/from_plaza/from_sign) · `portals`(`to_plaza`만) · `sub` 갱신, `artNote` 삭제. `hub_v41.js`의 `DORM_DESC` 문구도 새 컨셉으로 맞춤(불 = `열정과 단조 · 부채꼴 화로 대홀`).
@@ -54,12 +62,12 @@
 | 항목 | 내용 |
 |---|---|
 | 프로젝트 | **디펜스 아카데미** — 7레인 × 10행 등각 타워/카드 디펜스 게임 (40명 영웅, 4기숙사) |
-| 현재 라이브 배포 | **v40 = 가로 전용 전환(세로 CSS·분기·세로 에셋 제거, 회전 안내 오버레이+루프 정지, 전체화면 가로 고정 토글, manifest landscape/fullscreen) + 1장 스토리 정합(1-2 흑백의 교정·1-3 오작동하는 홀로그램+엘라·1-4 네 가지 색 하나의 팀+잿빛 문지기+브란·라비+에필로그, 임시 1-5 통합, `data/story_ch1.js` 분리, v28→v29 저장 shim) (2-18) + v39(2-17)·v38(2-16)·v37~v35** — https://yoonzzi-hi.github.io/defense-academy/?v=40 · 디버그 `?v=40&debug=1` · 전면부 `?v=40&debug=1&unitView=sw` |
-| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `3d9eb63` (v40, GitHub Pages branch `main`) · 직전 `a6caf60`(v39)·`8a9619a`(v38)·`bd39f85`(v38 docs)·`5b9d299`(v37 docs)·`b4e590d`(v37)·`1a88268`(v36)·`4acf22d`(v35) |
+| 현재 라이브 배포 | **v41 = 아카데미 탐험 허브 · 4대 기숙사 v2 완전체**(광장 · 불/물/땅/바람 기숙사 v2 · 훈련장 · 지휘관 ⑥ 스포티 · 실습교관 · 영웅 테스트 · 시나리오 복습) + v40(가로 전용 전환·회전 오버레이·1장 스토리 정합) — https://yoonzzi-hi.github.io/defense-academy/?v=41 · 허브 `?v=41&hub=1` · 디버그 `?v=41&debug=1` |
+| 저장소 | `yoonzzi-hi/defense-academy` · 게임 코드 커밋 `02e86ff` (v41, GitHub Pages branch `main`) · 직전 `20f9247`(v40 docs)·`3d9eb63`(v40)·`a6caf60`(v39)·`8a9619a`(v38)·`bd39f85`(v38 docs)·`5b9d299`(v37 docs) |
 | 공용 허브 (Drive) | **디펜스 아카데미 허브** — https://drive.google.com/drive/folders/12_27Q0WIImJYZ6a4AA7IiobRp6JaYR89 |
 | 공용 허브 (GitHub 미러) | https://github.com/yoonzzi-hi/defense-academy/tree/main/docs |
-| 최근 완료 작업 | **v40 배포 (2026-12-28 21:30, `3d9eb63`)** — 가로 전용 전환(세로 CSS 15블록·세로 분기·세로 에셋 5장 archive 이동, `#rot` 회전 오버레이+Loop 정지, `⛶ 전체화면 · 가로 고정`, manifest+아이콘 192/512) · 1장 스토리 정합(`data/story_ch1.js` 분리, 1-2 「흑백의 교정」 중복 0, 1-3 브리핑+인트로+엘라, 1-4 브리핑 2장면+보스 「잿빛 문지기」 HP 900+브란·라비+에필로그, 임시 1-5 삭제+`loadSnap` v29 shim, 영웅 유실 0 마이그레이션) · 신규 이미지 에셋 0장 · 검증 27/27 PASS·라이브 5/5 PASS — 상세는 2-18 · v39(2-17)·v38(2-16) 그대로 유지 |
-| 다음 단계 (미착수) | **v41a 허브 조작 MVP**(`Loop` 모드 전환·허브 캔버스·탭 이동+조이스틱·임시 배경 광장/불 기숙사·`da_hub_v40`) → v41b 허브 아트 → v42 구역 확장 → v43 1장 완성(다중 웨이브·홀로그램 스프라이트·`HERO_PARTY` 축소) · **안드로이드 실기기에서 v40 확인(회전 오버레이 표시/복귀 시 재개·`⛶ 전체화면 · 가로 고정` 토글·가로 주소창 가림·터치감)과 `?debug=1` FPS(전투 중 12유닛+VFX 50fps 이상)·320ms 공격모션·VFX 0.6·속성 식별·`?unitView=sw`** · 2장 자연 난이도(실플레이) 튜닝 · 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작·통합 |
+| 최근 완료 작업 | **v41 배포 (2026-12-29, 코드 `02e86ff`)** — 아카데미 탐험 허브(6맵 걷기 이동: 중앙 광장 · 4대 기숙사 v2 · 훈련장) · 지휘관 ⑥ 스포티 스프라이트 · 발터/실습교관 NPC · 영웅 테스트(56종·DPS) · 시나리오 복습(보상/진행도 무영향) · 불 기숙사 v2(부채꼴 화산석 대장간 대홀)로 4대 기숙사 v2 완전체 · `assets/hub_v41/` 16파일 1,340,998 B · 검증 28/28 PASS(콘솔 0·404 0) · 라이브 12/12 PASS — 상세는 위 v41 절 · v40 이하 그대로 유지 |
+| 다음 단계 (미착수) | v42 구역 확장 → v43 1장 완성(다중 웨이브·홀로그램 스프라이트·`HERO_PARTY` 축소) · **안드로이드 실기기에서 v41 허브 확인(4대 기숙사 v2 벽·가구 충돌감, 포탈 문 앞 진입감, 915×412 가로 주소창 가림·터치 조이스틱·세로 회전 오버레이)** · v40 확인 항목(`⛶ 전체화면 · 가로 고정`, `?debug=1` FPS 전투 중 12유닛+VFX 50fps 이상·320ms 공격모션·VFX 0.6·속성 식별·`?unitView=sw`) · 2장 자연 난이도(실플레이) 튜닝 · 3장 「별빛 아래의 아카데미」 에셋·스테이지 제작·통합 |
 
 ---
 
