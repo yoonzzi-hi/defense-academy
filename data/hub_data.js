@@ -1,5 +1,5 @@
 /* =====================================================================
-   디펜스 아카데미 v41 — 아카데미 탐험 허브 맵 데이터 (data/hub_data.js)
+   디펜스 아카데미 v42 — 아카데미 탐험 허브 맵 데이터 (data/hub_data.js)
    ---------------------------------------------------------------------
    · 모든 좌표는 1280×720 맵 이미지 기준 가상 좌표(px, 발끝 기준).
    · 맵마다 완전히 독립된 객체: image · walkPoly · obstacles · portals · spawns · npcs · decor
@@ -17,12 +17,19 @@
    · npcs: [{id,name,role,sprite,x,y,dir,interactR,solid,prompt}]
    ===================================================================== */
 window.DA_HUB_DATA = {
-  version: 'v41',
+  version: 'v42',
   view: { w: 1280, h: 720 },
+  /* 빠른이동(S 빠른이동 모달) 목록 순서 */
+  order: ['plaza', 'dorm_fire', 'dorm_water', 'dorm_earth', 'dorm_wind', 'training'],
   chars: {
     commander: {
       size: 104, feet: 493,
       sw: 'assets/hub_v41/chars/commander_sw.webp', ne: 'assets/hub_v41/chars/commander_ne.webp',
+      /* v42: 6프레임 걷기 스트립(1152×192, 칸 192×192, feet 185/192=493/512) — 아래 _l/_r 은 로드 실패 시 폴백 */
+      walk: {
+        sw: 'assets/hub_v41/chars/commander_walk6_sw_strip.webp?v=42', ne: 'assets/hub_v41/chars/commander_walk6_ne_strip.webp?v=42',
+        n: 6, dur: 108, frameW: 192, feet: 185
+      },
       sw_l: 'assets/hub_v41/chars/commander_walk_sw_l.webp', sw_r: 'assets/hub_v41/chars/commander_walk_sw_r.webp',
       ne_l: 'assets/hub_v41/chars/commander_walk_ne_l.webp', ne_r: 'assets/hub_v41/chars/commander_walk_ne_r.webp'
     },
@@ -38,50 +45,64 @@ window.DA_HUB_DATA = {
 
   maps: {
     /* ================================================================
-       1) 중앙 광장 (plaza)
-       - 왼쪽 다리 길 → 훈련장 (걸어서 입장)
-       - 오른쪽 붉은 벽돌 문 → 불 기숙사 (걸어서 입장)
-       - 중앙 오른쪽 기숙사 표지판 → 4속성 기숙사 선택 모달
-       - 본관 계단 위 문 → 잠김 안내
-       - 분수대 옆 발터 NPC
+       1) 중앙 광장 (plaza) — v42 rev4 (plaza_v2_A_rev4.webp, 대각선 3/4 훈련장 관문)
+       - 6개 직접 이동 포탈: 훈련장(좌하 대각선 관문) · 땅·물·본관·불·바람 기숙사 (기숙사 선택 모달/표지판 제거)
+       - 땅 기숙사는 계단 앞(188,358)에 링을 두고, 걷기 판정은 계단·앞마당의 spot(190,412 r40)에서 한다
+       - 본관은 locked interact → 다가가 E/탭 시 '닫힘' 토스트
+       - 분수대·벤치·가로등은 obstacles, 나머지 건물·담장·생울타리·화단은 walkPoly 경계로 차단
        ================================================================ */
     plaza: {
       id: 'plaza',
       name: '중앙 광장',
-      sub: '아카데미의 심장 — 네 기숙사의 깃발이 모이는 곳',
+      sub: '아카데미의 심장 — 여섯 갈래 입구가 광장으로 모이는 곳',
       accent: '#f5d57a',
-      image: 'assets/hub_v41/maps/plaza.webp',
+      image: 'assets/hub_v41/maps/plaza_v2_A_rev4.webp?v=42',
       walkPoly: [
-        /* 본 광장 바닥 (왼쪽 다리 연결부 → 계단 → 불 기숙사 앞 → 아래쪽 끝) */
-        [[250, 368], [262, 346], [400, 338], [556, 322], [596, 314], [648, 244], [648, 232], [886, 232], [886, 244], [898, 314],
-         [956, 324], [1012, 333], [1076, 392], [1088, 426], [1104, 388], [1160, 370], [1218, 372], [1214, 416], [1188, 430],
-         [1250, 448], [1250, 515], [1210, 598], [1120, 662], [1045, 710],
-         [350, 710], [322, 642], [282, 542], [250, 446]],
-        /* 왼쪽 다리 길 (광장 ↔ 훈련장) */
-        [[0, 300], [70, 312], [110, 352], [250, 352], [262, 442], [105, 442], [55, 432], [0, 405]]
+        /* 본 광장 바닥 (rev4 실픽셀 실측 오목 다각형 — 건물·화단·관문 담장·생울타리·땅 계단/앞마당·바람 계단 포함) */
+        [[528, 294], [748, 294], [838, 306],
+         [940, 310], [975, 308], [984, 314], [1000, 318], [1003, 340], [992, 358], [985, 375], [988, 392], [1002, 402], [1030, 407], [1046, 402], [1052, 424],
+         [1166, 424], [1172, 432], [1204, 441], [1235, 448], [1252, 452],
+         [1240, 480], [1228, 520], [1218, 552], [1212, 570], [1180, 600], [1150, 616], [1124, 664],
+         [1050, 696], [700, 706], [400, 700], [300, 698], [200, 688], [140, 664],
+         [98, 648], [82, 644], [84, 634], [176, 598],
+         [236, 600], [236, 556], [296, 528],
+         [322, 535], [322, 478], [304, 474], [296, 456], [262, 450], [238, 447], [230, 450], [196, 446], [186, 440], [150, 433], [124, 432], [122, 420], [122, 396], [258, 396], [260, 414], [300, 407], [334, 395], [342, 388],
+         [338, 372], [326, 362], [314, 350], [300, 340], [289, 328], [288, 320],
+         [300, 316], [350, 316], [450, 316], [450, 306], [470, 311], [500, 304], [514, 312]],
+        /* 물 기숙사 문 앞 계단 */
+        [[352, 316], [448, 316], [444, 286], [364, 286]],
+        /* 본관 계단 (중앙 계단 + 계단참) */
+        [[558, 306], [732, 306], [700, 248], [592, 248]],
+        /* 불 기숙사 문 앞 계단 */
+        [[875, 314], [946, 314], [942, 284], [876, 284]],
+        /* 바람 기숙사 문 앞 계단 (상·중·하단) */
+        [[1052, 424], [1052, 402], [1090, 402], [1090, 386], [1160, 386], [1160, 398], [1170, 406], [1166, 424]]
       ],
       obstacles: [
-        { type: 'ellipse', x: 640, y: 422, rx: 92, ry: 48 },   /* 분수대 */
-        { type: 'circle', x: 930, y: 510, r: 18 }               /* 기숙사 표지판 기둥 */
+        { type: 'ellipse', x: 641, y: 411, rx: 94, ry: 52 },   /* 분수대 */
+        { type: 'rect', x: 1102, y: 600, w: 90, h: 60 },       /* 벤치 */
+        { type: 'circle', x: 1186, y: 580, r: 22 }             /* 가로등 기둥 */
       ],
       spawns: {
         default: { x: 640, y: 560, dir: 'SW' },
-        from_training: { x: 98, y: 396, dir: 'SW' },
-        from_dorm_fire: { x: 1128, y: 452, dir: 'SW' },
-        from_sign: { x: 930, y: 592, dir: 'SW' }
+        from_training: { x: 196, y: 648, dir: 'SW' },
+        from_dorm_fire: { x: 915, y: 322, dir: 'SW' },
+        from_dorm_water: { x: 403, y: 318, dir: 'SW' },
+        from_dorm_earth: { x: 336, y: 470, dir: 'SW' },
+        from_dorm_wind: { x: 1134, y: 416, dir: 'SW' }
       },
       portals: [
-        { id: 'to_training', kind: 'walk', x: 30, y: 372, r: 50, to: 'training', spawn: 'from_plaza', marker: '◀', label: '훈련장', color: '#ffd36b' },
-        { id: 'to_dorm_fire', kind: 'walk', x: 1156, y: 388, r: 46, to: 'dorm_fire', spawn: 'from_plaza', marker: '▶', label: '불 기숙사', color: '#ff7a5c' },
-        { id: 'dorm_sign', kind: 'sign', x: 930, y: 506, r: 46, interactR: 74, label: '기숙사 표지판', prompt: '🪧 기숙사 표지판' },
-        { id: 'main_hall', kind: 'interact', x: 770, y: 238, r: 66, label: '본관', locked: true, prompt: '🚪 본관 문', msg: '🔒 아직 본관 안은 들어갈 수 없어요.' }
+        { id: 'to_training', kind: 'walk', x: 126, y: 616, r: 54, to: 'training', spawn: 'from_plaza', marker: '◀', label: '훈련장', color: '#ffd36b' },
+        { id: 'to_dorm_earth', kind: 'walk', x: 188, y: 358, r: 52, spot: { x: 190, y: 412, r: 40 }, to: 'dorm_earth', spawn: 'from_plaza', marker: '▲', label: '땅 기숙사', color: '#a6d36a' },
+        { id: 'to_dorm_water', kind: 'walk', x: 403, y: 251, r: 50, to: 'dorm_water', spawn: 'from_plaza', marker: '▲', label: '물 기숙사', color: '#6fb6ff' },
+        { id: 'main_hall', kind: 'interact', x: 645, y: 196, r: 70, interactR: 76, label: '본관', locked: true, prompt: '🚪 본관 문', msg: '🔒 본관 문은 아직 닫혀 있어요 — 스토리 준비 중이에요.' },
+        { id: 'to_dorm_fire', kind: 'walk', x: 915, y: 251, r: 50, to: 'dorm_fire', spawn: 'from_plaza', marker: '▲', label: '불 기숙사', color: '#ff7a5c' },
+        { id: 'to_dorm_wind', kind: 'walk', x: 1134, y: 344, r: 52, to: 'dorm_wind', spawn: 'from_plaza', marker: '▲', label: '바람 기숙사', color: '#6ff0d8' }
       ],
       npcs: [
-        { id: 'walter', name: '발터', role: '교직원', sprite: 'walter', x: 505, y: 452, dir: 'SW', interactR: 76, solid: 16, prompt: '💬 발터와 대화' }
+        { id: 'walter', name: '발터', role: '교직원', sprite: 'walter', x: 500, y: 536, dir: 'SW', interactR: 76, solid: 16, prompt: '💬 발터와 대화' }
       ],
-      decor: [
-        { type: 'dorm_sign', x: 930, y: 512 }
-      ]
+      decor: []
     },
 
     /* ================================================================
@@ -178,7 +199,7 @@ window.DA_HUB_DATA = {
         from_sign: { x: 118, y: 412, dir: 'SW' }
       },
       portals: [
-        { id: 'to_plaza', kind: 'walk', x: 95, y: 336, r: 60, to: 'plaza', spawn: 'from_sign', marker: '◀', label: '광장', color: '#ffd36b' }
+        { id: 'to_plaza', kind: 'walk', x: 95, y: 336, r: 60, to: 'plaza', spawn: 'from_dorm_water', marker: '◀', label: '광장', color: '#ffd36b' }
       ],
       npcs: [],
       decor: []
@@ -219,7 +240,7 @@ window.DA_HUB_DATA = {
         from_sign: { x: 242, y: 636, dir: 'SW' }
       },
       portals: [
-        { id: 'to_plaza', kind: 'walk', x: 128, y: 545, r: 55, to: 'plaza', spawn: 'from_sign', marker: '◀', label: '광장', color: '#ffd36b' }
+        { id: 'to_plaza', kind: 'walk', x: 128, y: 545, r: 55, to: 'plaza', spawn: 'from_dorm_earth', marker: '◀', label: '광장', color: '#ffd36b' }
       ],
       npcs: [],
       decor: []
@@ -267,7 +288,7 @@ window.DA_HUB_DATA = {
         from_sign: { x: 232, y: 448, dir: 'SW' }
       },
       portals: [
-        { id: 'to_plaza', kind: 'walk', x: 152, y: 458, r: 64, to: 'plaza', spawn: 'from_sign', marker: '◀', label: '광장', color: '#ffd36b' }
+        { id: 'to_plaza', kind: 'walk', x: 152, y: 458, r: 64, to: 'plaza', spawn: 'from_dorm_wind', marker: '◀', label: '광장', color: '#ffd36b' }
       ],
       npcs: [],
       decor: []

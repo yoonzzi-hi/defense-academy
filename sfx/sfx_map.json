@@ -1,0 +1,4683 @@
+{
+ "meta": {
+  "name": "Defense Academy v42 SFX map",
+  "version": "v42-sfx.1",
+  "created": "2026-12-29",
+  "source": "defense-academy-web/index.html (v41 라이브, 읽기 전용) + data/hero_kits.js + data/basic_kits.js",
+  "units_total": 56,
+  "heroes": 40,
+  "basics": 16,
+  "sfx_count": 30,
+  "playback": "pitch=재생속도(AudioBufferSourceNode.playbackRate, 1.0=원음), at=시작 지연(초), vol=상대 볼륨(0~1). vol에 sfx[id].mix_vol을 곱하면 종류 간 체감 음량이 고르게 맞춰짐.",
+  "jobs": [
+   "공학자",
+   "마법사",
+   "사수",
+   "수호자",
+   "전사",
+   "지원가"
+  ],
+  "elements": [
+   "불",
+   "물",
+   "땅",
+   "바람"
+  ]
+ },
+ "sfx": {
+  "slash": {
+   "file": "mp3/slash.mp3",
+   "wav": "wav/slash.wav",
+   "category": "일반공격",
+   "desc": "검 베기 — 공기 절단 스윕 + 금속 셔링",
+   "duration_ms": 210.2,
+   "bytes": 3492,
+   "mp3_peak_dbfs": -0.86,
+   "rms_dbfs": -20.73,
+   "lufs_i": null,
+   "mix_vol": 0.97,
+   "cooldown_ms": 45,
+   "max_polyphony": 4
+  },
+  "heavy_hit": {
+   "file": "mp3/heavy_hit.mp3",
+   "wav": "wav/heavy_hit.wav",
+   "category": "일반공격",
+   "desc": "둔기·강타 — 저역 임팩트 + 타격 크랙",
+   "duration_ms": 395.5,
+   "bytes": 5686,
+   "mp3_peak_dbfs": -1.46,
+   "rms_dbfs": -17.79,
+   "lufs_i": null,
+   "mix_vol": 0.69,
+   "cooldown_ms": 65,
+   "max_polyphony": 3
+  },
+  "shield_bash": {
+   "file": "mp3/shield_bash.mp3",
+   "wav": "wav/shield_bash.wav",
+   "category": "일반공격",
+   "desc": "방패 쳐내기 — 묵직한 금속 클랭",
+   "duration_ms": 472.7,
+   "bytes": 6626,
+   "mp3_peak_dbfs": -1.48,
+   "rms_dbfs": -20.95,
+   "lufs_i": -20.8,
+   "mix_vol": 0.99,
+   "cooldown_ms": 65,
+   "max_polyphony": 3
+  },
+  "bow_shot": {
+   "file": "mp3/bow_shot.mp3",
+   "wav": "wav/bow_shot.wav",
+   "category": "일반공격",
+   "desc": "활시위 — 현 튕김(KS) + 화살 발사 바람",
+   "duration_ms": 257.1,
+   "bytes": 3805,
+   "mp3_peak_dbfs": -1.36,
+   "rms_dbfs": -22.13,
+   "lufs_i": null,
+   "mix_vol": 1.0,
+   "cooldown_ms": 45,
+   "max_polyphony": 4
+  },
+  "arrow_hit": {
+   "file": "mp3/arrow_hit.mp3",
+   "wav": "wav/arrow_hit.wav",
+   "category": "일반공격",
+   "desc": "화살 꽂힘 — 나무 톡 + 살짝 찢김",
+   "duration_ms": 143.6,
+   "bytes": 2551,
+   "mp3_peak_dbfs": -1.49,
+   "rms_dbfs": -20.06,
+   "lufs_i": null,
+   "mix_vol": 0.9,
+   "cooldown_ms": 35,
+   "max_polyphony": 5
+  },
+  "tech_shot": {
+   "file": "mp3/tech_shot.mp3",
+   "wav": "wav/tech_shot.wav",
+   "category": "일반공격",
+   "desc": "공학 에너지탄 — FM 지잉 + 레트로 사각 스윕",
+   "duration_ms": 192.2,
+   "bytes": 3178,
+   "mp3_peak_dbfs": -1.37,
+   "rms_dbfs": -21.32,
+   "lufs_i": null,
+   "mix_vol": 1.0,
+   "cooldown_ms": 45,
+   "max_polyphony": 4
+  },
+  "magic_bolt": {
+   "file": "mp3/magic_bolt.mp3",
+   "wav": "wav/magic_bolt.wav",
+   "category": "일반공격",
+   "desc": "마법 탄환 — 상승 피치 휘잉 + 하모닉 + 벨 핑",
+   "duration_ms": 450.0,
+   "bytes": 6313,
+   "mp3_peak_dbfs": -1.44,
+   "rms_dbfs": -19.74,
+   "lufs_i": -18.0,
+   "mix_vol": 0.86,
+   "cooldown_ms": 55,
+   "max_polyphony": 4
+  },
+  "heal_tick": {
+   "file": "mp3/heal_tick.mp3",
+   "wav": "wav/heal_tick.wav",
+   "category": "일반공격",
+   "desc": "치유 반짝임 — 상승 아르페지오 벨 4음",
+   "duration_ms": 550.0,
+   "bytes": 7567,
+   "mp3_peak_dbfs": -1.66,
+   "rms_dbfs": -20.28,
+   "lufs_i": -17.9,
+   "mix_vol": 0.92,
+   "cooldown_ms": 70,
+   "max_polyphony": 4
+  },
+  "fire_hit": {
+   "file": "mp3/fire_hit.mp3",
+   "wav": "wav/fire_hit.wav",
+   "category": "속성강화타",
+   "desc": "불 강화타 — 타닥 크래클 + 화염 후욱",
+   "duration_ms": 582.7,
+   "bytes": 7880,
+   "mp3_peak_dbfs": -1.5,
+   "rms_dbfs": -22.1,
+   "lufs_i": -22.5,
+   "mix_vol": 1.0,
+   "cooldown_ms": 60,
+   "max_polyphony": 3
+  },
+  "water_hit": {
+   "file": "mp3/water_hit.mp3",
+   "wav": "wav/water_hit.wav",
+   "category": "속성강화타",
+   "desc": "물 강화타 — 찰방 물보라 + 방울 + 얼음 딩",
+   "duration_ms": 544.1,
+   "bytes": 7253,
+   "mp3_peak_dbfs": -2.28,
+   "rms_dbfs": -21.44,
+   "lufs_i": -19.9,
+   "mix_vol": 1.0,
+   "cooldown_ms": 60,
+   "max_polyphony": 3
+  },
+  "earth_hit": {
+   "file": "mp3/earth_hit.mp3",
+   "wav": "wav/earth_hit.wav",
+   "category": "속성강화타",
+   "desc": "땅 강화타 — 묵직한 돌 쿵 + 자갈",
+   "duration_ms": 475.5,
+   "bytes": 6626,
+   "mp3_peak_dbfs": -1.43,
+   "rms_dbfs": -18.05,
+   "lufs_i": -19.3,
+   "mix_vol": 0.71,
+   "cooldown_ms": 60,
+   "max_polyphony": 3
+  },
+  "wind_hit": {
+   "file": "mp3/wind_hit.mp3",
+   "wav": "wav/wind_hit.wav",
+   "category": "속성강화타",
+   "desc": "바람 강화타 — 휘익 돌풍 + 절단풍 칼날",
+   "duration_ms": 500.0,
+   "bytes": 6940,
+   "mp3_peak_dbfs": -1.8,
+   "rms_dbfs": -20.37,
+   "lufs_i": -18.6,
+   "mix_vol": 0.93,
+   "cooldown_ms": 60,
+   "max_polyphony": 3
+  },
+  "skill_cast": {
+   "file": "mp3/skill_cast.mp3",
+   "wav": "wav/skill_cast.wav",
+   "category": "스킬",
+   "desc": "스킬 시전 공통 — 마나 응집 상승 스윕 + 차임",
+   "duration_ms": 700.0,
+   "bytes": 9134,
+   "mp3_peak_dbfs": -1.94,
+   "rms_dbfs": -22.99,
+   "lufs_i": -20.6,
+   "mix_vol": 1.0,
+   "cooldown_ms": 160,
+   "max_polyphony": 3
+  },
+  "skill_fire_burst": {
+   "file": "mp3/skill_fire_burst.mp3",
+   "wav": "wav/skill_fire_burst.wav",
+   "category": "스킬",
+   "desc": "불 스킬 — 폭발/유성 강타 (붐 + 블래스트 + 잔불)",
+   "duration_ms": 1197.1,
+   "bytes": 15090,
+   "mp3_peak_dbfs": -1.21,
+   "rms_dbfs": -19.0,
+   "lufs_i": -20.3,
+   "mix_vol": 0.79,
+   "cooldown_ms": 220,
+   "max_polyphony": 2
+  },
+  "skill_water_wave": {
+   "file": "mp3/skill_water_wave.mp3",
+   "wav": "wav/skill_water_wave.wav",
+   "category": "스킬",
+   "desc": "물 스킬 — 파도 쇄도 + 빙결 결정",
+   "duration_ms": 1150.5,
+   "bytes": 14777,
+   "mp3_peak_dbfs": -1.47,
+   "rms_dbfs": -19.37,
+   "lufs_i": -17.4,
+   "mix_vol": 0.83,
+   "cooldown_ms": 220,
+   "max_polyphony": 2
+  },
+  "skill_earth_quake": {
+   "file": "mp3/skill_earth_quake.mp3",
+   "wav": "wav/skill_earth_quake.wav",
+   "category": "스킬",
+   "desc": "땅 스킬 — 대지 균열/강타 (럼블 + 이중 쿵 + 파편)",
+   "duration_ms": 1241.2,
+   "bytes": 15717,
+   "mp3_peak_dbfs": -1.45,
+   "rms_dbfs": -17.4,
+   "lufs_i": -19.1,
+   "mix_vol": 0.66,
+   "cooldown_ms": 220,
+   "max_polyphony": 2
+  },
+  "skill_wind_tempest": {
+   "file": "mp3/skill_wind_tempest.mp3",
+   "wav": "wav/skill_wind_tempest.wav",
+   "category": "스킬",
+   "desc": "바람 스킬 — 폭풍 3연 참격",
+   "duration_ms": 1150.5,
+   "bytes": 14777,
+   "mp3_peak_dbfs": -1.32,
+   "rms_dbfs": -20.96,
+   "lufs_i": -19.2,
+   "mix_vol": 1.0,
+   "cooldown_ms": 220,
+   "max_polyphony": 2
+  },
+  "skill_shield_wall": {
+   "file": "mp3/skill_shield_wall.mp3",
+   "wav": "wav/skill_shield_wall.wav",
+   "category": "스킬",
+   "desc": "철벽 보호막 — 결계 전개 + 잠금 차임 + 지속 험",
+   "duration_ms": 1000.0,
+   "bytes": 12896,
+   "mp3_peak_dbfs": -1.32,
+   "rms_dbfs": -24.53,
+   "lufs_i": -22.1,
+   "mix_vol": 1.0,
+   "cooldown_ms": 200,
+   "max_polyphony": 2
+  },
+  "skill_heal_aura": {
+   "file": "mp3/skill_heal_aura.mp3",
+   "wav": "wav/skill_heal_aura.wav",
+   "category": "스킬",
+   "desc": "광역 회복 — 따뜻한 화음 + 성가 패드 + 벨",
+   "duration_ms": 1200.0,
+   "bytes": 15090,
+   "mp3_peak_dbfs": -1.68,
+   "rms_dbfs": -21.06,
+   "lufs_i": -19.4,
+   "mix_vol": 1.0,
+   "cooldown_ms": 220,
+   "max_polyphony": 2
+  },
+  "skill_buff": {
+   "file": "mp3/skill_buff.mp3",
+   "wav": "wav/skill_buff.wav",
+   "category": "스킬",
+   "desc": "버프 — 상승 4음 차임 + 업 스윕",
+   "duration_ms": 800.0,
+   "bytes": 10388,
+   "mp3_peak_dbfs": -1.77,
+   "rms_dbfs": -21.91,
+   "lufs_i": -19.6,
+   "mix_vol": 1.0,
+   "cooldown_ms": 160,
+   "max_polyphony": 3
+  },
+  "skill_dev_turret": {
+   "file": "mp3/skill_dev_turret.mp3",
+   "wav": "wav/skill_dev_turret.wav",
+   "category": "스킬",
+   "desc": "장치·포탑 전개 — 서보 회전 + 래치 클랙 + 기동음",
+   "duration_ms": 759.7,
+   "bytes": 10075,
+   "mp3_peak_dbfs": -1.48,
+   "rms_dbfs": -19.59,
+   "lufs_i": -18.8,
+   "mix_vol": 0.85,
+   "cooldown_ms": 180,
+   "max_polyphony": 2
+  },
+  "skill_echo": {
+   "file": "mp3/skill_echo.mp3",
+   "wav": "wav/skill_echo.wav",
+   "category": "스킬",
+   "desc": "정령 메아리 — 겹쳐 울리는 3연 벨 에코",
+   "duration_ms": 550.0,
+   "bytes": 7567,
+   "mp3_peak_dbfs": -1.47,
+   "rms_dbfs": -17.86,
+   "lufs_i": -16.1,
+   "mix_vol": 0.7,
+   "cooldown_ms": 150,
+   "max_polyphony": 3
+  },
+  "crit_hit": {
+   "file": "mp3/crit_hit.mp3",
+   "wav": "wav/crit_hit.wav",
+   "category": "전투피드백",
+   "desc": "치명타 — 묵직한 붐 + 밝은 금속 셔링 + 스파클",
+   "duration_ms": 499.3,
+   "bytes": 6940,
+   "mp3_peak_dbfs": -1.13,
+   "rms_dbfs": -20.56,
+   "lufs_i": -18.9,
+   "mix_vol": 0.95,
+   "cooldown_ms": 70,
+   "max_polyphony": 3
+  },
+  "burn_tick": {
+   "file": "mp3/burn_tick.mp3",
+   "wav": "wav/burn_tick.wav",
+   "category": "전투피드백",
+   "desc": "화상 도트 — 작은 불꽃 타닥",
+   "duration_ms": 302.9,
+   "bytes": 4432,
+   "mp3_peak_dbfs": -2.32,
+   "rms_dbfs": -20.37,
+   "lufs_i": null,
+   "mix_vol": 0.93,
+   "cooldown_ms": 140,
+   "max_polyphony": 2
+  },
+  "freeze_slow": {
+   "file": "mp3/freeze_slow.mp3",
+   "wav": "wav/freeze_slow.wav",
+   "category": "전투피드백",
+   "desc": "둔화·빙결 — 하강 서리 글리산도 + 결정 핑",
+   "duration_ms": 500.0,
+   "bytes": 6940,
+   "mp3_peak_dbfs": -1.58,
+   "rms_dbfs": -19.84,
+   "lufs_i": -18.3,
+   "mix_vol": 0.87,
+   "cooldown_ms": 90,
+   "max_polyphony": 3
+  },
+  "stun_hit": {
+   "file": "mp3/stun_hit.mp3",
+   "wav": "wav/stun_hit.wav",
+   "category": "전투피드백",
+   "desc": "기절 — 띵- 종소리 + 어지러운 진동",
+   "duration_ms": 600.0,
+   "bytes": 7880,
+   "mp3_peak_dbfs": -1.36,
+   "rms_dbfs": -22.83,
+   "lufs_i": -21.5,
+   "mix_vol": 1.0,
+   "cooldown_ms": 130,
+   "max_polyphony": 2
+  },
+  "enemy_hit_minion": {
+   "file": "mp3/enemy_hit_minion.mp3",
+   "wav": "wav/enemy_hit_minion.wav",
+   "category": "전투피드백",
+   "desc": "미니언 피격 — 종이/천 톡",
+   "duration_ms": 121.4,
+   "bytes": 2238,
+   "mp3_peak_dbfs": -1.47,
+   "rms_dbfs": -18.68,
+   "lufs_i": null,
+   "mix_vol": 0.77,
+   "cooldown_ms": 30,
+   "max_polyphony": 5
+  },
+  "enemy_ko": {
+   "file": "mp3/enemy_ko.mp3",
+   "wav": "wav/enemy_ko.wav",
+   "category": "전투피드백",
+   "desc": "미니언 처치 — 종이 찢어짐 + 펑",
+   "duration_ms": 275.6,
+   "bytes": 4119,
+   "mp3_peak_dbfs": -1.51,
+   "rms_dbfs": -19.91,
+   "lufs_i": null,
+   "mix_vol": 0.88,
+   "cooldown_ms": 40,
+   "max_polyphony": 5
+  },
+  "boss_roar": {
+   "file": "mp3/boss_roar.mp3",
+   "wav": "wav/boss_roar.wav",
+   "category": "전투피드백",
+   "desc": "보스 출현 포효 — 저역 그로울 + 서브 럼블",
+   "duration_ms": 1600.0,
+   "bytes": 20106,
+   "mp3_peak_dbfs": -1.48,
+   "rms_dbfs": -16.07,
+   "lufs_i": -18.3,
+   "mix_vol": 0.57,
+   "cooldown_ms": 1500,
+   "max_polyphony": 1
+  },
+  "boss_breath": {
+   "file": "mp3/boss_breath.mp3",
+   "wav": "wav/boss_breath.wav",
+   "category": "전투피드백",
+   "desc": "고룡 강림/브레스 — 흡기 + 화염 분사 + 붐",
+   "duration_ms": 1400.0,
+   "bytes": 17598,
+   "mp3_peak_dbfs": -0.85,
+   "rms_dbfs": -22.0,
+   "lufs_i": -19.2,
+   "mix_vol": 1.0,
+   "cooldown_ms": 1200,
+   "max_polyphony": 1
+  }
+ },
+ "categories": {
+  "일반공격": [
+   "slash",
+   "heavy_hit",
+   "shield_bash",
+   "bow_shot",
+   "arrow_hit",
+   "tech_shot",
+   "magic_bolt",
+   "heal_tick"
+  ],
+  "속성강화타": [
+   "fire_hit",
+   "water_hit",
+   "earth_hit",
+   "wind_hit"
+  ],
+  "스킬": [
+   "skill_cast",
+   "skill_fire_burst",
+   "skill_water_wave",
+   "skill_earth_quake",
+   "skill_wind_tempest",
+   "skill_shield_wall",
+   "skill_heal_aura",
+   "skill_buff",
+   "skill_dev_turret",
+   "skill_echo"
+  ],
+  "전투피드백": [
+   "crit_hit",
+   "burn_tick",
+   "freeze_slow",
+   "stun_hit",
+   "enemy_hit_minion",
+   "enemy_ko",
+   "boss_roar",
+   "boss_breath"
+  ]
+ },
+ "rules": {
+  "job_attack": {
+   "전사": {
+    "sfx": "slash",
+    "pitch_mul": 1.0,
+    "vol": 0.92
+   },
+   "수호자": {
+    "sfx": "shield_bash",
+    "pitch_mul": 0.94,
+    "vol": 0.88
+   },
+   "사수": {
+    "sfx": "bow_shot",
+    "pitch_mul": 1.0,
+    "vol": 0.88
+   },
+   "마법사": {
+    "sfx": "magic_bolt",
+    "pitch_mul": 1.0,
+    "vol": 0.88
+   },
+   "지원가": {
+    "sfx": "heal_tick",
+    "pitch_mul": 1.02,
+    "vol": 0.85
+   },
+   "공학자": {
+    "sfx": "tech_shot",
+    "pitch_mul": 0.97,
+    "vol": 0.88
+   }
+  },
+  "element_hit": {
+   "불": "fire_hit",
+   "물": "water_hit",
+   "땅": "earth_hit",
+   "바람": "wind_hit"
+  },
+  "element_skill": {
+   "불": "skill_fire_burst",
+   "물": "skill_water_wave",
+   "땅": "skill_earth_quake",
+   "바람": "skill_wind_tempest"
+  },
+  "element_pitch": {
+   "불": 1.04,
+   "물": 1.0,
+   "땅": 0.94,
+   "바람": 1.07
+  },
+  "element_skill_pitch": {
+   "불": 0.99,
+   "물": 1.02,
+   "땅": 0.95,
+   "바람": 1.05
+  },
+  "job_cast_pitch": {
+   "전사": 0.94,
+   "수호자": 0.92,
+   "사수": 0.98,
+   "마법사": 1.02,
+   "지원가": 1.03,
+   "공학자": 0.97
+  },
+  "mixer": {
+   "master_target_rms_dbfs": -21.0,
+   "polyphony_soft_limit": 12,
+   "global_min_gap_ms": 12
+  }
+ },
+ "hooks": {
+  "설명": "index.html(v41) 전투 코드의 어느 지점에 어떤 SFX를 걸지 기록한 연동 지점 목록(코드는 수정하지 않음).",
+  "events": [
+   {
+    "event": "hero_attack",
+    "sfx": "units[name].attack.layers",
+    "where": "function step(dt) — 영웅 공격 실행부",
+    "anchor": "shot(u,f,COL[u.el]);next()",
+    "note": "영웅 평타 1회마다. 지원가 분기는 heal(h,base,u);shot(u,h,'#8f8') 뒤에서 attack 레이어 재생."
+   },
+   {
+    "event": "hero_attack_supporter",
+    "sfx": "units[name].attack.layers",
+    "where": "function step(dt) — u.job=='지원가' 분기",
+    "anchor": "heal(h,base,u);shot(u,h,'#8f8');const c=u.n3=(u.n3||0)+1;",
+    "note": "heal_tick(또는 enhanced 시 치유 강조 레이어)만 재생."
+   },
+   {
+    "event": "hero_enhanced",
+    "sfx": "units[name].enhanced.layers",
+    "where": "function step(dt) — n%K 강화타/고유기 발동 조건 성립 시",
+    "anchor": "const n=u.n3=(u.n3||0)+1;",
+    "note": "UNQ 설명의 \"매 N번째 공격\" 조건(예: 루크 n%3==0, 카이 n%4==0, 레온 n%5==0). attack 대신 enhanced 레이어를 재생."
+   },
+   {
+    "event": "crit",
+    "sfx": "crit_hit",
+    "where": "function step(dt) — 치명타 판정",
+    "anchor": "dmg*=(u.n=='카이'&&n%4==0)?2:(Math.random()<(u.m.crit||0)?2:1);",
+    "note": "치명타 성립 시 crit_hit을 −6 dB 정도로 한 겹 얹기(이미 enhanced에 있으면 생략)."
+   },
+   {
+    "event": "skill_cast",
+    "sfx": "units[name].skill (cast + layers)",
+    "where": "function cast(u)",
+    "anchor": "function cast(u){u.mp=0;",
+    "note": "cast 시 skill.cast + skill.layers를 at 지연과 함께 예약 재생."
+   },
+   {
+    "event": "skill_echo",
+    "sfx": "skill_echo",
+    "where": "function cast(u) — 정령 메아리",
+    "anchor": "if(Math.random()<(u.m.echo||0)){u.echoes=(u.echoes||0)+1;say(u,'메아리!','#b5f0ff');",
+    "note": "메아리 재발동 시 skill_echo를 0.1s 뒤에 추가."
+   },
+   {
+    "event": "heal_tick",
+    "sfx": "heal_tick / skill_heal_aura",
+    "where": "function heal(a,amt,src)",
+    "anchor": "function heal(a,amt,src){a.cur=Math.min(maxHp(a),a.cur+amt);",
+    "note": "스킬 외 일반 치유(전투 중 지속 회복)에 healtick을 낮은 볼륨(0.4)으로."
+   },
+   {
+    "event": "status_stun",
+    "sfx": "stun_hit",
+    "where": "function stun(f,t)",
+    "anchor": "function stun(f,t){f.stunT=Math.max(",
+    "note": "stun 적용 시."
+   },
+   {
+    "event": "status_slow",
+    "sfx": "freeze_slow",
+    "where": "function slow(f,v,t)",
+    "anchor": "function slow(f,v,t){if(!(f.slowT>0)||v>=f.slowV)f.slowV=v;",
+    "note": "둔화 적용 시(쿨다운 90ms)."
+   },
+   {
+    "event": "status_burn_tick",
+    "sfx": "burn_tick",
+    "where": "function step(dt) — 적 화상 도트",
+    "anchor": "if(f.burn){f.burn.t-=dt;f.burn.a+=dt;while(f.burn.a>=1){f.burn.a-=1;f.hp-=f.burn.d;",
+    "note": "1초 틱마다(전역 쿨다운 120ms로 묶어 다중 화상 폭주 방지)."
+   },
+   {
+    "event": "enemy_hit_minion",
+    "sfx": "enemy_hit_minion",
+    "where": "function direct(src,f,dmg)",
+    "anchor": "f.hp-=dmg;f.flash=.1;",
+    "note": "f.boss가 아닌 일반 적 피격 시. lab 훈련 더미(f.labDummy)는 제외."
+   },
+   {
+    "event": "enemy_ko",
+    "sfx": "enemy_ko",
+    "where": "function step(dt) — 적 제거 필터",
+    "anchor": "foes=foes.filter(f=>{if(f.hp<=0){gold+=f.g;if(f.boss)slain=true;return false}",
+    "note": "일반 적 사망 시. f.boss면 boss_roar 대신 낮은 볼륨의 enemy_ko."
+   },
+   {
+    "event": "boss_spawn",
+    "sfx": "boss_roar",
+    "where": "function step(dt) — 적 스폰",
+    "anchor": "foes.push({...E[k],k,d:E[k].d*(1+.12*round),hp,max:hp,l:q.l,y:0,ac:.6,",
+    "note": "E[k].boss가 참일 때(보스/바르가스/잿빛 문지기)."
+   },
+   {
+    "event": "boss_breath",
+    "sfx": "boss_breath",
+    "where": "comboTick(dt) — 고룡 강림",
+    "anchor": "combo.fly={t:0,hit:0,k:dr.m.breath}",
+    "note": "용족 2인 이상의 고룡 강림 시. 브레스 타격(F.t>=.8)에도 한 번 더."
+   }
+  ]
+ },
+ "units": {
+  "루크": {
+   "kind": "hero",
+   "job": "전사",
+   "el": "불",
+   "trait": "기사단",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.017,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "fire_hit",
+      "at": 0.02,
+      "pitch": 1.017,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "연마된 검술 — 매 3번째 공격 피해 160%",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.068,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "fire_hit",
+      "at": 0.02,
+      "pitch": 1.068,
+      "vol": 0.4,
+      "role": "element"
+     }
+    ]
+   },
+   "skill": {
+    "name": "홍염 가르기",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.916,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_fire_burst",
+      "at": 0.06,
+      "pitch": 0.965,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 1.044,
+      "vol": 0.55,
+      "role": "strike"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "피아": {
+   "kind": "hero",
+   "job": "마법사",
+   "el": "불",
+   "trait": "정령",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 1.017,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "fire_hit",
+      "at": 0.03,
+      "pitch": 1.017,
+      "vol": 0.32,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "불꽃 확산 — 매 3번째 공격 폭발 반경 +0.5타일",
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 1.068,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "fire_hit",
+      "at": 0.03,
+      "pitch": 1.068,
+      "vol": 0.4,
+      "role": "element"
+     }
+    ]
+   },
+   "skill": {
+    "name": "불꽃 폭풍",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.052,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.02,
+      "pitch": 1.083,
+      "vol": 0.5,
+      "role": "charge_shot"
+     },
+     {
+      "sfx": "skill_fire_burst",
+      "at": 0.06,
+      "pitch": 1.021,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.3,
+      "pitch": 1.0,
+      "vol": 0.45,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "루비": {
+   "kind": "hero",
+   "job": "마법사",
+   "el": "불",
+   "trait": "용족",
+   "cost": 4,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 1.006,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "fire_hit",
+      "at": 0.03,
+      "pitch": 1.006,
+      "vol": 0.32,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "용염 — 공격 시 주 대상 3초 화상(공격력 12%/초)",
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 1.056,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "fire_hit",
+      "at": 0.03,
+      "pitch": 1.056,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.2,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ]
+   },
+   "skill": {
+    "name": "용염 숨결",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.054,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.02,
+      "pitch": 1.085,
+      "vol": 0.5,
+      "role": "charge_shot"
+     },
+     {
+      "sfx": "skill_fire_burst",
+      "at": 0.06,
+      "pitch": 1.023,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.3,
+      "pitch": 1.0,
+      "vol": 0.45,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "브란": {
+   "kind": "hero",
+   "job": "수호자",
+   "el": "불",
+   "trait": "밴드부",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 1.007,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "비트 방벽 — 피격 4회마다 2초간 받는 피해 -30%",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 1.057,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.0,
+      "pitch": 1.04,
+      "vol": 0.42,
+      "role": "guard"
+     }
+    ]
+   },
+   "skill": {
+    "name": "전장의 북소리",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.901,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.06,
+      "pitch": 0.988,
+      "vol": 0.86,
+      "role": "shield"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.32,
+      "pitch": 0.979,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 1.12
+   }
+  },
+  "라비": {
+   "kind": "hero",
+   "job": "사수",
+   "el": "불",
+   "trait": "야생",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.061,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.061,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "여우불 화살 — 3번째 공격마다 대상에 화상 3초(공격력 12%/초)",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.114,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.114,
+      "vol": 0.52,
+      "role": "impact"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.2,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ]
+   },
+   "skill": {
+    "name": "여우불 난사",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.992,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_fire_burst",
+      "at": 0.06,
+      "pitch": 1.002,
+      "vol": 0.95,
+      "role": "impact"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.3,
+      "pitch": 1.0,
+      "vol": 0.45,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "레온": {
+   "kind": "hero",
+   "job": "전사",
+   "el": "불",
+   "trait": "왕족",
+   "cost": 4,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.028,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "fire_hit",
+      "at": 0.02,
+      "pitch": 1.028,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "왕의 일격 — 5번째 공격마다 140% 피해",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.079,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "fire_hit",
+      "at": 0.02,
+      "pitch": 1.079,
+      "vol": 0.4,
+      "role": "element"
+     }
+    ]
+   },
+   "skill": {
+    "name": "왕의 심판",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.938,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_fire_burst",
+      "at": 0.06,
+      "pitch": 0.988,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 1.069,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.32,
+      "pitch": 0.998,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "이그젤": {
+   "kind": "hero",
+   "job": "수호자",
+   "el": "불",
+   "trait": "선도부",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.963,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "규율 집행 — 피격 4회마다 주변(1.5타일) 적 이동속도 -20% 2초",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 1.011,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.05,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ]
+   },
+   "skill": {
+    "name": "전원 정숙",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.904,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_fire_burst",
+      "at": 0.06,
+      "pitch": 0.973,
+      "vol": 0.94,
+      "role": "impact"
+     },
+     {
+      "sfx": "shield_bash",
+      "at": 0.08,
+      "pitch": 0.96,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "stun_hit",
+      "at": 0.14,
+      "pitch": 1.0,
+      "vol": 0.6,
+      "role": "status"
+     },
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.32,
+      "pitch": 0.992,
+      "vol": 0.86,
+      "role": "shield"
+     }
+    ],
+    "timeline_sec": 1.32
+   }
+  },
+  "아일라": {
+   "kind": "hero",
+   "job": "지원가",
+   "el": "불",
+   "trait": "학생회",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.069,
+      "vol": 0.85,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "전술 지시 — 치유 4회마다 치유 대상 공격력 +12% 4초",
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.084,
+      "vol": 0.9,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.03,
+      "pitch": 1.08,
+      "vol": 0.45,
+      "role": "buff"
+     }
+    ]
+   },
+   "skill": {
+    "name": "돌격 신호",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.055,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_buff",
+      "at": 0.06,
+      "pitch": 1.025,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 0.9
+   }
+  },
+  "잭": {
+   "kind": "hero",
+   "job": "사수",
+   "el": "불",
+   "trait": "승부사",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.01,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.01,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "올인 카드 — 4번째 공격마다 카드 뒤집기: 50% 피해 180% / 50% 피해 80%",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.061,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "crit_hit",
+      "at": 0.02,
+      "pitch": 1.009,
+      "vol": 0.55,
+      "role": "accent"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.061,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "skill": {
+    "name": "판돈 올리기",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.964,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_fire_burst",
+      "at": 0.06,
+      "pitch": 0.974,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "crit_hit",
+      "at": 0.09,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "chance"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "노아": {
+   "kind": "hero",
+   "job": "공학자",
+   "el": "불",
+   "trait": "아웃사이더",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 0.985,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "소형 포탑 — 3번째 공격마다 포탑이 같은 대상에게 80% 추가 사격",
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 1.035,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "tech_shot",
+      "at": 0.09,
+      "pitch": 1.196,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "과출력 포탑",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.969,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_dev_turret",
+      "at": 0.06,
+      "pitch": 0.999,
+      "vol": 0.9,
+      "role": "device"
+     }
+    ],
+    "timeline_sec": 0.9
+   }
+  },
+  "유나": {
+   "kind": "hero",
+   "job": "지원가",
+   "el": "물",
+   "trait": "밴드부",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.045,
+      "vol": 0.85,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "희망의 노래 — 매 3번째 회복 시 다른 아군 1명 추가 회복(35%)",
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.079,
+      "vol": 0.9,
+      "role": "attack"
+     },
+     {
+      "sfx": "heal_tick",
+      "at": 0.1,
+      "pitch": 1.15,
+      "vol": 0.45,
+      "role": "heal"
+     }
+    ]
+   },
+   "skill": {
+    "name": "앙코르",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.02,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_heal_aura",
+      "at": 0.06,
+      "pitch": 0.99,
+      "vol": 0.88,
+      "role": "heal"
+     },
+     {
+      "sfx": "heal_tick",
+      "at": 0.36,
+      "pitch": 1.149,
+      "vol": 0.36,
+      "role": "mana"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "테오": {
+   "kind": "hero",
+   "job": "공학자",
+   "el": "물",
+   "trait": "기계",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 0.94,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "마력 과충전 — 매 4번째 공격 피해 165%",
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 0.987,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "skill": {
+    "name": "마력 레이저",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.979,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_water_wave",
+      "at": 0.06,
+      "pitch": 1.029,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "tech_shot",
+      "at": 0.08,
+      "pitch": 1.05,
+      "vol": 0.5,
+      "role": "strike"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "니아": {
+   "kind": "hero",
+   "job": "수호자",
+   "el": "물",
+   "trait": "기계",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.933,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "충격 흡수 장갑 — 매 3번째 피격 피해 45% 감소",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.98,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "skill": {
+    "name": "충격 방출",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.904,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.06,
+      "pitch": 0.953,
+      "vol": 0.86,
+      "role": "shield"
+     },
+     {
+      "sfx": "skill_water_wave",
+      "at": 0.32,
+      "pitch": 1.002,
+      "vol": 0.94,
+      "role": "impact"
+     },
+     {
+      "sfx": "shield_bash",
+      "at": 0.34,
+      "pitch": 0.96,
+      "vol": 0.55,
+      "role": "strike"
+     }
+    ],
+    "timeline_sec": 1.47
+   }
+  },
+  "셀린": {
+   "kind": "hero",
+   "job": "전사",
+   "el": "물",
+   "trait": "야생",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.023,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "water_hit",
+      "at": 0.02,
+      "pitch": 1.023,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "물수제비 — 3번째 공격마다 2연속 베기(각 70%)",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.074,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "water_hit",
+      "at": 0.02,
+      "pitch": 1.074,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.09,
+      "pitch": 1.119,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "물보라 연격",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.925,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_water_wave",
+      "at": 0.06,
+      "pitch": 1.004,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 1.014,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.135,
+      "pitch": 1.063,
+      "vol": 0.5,
+      "role": "multi_hit"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.21,
+      "pitch": 1.093,
+      "vol": 0.5,
+      "role": "multi_hit"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "미레아": {
+   "kind": "hero",
+   "job": "마법사",
+   "el": "물",
+   "trait": "사제단",
+   "cost": 4,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 0.99,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "water_hit",
+      "at": 0.03,
+      "pitch": 0.99,
+      "vol": 0.32,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "성수 세례 — 4번째 공격마다 체력 비율이 가장 낮은 아군 최대체력 8% 회복",
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 1.04,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "water_hit",
+      "at": 0.03,
+      "pitch": 1.04,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "heal_tick",
+      "at": 0.06,
+      "pitch": 1.06,
+      "vol": 0.55,
+      "role": "heal"
+     }
+    ]
+   },
+   "skill": {
+    "name": "성서의 빛",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.02,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.02,
+      "pitch": 1.05,
+      "vol": 0.5,
+      "role": "charge_shot"
+     },
+     {
+      "sfx": "skill_water_wave",
+      "at": 0.06,
+      "pitch": 1.02,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "skill_heal_aura",
+      "at": 0.32,
+      "pitch": 1.0,
+      "vol": 0.78,
+      "role": "heal"
+     }
+    ],
+    "timeline_sec": 1.52
+   }
+  },
+  "포롱": {
+   "kind": "hero",
+   "job": "지원가",
+   "el": "물",
+   "trait": "정령",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.021,
+      "vol": 0.85,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "물방울 분신 — 4번째 회복마다 물방울 1발이 적 1명에게 70% 피해",
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.052,
+      "vol": 0.9,
+      "role": "attack"
+     }
+    ]
+   },
+   "skill": {
+    "name": "맑은 물방울",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.05,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_heal_aura",
+      "at": 0.06,
+      "pitch": 1.02,
+      "vol": 0.78,
+      "role": "heal"
+     },
+     {
+      "sfx": "heal_tick",
+      "at": 0.36,
+      "pitch": 1.183,
+      "vol": 0.36,
+      "role": "mana"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "리아": {
+   "kind": "hero",
+   "job": "사수",
+   "el": "물",
+   "trait": "왕족",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 0.997,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 0.997,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "왕가의 사격 — 5번째 공격마다 관통 화살(같은 열 뒤쪽 3타일 안의 적 모두 60%)",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.046,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.046,
+      "vol": 0.52,
+      "role": "impact"
+     },
+     {
+      "sfx": "bow_shot",
+      "at": 0.09,
+      "pitch": 1.13,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "왕실 일제사격",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.966,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_water_wave",
+      "at": 0.06,
+      "pitch": 1.005,
+      "vol": 1.0,
+      "role": "impact"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "네리스": {
+   "kind": "hero",
+   "job": "수호자",
+   "el": "물",
+   "trait": "용족",
+   "cost": 4,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.911,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "해일 방벽 — 피격 4회마다 작은 파도로 주변(1.2타일) 적에게 80% 피해",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.956,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "skill": {
+    "name": "해일",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.894,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_water_wave",
+      "at": 0.06,
+      "pitch": 0.991,
+      "vol": 0.94,
+      "role": "impact"
+     },
+     {
+      "sfx": "shield_bash",
+      "at": 0.08,
+      "pitch": 0.96,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.14,
+      "pitch": 1.0,
+      "vol": 0.55,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "레인": {
+   "kind": "hero",
+   "job": "마법사",
+   "el": "물",
+   "trait": "선도부",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 0.979,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "water_hit",
+      "at": 0.03,
+      "pitch": 0.979,
+      "vol": 0.32,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "빗줄기 속박 — 4번째 공격마다 대상 이동속도 -30% 3초",
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 1.028,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "water_hit",
+      "at": 0.03,
+      "pitch": 1.028,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.05,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ]
+   },
+   "skill": {
+    "name": "소나기",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.009,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.02,
+      "pitch": 1.039,
+      "vol": 0.5,
+      "role": "charge_shot"
+     },
+     {
+      "sfx": "skill_water_wave",
+      "at": 0.06,
+      "pitch": 1.009,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.14,
+      "pitch": 1.0,
+      "vol": 0.55,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "모아": {
+   "kind": "hero",
+   "job": "공학자",
+   "el": "물",
+   "trait": "학생회",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 0.951,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "드론 보조 — 4번째 공격마다 체력 비율이 가장 낮은 아군 1명에게 최대체력 6% 보호막(5초)",
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 0.999,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.0,
+      "pitch": 0.95,
+      "vol": 0.42,
+      "role": "guard"
+     }
+    ]
+   },
+   "skill": {
+    "name": "지원 드론 편대",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.956,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.06,
+      "pitch": 0.956,
+      "vol": 0.86,
+      "role": "shield"
+     }
+    ],
+    "timeline_sec": 1.06
+   }
+  },
+  "하린": {
+   "kind": "hero",
+   "job": "수호자",
+   "el": "땅",
+   "trait": "사제단",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.91,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "신성한 가호 — 체력 40% 이하 시 보호막(최대체력 25%",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.955,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.0,
+      "pitch": 0.95,
+      "vol": 0.42,
+      "role": "guard"
+     }
+    ]
+   },
+   "skill": {
+    "name": "성역",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.905,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.06,
+      "pitch": 0.897,
+      "vol": 0.86,
+      "role": "shield"
+     },
+     {
+      "sfx": "skill_heal_aura",
+      "at": 0.32,
+      "pitch": 0.984,
+      "vol": 0.78,
+      "role": "heal"
+     }
+    ],
+    "timeline_sec": 1.52
+   }
+  },
+  "로웬": {
+   "kind": "hero",
+   "job": "전사",
+   "el": "땅",
+   "trait": "야생",
+   "cost": 4,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 0.947,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "earth_hit",
+      "at": 0.02,
+      "pitch": 0.947,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "대지 강타 — 매 3번째 공격 주변 적 2명에게 60% 추가 피해",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 0.994,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "earth_hit",
+      "at": 0.02,
+      "pitch": 0.994,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.09,
+      "pitch": 1.073,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "대지 분쇄",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.965,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_earth_quake",
+      "at": 0.06,
+      "pitch": 0.976,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 0.994,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "stun_hit",
+      "at": 0.14,
+      "pitch": 1.0,
+      "vol": 0.6,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.31
+   }
+  },
+  "모스": {
+   "kind": "hero",
+   "job": "지원가",
+   "el": "땅",
+   "trait": "정령",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 0.98,
+      "vol": 0.85,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "자연의 보호 — 회복받은 아군 2.5초간 받는 피해 10% 감소",
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.07,
+      "vol": 0.9,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.03,
+      "pitch": 1.08,
+      "vol": 0.45,
+      "role": "buff"
+     }
+    ]
+   },
+   "skill": {
+    "name": "이끼 장막",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.004,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_heal_aura",
+      "at": 0.06,
+      "pitch": 0.975,
+      "vol": 0.78,
+      "role": "heal"
+     },
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.36,
+      "pitch": 0.889,
+      "vol": 0.86,
+      "role": "shield"
+     }
+    ],
+    "timeline_sec": 1.36
+   }
+  },
+  "다몬": {
+   "kind": "hero",
+   "job": "수호자",
+   "el": "땅",
+   "trait": "기사단",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.909,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "철벽 자세 — 피격 3회마다 2초간 받는 피해 -30%",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.954,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.0,
+      "pitch": 1.04,
+      "vol": 0.42,
+      "role": "guard"
+     }
+    ]
+   },
+   "skill": {
+    "name": "최전선 사수",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.94,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.06,
+      "pitch": 0.932,
+      "vol": 0.86,
+      "role": "shield"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.32,
+      "pitch": 1.022,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 1.12
+   }
+  },
+  "루루": {
+   "kind": "hero",
+   "job": "사수",
+   "el": "땅",
+   "trait": "밴드부",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 0.943,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 0.943,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "코드 연주 — 4번째 공격마다 상하좌우 인접 아군 공속 +8% 3초",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 0.99,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 0.99,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "skill": {
+    "name": "파워 코드",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.954,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_earth_quake",
+      "at": 0.06,
+      "pitch": 0.925,
+      "vol": 0.95,
+      "role": "impact"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.32,
+      "pitch": 0.973,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 1.31
+   }
+  },
+  "톨리": {
+   "kind": "hero",
+   "job": "공학자",
+   "el": "땅",
+   "trait": "기계",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 0.892,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "개량 단계 — 5번째 공격마다 공격력 +2% (전투 중 최대 5회)",
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 0.936,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "skill": {
+    "name": "개량 포탑",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.985,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_dev_turret",
+      "at": 0.06,
+      "pitch": 1.016,
+      "vol": 0.9,
+      "role": "device"
+     }
+    ],
+    "timeline_sec": 0.9
+   }
+  },
+  "베른": {
+   "kind": "hero",
+   "job": "전사",
+   "el": "땅",
+   "trait": "학생회",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 0.93,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "earth_hit",
+      "at": 0.02,
+      "pitch": 0.93,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "선봉 돌격 — 전투 시작 후 첫 3회 공격 피해 +30%",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 0.977,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "earth_hit",
+      "at": 0.02,
+      "pitch": 0.977,
+      "vol": 0.4,
+      "role": "element"
+     }
+    ]
+   },
+   "skill": {
+    "name": "선봉의 외침",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.957,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_earth_quake",
+      "at": 0.06,
+      "pitch": 0.967,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 0.985,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.32,
+      "pitch": 1.018,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 1.31
+   }
+  },
+  "세아": {
+   "kind": "hero",
+   "job": "사수",
+   "el": "땅",
+   "trait": "밴드부",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 0.91,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 0.91,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "저음 증폭 — 4번째 공격마다 같은 열 뒤쪽 3타일 안의 적 모두 70% 피해(관통)",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 0.955,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 0.955,
+      "vol": 0.52,
+      "role": "impact"
+     },
+     {
+      "sfx": "bow_shot",
+      "at": 0.09,
+      "pitch": 1.028,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "저음 공명",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.001,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_earth_quake",
+      "at": 0.06,
+      "pitch": 0.97,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.14,
+      "pitch": 1.0,
+      "vol": 0.55,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.31
+   }
+  },
+  "피코": {
+   "kind": "hero",
+   "job": "마법사",
+   "el": "땅",
+   "trait": "승부사",
+   "cost": 4,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 0.936,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "earth_hit",
+      "at": 0.03,
+      "pitch": 0.936,
+      "vol": 0.32,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "주사위 마법 — 4번째 공격마다 25% 확률로 피해 2배",
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 0.982,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "crit_hit",
+      "at": 0.02,
+      "pitch": 0.975,
+      "vol": 0.55,
+      "role": "accent"
+     },
+     {
+      "sfx": "earth_hit",
+      "at": 0.03,
+      "pitch": 0.982,
+      "vol": 0.4,
+      "role": "element"
+     }
+    ]
+   },
+   "skill": {
+    "name": "운명의 주사위",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.038,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.02,
+      "pitch": 1.068,
+      "vol": 0.5,
+      "role": "charge_shot"
+     },
+     {
+      "sfx": "skill_earth_quake",
+      "at": 0.06,
+      "pitch": 0.966,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "crit_hit",
+      "at": 0.09,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "chance"
+     }
+    ],
+    "timeline_sec": 1.31
+   }
+  },
+  "미오": {
+   "kind": "hero",
+   "job": "지원가",
+   "el": "땅",
+   "trait": "아웃사이더",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 0.938,
+      "vol": 0.85,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "긴급 파견 — 아군 체력 30% 이하일 때 치유량 +50% (8초 쿨)",
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.068,
+      "vol": 0.9,
+      "role": "attack"
+     }
+    ]
+   },
+   "skill": {
+    "name": "긴급 구호",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.015,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.06,
+      "pitch": 1.025,
+      "vol": 0.8,
+      "role": "heal"
+     }
+    ],
+    "timeline_sec": 0.9
+   }
+  },
+  "카이": {
+   "kind": "hero",
+   "job": "사수",
+   "el": "바람",
+   "trait": "승부사",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.105,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.105,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "결정적인 한 발 — 매 4번째 공격 확정 치명타",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.16,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "crit_hit",
+      "at": 0.02,
+      "pitch": 1.007,
+      "vol": 0.55,
+      "role": "accent"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.16,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "skill": {
+    "name": "순풍의 일격",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.966,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_wind_tempest",
+      "at": 0.06,
+      "pitch": 1.035,
+      "vol": 0.9,
+      "role": "impact"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "루안": {
+   "kind": "hero",
+   "job": "사수",
+   "el": "바람",
+   "trait": "학생회",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.051,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.051,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "집중 사격 지시 — 매 3번째 공격 대상에 표식(받는 피해 +10%",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.103,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_echo",
+      "at": 0.03,
+      "pitch": 1.06,
+      "vol": 0.5,
+      "role": "status"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.103,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "skill": {
+    "name": "약점 포착",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.012,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_wind_tempest",
+      "at": 0.06,
+      "pitch": 1.084,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "skill_echo",
+      "at": 0.12,
+      "pitch": 1.08,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "엘라": {
+   "kind": "hero",
+   "job": "공학자",
+   "el": "바람",
+   "trait": "기사단",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 1.031,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "석궁 포탑 지원 — 매 3번째 공격 인접 열 적 1명에게 60% 추가 피해",
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 1.083,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "tech_shot",
+      "at": 0.09,
+      "pitch": 1.24,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "속사 포탑",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.977,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_dev_turret",
+      "at": 0.06,
+      "pitch": 1.007,
+      "vol": 0.9,
+      "role": "device"
+     }
+    ],
+    "timeline_sec": 0.9
+   }
+  },
+  "시온": {
+   "kind": "hero",
+   "job": "수호자",
+   "el": "바람",
+   "trait": "기사단",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.98,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "바람 방패 — 피격 4회마다 3초간 본인과 상하좌우 인접 아군이 받는 피해 -25%",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 1.029,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.0,
+      "pitch": 1.04,
+      "vol": 0.42,
+      "role": "guard"
+     }
+    ]
+   },
+   "skill": {
+    "name": "바람의 성벽",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.922,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.06,
+      "pitch": 1.04,
+      "vol": 0.86,
+      "role": "shield"
+     }
+    ],
+    "timeline_sec": 1.06
+   }
+  },
+  "키오": {
+   "kind": "hero",
+   "job": "공학자",
+   "el": "바람",
+   "trait": "기계",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 1.064,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "마도 장치 — 4번째 공격마다 구체가 추가로 직격(공격력 120%)",
+    "layers": [
+     {
+      "sfx": "tech_shot",
+      "at": 0.0,
+      "pitch": 1.117,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "tech_shot",
+      "at": 0.09,
+      "pitch": 1.237,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "태엽 지뢰",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.992,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_wind_tempest",
+      "at": 0.06,
+      "pitch": 1.074,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "tech_shot",
+      "at": 0.08,
+      "pitch": 1.05,
+      "vol": 0.5,
+      "role": "strike"
+     },
+     {
+      "sfx": "stun_hit",
+      "at": 0.14,
+      "pitch": 1.0,
+      "vol": 0.6,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "리에": {
+   "kind": "hero",
+   "job": "마법사",
+   "el": "바람",
+   "trait": "정령",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 1.059,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "wind_hit",
+      "at": 0.03,
+      "pitch": 1.059,
+      "vol": 0.32,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "바람결 — 3번째 공격마다 바람 칼날 2타(각 50%)",
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 1.112,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "wind_hit",
+      "at": 0.03,
+      "pitch": 1.112,
+      "vol": 0.4,
+      "role": "element"
+     }
+    ]
+   },
+   "skill": {
+    "name": "회오리",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.028,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.02,
+      "pitch": 1.058,
+      "vol": 0.5,
+      "role": "charge_shot"
+     },
+     {
+      "sfx": "skill_wind_tempest",
+      "at": 0.06,
+      "pitch": 1.058,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.14,
+      "pitch": 1.0,
+      "vol": 0.55,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "아르": {
+   "kind": "hero",
+   "job": "전사",
+   "el": "바람",
+   "trait": "용족",
+   "cost": 4,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.038,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "wind_hit",
+      "at": 0.02,
+      "pitch": 1.038,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "폭풍 비상 — 5번째 공격마다 돌풍이 같은 열 뒤쪽 3타일 안의 적 모두 90% 피해",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.089,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "wind_hit",
+      "at": 0.02,
+      "pitch": 1.089,
+      "vol": 0.4,
+      "role": "element"
+     }
+    ]
+   },
+   "skill": {
+    "name": "창공 낙하",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.947,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_wind_tempest",
+      "at": 0.06,
+      "pitch": 1.058,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 1.11,
+      "vol": 0.55,
+      "role": "strike"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "세린": {
+   "kind": "hero",
+   "job": "지원가",
+   "el": "바람",
+   "trait": "사제단",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.118,
+      "vol": 0.85,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "정화의 종 — 치유 4회마다 아군 전체 받는 피해 -10% 3초",
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.028,
+      "vol": 0.9,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.0,
+      "pitch": 1.04,
+      "vol": 0.42,
+      "role": "guard"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.03,
+      "pitch": 1.08,
+      "vol": 0.45,
+      "role": "buff"
+     },
+     {
+      "sfx": "skill_heal_aura",
+      "at": 0.1,
+      "pitch": 1.02,
+      "vol": 0.55,
+      "role": "heal"
+     }
+    ]
+   },
+   "skill": {
+    "name": "맑은 종소리",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.065,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_heal_aura",
+      "at": 0.06,
+      "pitch": 1.034,
+      "vol": 0.88,
+      "role": "heal"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.36,
+      "pitch": 1.034,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "제트": {
+   "kind": "hero",
+   "job": "전사",
+   "el": "바람",
+   "trait": "선도부",
+   "cost": 2,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.103,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "wind_hit",
+      "at": 0.02,
+      "pitch": 1.103,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "질풍 연타 — 3번째 공격마다 3연타(각 50%)",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.159,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "wind_hit",
+      "at": 0.02,
+      "pitch": 1.159,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.09,
+      "pitch": 1.219,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "돌풍 난타",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.933,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_wind_tempest",
+      "at": 0.06,
+      "pitch": 1.042,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 1.094,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.135,
+      "pitch": 1.147,
+      "vol": 0.5,
+      "role": "multi_hit"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.21,
+      "pitch": 1.178,
+      "vol": 0.5,
+      "role": "multi_hit"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "니코": {
+   "kind": "hero",
+   "job": "마법사",
+   "el": "바람",
+   "trait": "밴드부",
+   "cost": 3,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 1.043,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "wind_hit",
+      "at": 0.03,
+      "pitch": 1.043,
+      "vol": 0.32,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "화음 연타 — 4번째 공격마다 추가 마법탄 2발(각 45%)",
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.0,
+      "pitch": 1.096,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "wind_hit",
+      "at": 0.03,
+      "pitch": 1.096,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "magic_bolt",
+      "at": 0.09,
+      "pitch": 1.167,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "즉흥 피날레",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.988,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "magic_bolt",
+      "at": 0.02,
+      "pitch": 1.017,
+      "vol": 0.5,
+      "role": "charge_shot"
+     },
+     {
+      "sfx": "skill_wind_tempest",
+      "at": 0.06,
+      "pitch": 1.017,
+      "vol": 1.0,
+      "role": "impact"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.32,
+      "pitch": 0.968,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "불검병": {
+   "kind": "basic",
+   "job": "전사",
+   "el": "불",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.015,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "fire_hit",
+      "at": 0.02,
+      "pitch": 1.015,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "불꽃 검격 — 매 3번째 공격 피해 125%",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.066,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "fire_hit",
+      "at": 0.02,
+      "pitch": 1.066,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.2,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ]
+   },
+   "skill": {
+    "name": "불꽃 검격",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.948,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_fire_burst",
+      "at": 0.06,
+      "pitch": 0.999,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 1.081,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.3,
+      "pitch": 1.0,
+      "vol": 0.45,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "물검병": {
+   "kind": "basic",
+   "job": "전사",
+   "el": "물",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.007,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "water_hit",
+      "at": 0.02,
+      "pitch": 1.007,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "청류 베기 — 매 3번째 공격 120%",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.057,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "water_hit",
+      "at": 0.02,
+      "pitch": 1.057,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.05,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ]
+   },
+   "skill": {
+    "name": "청류 베기",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.962,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_water_wave",
+      "at": 0.06,
+      "pitch": 1.043,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 1.054,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.14,
+      "pitch": 1.0,
+      "vol": 0.55,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "땅검병": {
+   "kind": "basic",
+   "job": "전사",
+   "el": "땅",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 0.923,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "earth_hit",
+      "at": 0.02,
+      "pitch": 0.923,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "대지 강타 — 매 4번째 공격 125%",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 0.969,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "earth_hit",
+      "at": 0.02,
+      "pitch": 0.969,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "stun_hit",
+      "at": 0.05,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ]
+   },
+   "skill": {
+    "name": "대지 강타",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.929,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_earth_quake",
+      "at": 0.06,
+      "pitch": 0.939,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 0.957,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "stun_hit",
+      "at": 0.14,
+      "pitch": 1.0,
+      "vol": 0.6,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.31
+   }
+  },
+  "바람검병": {
+   "kind": "basic",
+   "job": "전사",
+   "el": "바람",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.09,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "wind_hit",
+      "at": 0.02,
+      "pitch": 1.09,
+      "vol": 0.22,
+      "role": "element"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "질풍 연격 — 매 3번째 공격 시 50% 추가타",
+    "layers": [
+     {
+      "sfx": "slash",
+      "at": 0.0,
+      "pitch": 1.145,
+      "vol": 0.92,
+      "role": "attack"
+     },
+     {
+      "sfx": "wind_hit",
+      "at": 0.02,
+      "pitch": 1.145,
+      "vol": 0.4,
+      "role": "element"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.09,
+      "pitch": 1.193,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "질풍 연격",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.938,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_wind_tempest",
+      "at": 0.06,
+      "pitch": 1.047,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.08,
+      "pitch": 1.099,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "slash",
+      "at": 0.135,
+      "pitch": 1.153,
+      "vol": 0.5,
+      "role": "multi_hit"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "불방패병": {
+   "kind": "basic",
+   "job": "수호자",
+   "el": "불",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.945,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "불타는 방패 — 공격 3회마다 대상 화상 2초",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.993,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.2,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ]
+   },
+   "skill": {
+    "name": "불타는 방패",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.915,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.06,
+      "pitch": 1.003,
+      "vol": 0.86,
+      "role": "shield"
+     },
+     {
+      "sfx": "skill_fire_burst",
+      "at": 0.32,
+      "pitch": 0.984,
+      "vol": 0.94,
+      "role": "impact"
+     },
+     {
+      "sfx": "shield_bash",
+      "at": 0.34,
+      "pitch": 0.96,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.56,
+      "pitch": 1.0,
+      "vol": 0.45,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.52
+   }
+  },
+  "물방패병": {
+   "kind": "basic",
+   "job": "수호자",
+   "el": "물",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.918,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "밀물 방벽 — 공격 3회마다 대상 둔화 2초",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.964,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.05,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ]
+   },
+   "skill": {
+    "name": "밀물 방벽",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.915,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.06,
+      "pitch": 0.965,
+      "vol": 0.86,
+      "role": "shield"
+     },
+     {
+      "sfx": "skill_water_wave",
+      "at": 0.32,
+      "pitch": 1.014,
+      "vol": 0.94,
+      "role": "impact"
+     },
+     {
+      "sfx": "shield_bash",
+      "at": 0.34,
+      "pitch": 0.96,
+      "vol": 0.55,
+      "role": "strike"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.4,
+      "pitch": 1.0,
+      "vol": 0.55,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.47
+   }
+  },
+  "땅방패병": {
+   "kind": "basic",
+   "job": "수호자",
+   "el": "땅",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.91,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "철벽 방패 — 피격 3회마다 2초간 받는 피해 -15%",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 0.956,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.0,
+      "pitch": 1.04,
+      "vol": 0.42,
+      "role": "guard"
+     }
+    ]
+   },
+   "skill": {
+    "name": "철벽 방패",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.896,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.06,
+      "pitch": 0.888,
+      "vol": 0.86,
+      "role": "shield"
+     }
+    ],
+    "timeline_sec": 1.06
+   }
+  },
+  "바람방패병": {
+   "kind": "basic",
+   "job": "수호자",
+   "el": "바람",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 1.019,
+      "vol": 0.88,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "바람 장막 — 공격 4회마다 2초 받는 피해 -15%",
+    "layers": [
+     {
+      "sfx": "shield_bash",
+      "at": 0.0,
+      "pitch": 1.07,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.0,
+      "pitch": 1.04,
+      "vol": 0.42,
+      "role": "guard"
+     }
+    ]
+   },
+   "skill": {
+    "name": "바람 장막",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.932,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.06,
+      "pitch": 1.051,
+      "vol": 0.86,
+      "role": "shield"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.32,
+      "pitch": 1.013,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 1.12
+   }
+  },
+  "불궁병": {
+   "kind": "basic",
+   "job": "사수",
+   "el": "불",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.033,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.033,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "화염 화살 — 매 3번째 공격 125%",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.084,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.084,
+      "vol": 0.52,
+      "role": "impact"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.2,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     }
+    ]
+   },
+   "skill": {
+    "name": "화염 화살",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.014,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_fire_burst",
+      "at": 0.06,
+      "pitch": 1.025,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "burn_tick",
+      "at": 0.3,
+      "pitch": 1.0,
+      "vol": 0.45,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.26
+   }
+  },
+  "물궁병": {
+   "kind": "basic",
+   "job": "사수",
+   "el": "물",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.023,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.023,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "빙결 화살 — 매 3번째 공격 시 대상 이동속도 -30% 2초",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.074,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.05,
+      "pitch": 1.0,
+      "vol": 0.5,
+      "role": "status"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.074,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "skill": {
+    "name": "빙결 화살",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.983,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_water_wave",
+      "at": 0.06,
+      "pitch": 1.024,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "freeze_slow",
+      "at": 0.14,
+      "pitch": 1.0,
+      "vol": 0.55,
+      "role": "status"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "땅궁병": {
+   "kind": "basic",
+   "job": "사수",
+   "el": "땅",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 0.937,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 0.937,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "관통 화살 — 매 4번째 공격이 같은 열 뒤쪽 적에게 60% 관통 피해",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 0.984,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 0.984,
+      "vol": 0.52,
+      "role": "impact"
+     },
+     {
+      "sfx": "bow_shot",
+      "at": 0.09,
+      "pitch": 1.046,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "관통 화살",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.948,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_earth_quake",
+      "at": 0.06,
+      "pitch": 0.919,
+      "vol": 1.0,
+      "role": "impact"
+     }
+    ],
+    "timeline_sec": 1.31
+   }
+  },
+  "바람궁병": {
+   "kind": "basic",
+   "job": "사수",
+   "el": "바람",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.072,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.072,
+      "vol": 0.52,
+      "role": "impact"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "연속 사격 — 매 4번째 공격 2연사(각 55% 피해)",
+    "layers": [
+     {
+      "sfx": "bow_shot",
+      "at": 0.0,
+      "pitch": 1.126,
+      "vol": 0.88,
+      "role": "attack"
+     },
+     {
+      "sfx": "arrow_hit",
+      "at": 0.075,
+      "pitch": 1.126,
+      "vol": 0.52,
+      "role": "impact"
+     },
+     {
+      "sfx": "bow_shot",
+      "at": 0.09,
+      "pitch": 1.24,
+      "vol": 0.6,
+      "role": "echo_hit"
+     }
+    ]
+   },
+   "skill": {
+    "name": "연속 사격",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.956,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "skill_wind_tempest",
+      "at": 0.06,
+      "pitch": 1.025,
+      "vol": 0.9,
+      "role": "impact"
+     },
+     {
+      "sfx": "bow_shot",
+      "at": 0.135,
+      "pitch": 1.128,
+      "vol": 0.5,
+      "role": "multi_hit"
+     }
+    ],
+    "timeline_sec": 1.21
+   }
+  },
+  "불사제": {
+   "kind": "basic",
+   "job": "지원가",
+   "el": "불",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.075,
+      "vol": 0.85,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "불씨의 기도 — 매 4번째 회복 시 대상 공격력 +12% 4초",
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.04,
+      "vol": 0.9,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.03,
+      "pitch": 1.08,
+      "vol": 0.45,
+      "role": "buff"
+     }
+    ]
+   },
+   "skill": {
+    "name": "불씨의 기도",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.049,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.06,
+      "pitch": 1.06,
+      "vol": 0.8,
+      "role": "heal"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.28,
+      "pitch": 1.019,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 1.08
+   }
+  },
+  "물사제": {
+   "kind": "basic",
+   "job": "지원가",
+   "el": "물",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 0.993,
+      "vol": 0.85,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "성수의 물결 — 매 3번째 회복 시 60% 추가 회복",
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.023,
+      "vol": 0.9,
+      "role": "attack"
+     },
+     {
+      "sfx": "heal_tick",
+      "at": 0.1,
+      "pitch": 1.15,
+      "vol": 0.45,
+      "role": "heal"
+     }
+    ]
+   },
+   "skill": {
+    "name": "성수의 물결",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.045,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.06,
+      "pitch": 1.055,
+      "vol": 0.8,
+      "role": "heal"
+     }
+    ],
+    "timeline_sec": 0.9
+   }
+  },
+  "땅사제": {
+   "kind": "basic",
+   "job": "지원가",
+   "el": "땅",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 0.974,
+      "vol": 0.85,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "대지의 축복 — 매 3번째 회복 시 대상에게 최대체력 8% 보호막 4초",
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.085,
+      "vol": 0.9,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.0,
+      "pitch": 0.95,
+      "vol": 0.42,
+      "role": "guard"
+     }
+    ]
+   },
+   "skill": {
+    "name": "대지의 축복",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 1.008,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.06,
+      "pitch": 1.018,
+      "vol": 0.8,
+      "role": "heal"
+     },
+     {
+      "sfx": "skill_shield_wall",
+      "at": 0.28,
+      "pitch": 0.893,
+      "vol": 0.86,
+      "role": "shield"
+     }
+    ],
+    "timeline_sec": 1.28
+   }
+  },
+  "바람사제": {
+   "kind": "basic",
+   "job": "지원가",
+   "el": "바람",
+   "trait": "일반병",
+   "cost": 1,
+   "attack": {
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.073,
+      "vol": 0.85,
+      "role": "attack"
+     }
+    ]
+   },
+   "enhanced": {
+    "trigger": "바람의 찬가 — 매 4번째 회복 시 대상 공격속도 +12% 4초",
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.0,
+      "pitch": 1.036,
+      "vol": 0.9,
+      "role": "attack"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.03,
+      "pitch": 1.08,
+      "vol": 0.45,
+      "role": "buff"
+     }
+    ]
+   },
+   "skill": {
+    "name": "바람의 찬가",
+    "cast": {
+     "sfx": "skill_cast",
+     "at": 0.0,
+     "pitch": 0.999,
+     "vol": 0.5,
+     "role": "cast"
+    },
+    "layers": [
+     {
+      "sfx": "heal_tick",
+      "at": 0.06,
+      "pitch": 1.009,
+      "vol": 0.8,
+      "role": "heal"
+     },
+     {
+      "sfx": "skill_buff",
+      "at": 0.28,
+      "pitch": 0.97,
+      "vol": 0.78,
+      "role": "buff"
+     }
+    ],
+    "timeline_sec": 1.08
+   }
+  }
+ }
+}

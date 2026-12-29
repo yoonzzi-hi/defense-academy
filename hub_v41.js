@@ -1,7 +1,8 @@
 /* =====================================================================
-   디펜스 아카데미 v41 — 아카데미 탐험 허브 엔진 (hub_v41.js)
+   디펜스 아카데미 v42 — 아카데미 탐험 허브 엔진 (hub_v41.js)
    ---------------------------------------------------------------------
-   · index.html 본체 스크립트 뒤에 로드 (맵 데이터는 data/hub_data.js?v=41).
+   · index.html 본체 스크립트 뒤에 로드 (맵 데이터는 data/hub_data.js?v=42).
+   · v42: 광장 rev4(대각선 훈련장 관문·4속성 전용 입구 6포탈·표지판 모달 제거) · 지휘관 ⑥ 걷기 6프레임 스트립(108ms, 170px/s, bob 0) · 허브 효과음 토글 버튼
    · 6맵(광장·불/물/땅/바람 기숙사·훈련장) 걷기 탐험 · 포탈 · 표지판 · NPC(발터/실습교관)
    · 훈련장 기능: ① 영웅 테스트(MODE='lab') ② 시나리오 복습(MODE='practice')
    · 두 연습 모드 모두 localStorage 스냅샷 백업/복원 + saveSnap/clearSnap 차단으로
@@ -16,11 +17,6 @@
   const VW = HD.view.w, VH = HD.view.h;
   const FEET = 493 / 512;
   const FLAGS = { 불: '#C23B2A', 물: '#2F63C0', 땅: '#6C8A3A', 바람: '#35C4A8' };
-  const DORM_ORDER = ['dorm_fire', 'dorm_water', 'dorm_earth', 'dorm_wind'];
-  const DORM_DESC = {
-    dorm_fire: '열정과 단조 · 부채꼴 화로 대홀', dorm_water: '지혜와 흐름 · 수족관 파빌리온',
-    dorm_earth: '믿음과 대지 · 석굴 온실 아트리움', dorm_wind: '자유와 질풍 · 팔각 하늘 전망대'
-  };
   const $id = (id) => document.getElementById(id);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -147,6 +143,7 @@ body.lab-mode #labPanel{display:flex}
     '<div id="hubTop">' +
       '<div id="hubLoc"><span class="badge"><span aria-hidden="true">🏫</span><b id="hubLocName">중앙 광장</b></span><span class="sub" id="hubLocSub"></span></div>' +
       '<div id="hubBtns">' +
+        '<button type="button" id="hubSfxBtn" aria-label="효과음 음소거·볼륨 전환" title="효과음 음소거·볼륨 전환">🔊</button>' +
         '<button type="button" id="hubGoFight" class="pri">⚔️ 출격(전투)</button>' +
         '<button type="button" id="hubFast">🧭 빠른이동</button>' +
         '<button type="button" id="hubHelp">❓ 도움말</button>' +
@@ -218,9 +215,17 @@ body.lab-mode #labPanel{display:flex}
   function loadSpr(key) {
     if (SPR[key]) return SPR[key];
     const def = HD.chars[key]; if (!def) return null;
-    const o = { def, img: {} };
+    const o = { def, img: {}, walkImg: {} };
     for (const k in def) {
       if (k === 'size' || k === 'feet') continue;
+      if (k === 'walk') {   /* v42: 6프레임 걷기 스트립(1152×192) — 문자열 값만 이미지로 로드 */
+        for (const d in def.walk) {
+          if (typeof def.walk[d] !== 'string') continue;
+          const im = new Image(); im.src = def.walk[d]; o.walkImg[d] = im;
+        }
+        continue;
+      }
+      if (typeof def[k] !== 'string') continue;
       const im = new Image(); im.src = def[k]; o.img[k] = im;
     }
     SPR[key] = o; return o;
@@ -314,7 +319,7 @@ body.lab-mode #labPanel{display:flex}
     S.target = null; S.joy = null; S.stuck = 0; S.moving = false; S.animT = 0; S.near = null; S.tapRing = null; S.keys = {};
     S.arm = {};
     for (const p of (map.portals || [])) {
-      if (p.kind === 'walk' || p.kind === 'sign') S.arm[p.id] = Math.hypot(S.px - p.x, S.py - p.y) > p.r + 10;
+      if (p.kind === 'walk') { const z = p.spot || p; S.arm[p.id] = Math.hypot(S.px - z.x, S.py - z.y) > z.r + 10; }
     }
     S.cooldown = 0.25;
     ensureBg(map); updateLocUI(); updatePrompt();
@@ -333,26 +338,12 @@ body.lab-mode #labPanel{display:flex}
   function openModal(kind, html) { S.modal = { kind: kind }; modalEl.innerHTML = html; modalEl.classList.add('show'); updatePrompt(); }
   function closeModal() { S.modal = null; modalEl.classList.remove('show'); modalEl.innerHTML = ''; updatePrompt(); }
 
-  function openDormModal() {
-    let cards = '';
-    for (const id of DORM_ORDER) {
-      const m = HD.maps[id]; if (!m) continue;
-      const col = FLAGS[m.element] || '#f5d57a';
-      cards += '<button type="button" class="hubDorm" data-act="dorm:' + id + '"><span class="flag" style="background:' + col + '"></span><span>' + m.name + '<small>' + (DORM_DESC[id] || m.sub || '') + '</small></span></button>';
-    }
-    openModal('dorm', '<div class="hmPanel">' +
-      '<div class="hmTitle"><span>🪧 기숙사 표지판</span><button type="button" data-act="close">✕ 닫기</button></div>' +
-      '<p class="hmText">네 속성의 기숙사 중 어디로 갈까요? 깃발을 누르면 그 기숙사 문 안쪽으로 들어가요.</p>' +
-      '<div class="hubDorms">' + cards + '</div>' +
-      '<div class="hmBtns"><button type="button" class="hmBtn sec" data-act="close">닫기</button></div></div>');
-  }
-
   function openWalterModal() {
     openModal('walter', '<div class="hmPanel">' +
       '<div class="hmTitle"><span>💬 발터 <small>교직원</small></span><button type="button" data-act="close">✕ 닫기</button></div>' +
       '<p class="hmText">"어서 오렴, 지휘관. 이곳은 아카데미의 중앙 광장이란다.\n' +
-      '왼쪽 다리 길로 가면 훈련장, 오른쪽 붉은 문은 불의 기숙사지. 가운데 표지판에서는 네 속성의 기숙사를 골라 들어갈 수 있단다.\n' +
-      '훈련이 필요하면 훈련장으로, 출격할 때가 되면 여기서 말을 걸어도 좋아."</p>' +
+      '왼쪽 아래 대각선 관문으로 걸어 나가면 훈련장, 네 기숙사는 각자의 문 앞으로 걸어 들어가면 된단다 — 왼쪽 언덕의 땅, 왼쪽 위 물, 오른쪽 위 불, 오른쪽 바람이지.\n' +
+      '가운데 본관 문은 아직 닫혀 있으니 스토리를 기다리렴. 훈련이 필요하면 훈련장으로, 출격할 때가 되면 여기서 말을 걸어도 좋아."</p>' +
       '<div class="hmBtns">' +
         '<button type="button" class="hmBtn sec" data-act="close">닫기</button>' +
         '<button type="button" class="hmBtn sec" data-act="walter_training">🏋️ 훈련장으로</button>' +
@@ -392,7 +383,7 @@ body.lab-mode #labPanel{display:flex}
         '<li><b>이동</b> — 바닥을 탭하면 그곳으로 걸어가고, 화면을 드래그하면 조이스틱이 나타나요. (PC: WASD / 방향키)</li>' +
         '<li><b>상호작용</b> — NPC·표지판·문에 가까이 가면 아래에 버튼이 떠요. 버튼을 누르거나 <b>E / Enter</b>.</li>' +
         '<li><b>훈련장</b> — 광장 왼쪽 다리 길로 걸어가면 입장. 실습교관에게 말을 걸어 <b>영웅 테스트</b>(56종·훈련 더미·실시간 DPS)와 <b>시나리오 복습</b>(깼던 스테이지 연습)을 할 수 있어요.</li>' +
-        '<li><b>기숙사</b> — 오른쪽 붉은 문은 불 기숙사, 가운데 표지판에서 불·물·땅·바람 기숙사를 골라 들어가요. 기숙사 왼쪽 문으로 광장에 돌아와요.</li>' +
+        '<li><b>기숙사</b> — 광장에 문이 여섯 갈래 있어요. 각 문 앞의 링으로 걸어 들어가면 그 기숙사로 바로 들어가요(땅·물·불·바람). 본관 문은 아직 닫혀 있어요. 기숙사 왼쪽 문으로 광장에 돌아와요.</li>' +
         '<li><b>출격(전투)</b> — 상단 버튼으로 스토리 전투 화면으로 돌아가요. <b>빠른이동</b>으로 다른 맵에 바로 갈 수 있어요.</li>' +
       '</ul>' +
       '<div class="hmBtns"><button type="button" class="hmBtn" data-act="close">닫기</button></div></div>');
@@ -403,7 +394,6 @@ body.lab-mode #labPanel{display:flex}
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act;
     if (act === 'close') { closeModal(); playSfx('click'); return; }
-    if (act.indexOf('dorm:') === 0) { const id = act.slice(5); closeModal(); travel(id, 'from_sign'); return; }
     if (act === 'walter_training') { closeModal(); travel('training', 'default'); return; }
     if (act === 'walter_fight') { closeModal(); toFight(); return; }
     if (act === 'inst_lab') { closeModal(); startLab(); return; }
@@ -423,7 +413,7 @@ body.lab-mode #labPanel{display:flex}
   function findInteractable(id) {
     const map = S.map; if (!map) return null;
     for (const p of (map.portals || [])) {
-      if (p.id === id && (p.kind === 'interact' || p.kind === 'sign')) return { id: p.id, kind: 'portal', portal: p, prompt: p.prompt || ('🚪 ' + (p.label || '문')) };
+      if (p.id === id && p.kind === 'interact') return { id: p.id, kind: 'portal', portal: p, prompt: p.prompt || ('🚪 ' + (p.label || '문')) };
     }
     for (const n of (map.npcs || [])) {
       if (n.id === id) return { id: n.id, kind: 'npc', npc: n, prompt: n.prompt || ('💬 ' + n.name) };
@@ -439,7 +429,6 @@ body.lab-mode #labPanel{display:flex}
       return;
     }
     const p = o.portal;
-    if (p.kind === 'sign') { openDormModal(); return; }
     if (p.kind === 'interact') {
       if (p.locked) { hubToast(p.msg || '아직 열 수 없어요.'); playSfx('lose'); }
       else if (p.to) travel(p.to, p.spawn || 'default');
@@ -449,7 +438,7 @@ body.lab-mode #labPanel{display:flex}
     const map = S.map; if (!map) { S.near = null; return; }
     let best = null, bd = 1e9;
     for (const p of (map.portals || [])) {
-      if (p.kind !== 'interact' && p.kind !== 'sign') continue;
+      if (p.kind !== 'interact') continue;
       const d = Math.hypot(S.px - p.x, S.py - p.y), ir = (p.interactR || p.r);
       if (d <= ir && d < bd) { bd = d; best = { id: p.id, kind: 'portal', portal: p, prompt: p.prompt || ('🚪 ' + (p.label || '문')) }; }
     }
@@ -519,6 +508,22 @@ body.lab-mode #labPanel{display:flex}
       }
     }
     let tx = clamp(wx, 4, VW - 4), ty = clamp(wy, 4, VH - 4);
+    /* v42: 포탈 링(또는 spot 판정원) 가까이를 탭하면 — 트리거 안의 '걸을 수 있는' 지점 중 탭에 가장 가까운 곳을 목표로 */
+    for (const q of (S.map.portals || [])) {
+      if (q.kind !== 'walk') continue;
+      const z = q.spot || q;
+      if (Math.hypot(wx - z.x, wy - z.y) <= z.r + 56) {
+        let bp = null, bd = 1e9;
+        for (let rr = 6; rr <= z.r; rr += 6) {
+          for (let a = 0; a < 24; a++) {
+            const nx2 = z.x + Math.cos(a * Math.PI / 12) * rr, ny2 = z.y + Math.sin(a * Math.PI / 12) * rr;
+            if (walkable(S.map, nx2, ny2)) { const dd = Math.hypot(nx2 - wx, ny2 - wy); if (dd < bd) { bd = dd; bp = { x: nx2, y: ny2 }; } }
+          }
+        }
+        if (bp) { tx = bp.x; ty = bp.y; S.target = { x: tx, y: ty }; S.stuck = 0; S.tapRing = { x: tx, y: ty, t0: performance.now() }; return; }
+        break;
+      }
+    }
     if (!walkable(S.map, tx, ty)) {
       let found = false;
       for (let r = 14; r <= 110 && !found; r += 14) {
@@ -593,29 +598,26 @@ body.lab-mode #labPanel{display:flex}
     }
     if (vx || vy) {
       face(vx, vy);
-      const SP = 225;
+      const SP = 170;   /* v42: 225→170 px/s — 6프레임 걷기(108ms, 한 걸음 324ms) 발 미끄러짐 완화 */
       const mx = vx * SP * dt, my = vy * SP * dt;
       const nx = S.px + mx, ny = S.py + my;
       if (walkable(S.map, nx, ny)) { S.px = nx; S.py = ny; S.stuck = 0; }
       else if (walkable(S.map, nx, S.py)) { S.px = nx; S.stuck = 0; }
       else if (walkable(S.map, S.px, ny)) { S.py = ny; S.stuck = 0; }
       else if (S.target) { S.stuck += dt; if (S.stuck > 0.35) { S.target = null; S.stuck = 0; } }
+      if (!S.moving) S.animT = 0.108;   /* 걷기 시작: 통과 자세(F2) 한 프레임 앞에서 출발 */
       S.moving = true; S.animT += dt;
     } else { S.moving = false; S.animT = 0; }
 
     /* 포탈/표지판 트리거 */
     if (S.cooldown <= 0 && !S.trans) {
       for (const p of (S.map.portals || [])) {
-        if (p.kind !== 'walk' && p.kind !== 'sign') continue;
-        const d = Math.hypot(S.px - p.x, S.py - p.y);
-        if (d <= p.r) {
-          if (S.arm[p.id]) {
-            S.arm[p.id] = false;
-            if (p.kind === 'walk') { travel(p.to, p.spawn); }
-            else if (!S.modal) { openDormModal(); }
-            break;
-          }
-        } else if (d > p.r + 14) S.arm[p.id] = true;
+        if (p.kind !== 'walk') continue;
+        const z = p.spot || p;   /* v42: 땅 기숙사처럼 문 앞 계단(spot)에서 판정하는 포탈 지원 */
+        const d = Math.hypot(S.px - z.x, S.py - z.y);
+        if (d <= z.r) {
+          if (S.arm[p.id]) { S.arm[p.id] = false; travel(p.to, p.spawn); break; }
+        } else if (d > z.r + 14) S.arm[p.id] = true;
       }
     }
     updateNear(); updatePrompt();
@@ -722,12 +724,28 @@ body.lab-mode #labPanel{display:flex}
     }
     g.restore();
   }
-  function drawChar(sprKey, x, y, imgKey, flip, bob) {
+  function walkStripReady(sprKey, base) {
+    const spr = SPR[sprKey]; if (!spr || !spr.def || !spr.def.walk || !spr.walkImg) return false;
+    const st = spr.walkImg[base]; return !!(st && st.complete && st.naturalWidth);
+  }
+  function drawChar(sprKey, x, y, imgKey, flip, bob, stepT) {
     const spr = SPR[sprKey]; if (!spr) return;
     const def = spr.def, size = def.size || 104;
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,.34)';
     ctx.beginPath(); ctx.ellipse(x, y + 1, size * 0.23, size * 0.068, 0, 0, 7); ctx.fill();
+    const W = def.walk;
+    if (stepT != null && W && spr.walkImg && spr.walkImg[imgKey] && spr.walkImg[imgKey].complete && spr.walkImg[imgKey].naturalWidth) {
+      /* v42: 6프레임 걷기 스트립(칸 192×192, feet 185/192=493/512, dur ms/frame) */
+      const st = spr.walkImg[imgKey], n = W.n || 6, fw = W.frameW || 192, dur = (W.dur || 108) / 1000;
+      const fi = ((Math.floor(stepT / dur) % n) + n) % n;
+      ctx.translate(x, y + (bob || 0));
+      if (flip) ctx.scale(-1, 1);
+      const topS = -(W.feet || 185) / fw * size;
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(st, fi * fw, 0, fw, fw, -size / 2, topS, size, size);
+      ctx.restore(); return;
+    }
     const im = spr.img[imgKey] || spr.img.sw || spr.img.ne;
     if (im && im.complete && im.naturalWidth) {
       ctx.translate(x, y + (bob || 0));
@@ -758,9 +776,8 @@ body.lab-mode #labPanel{display:flex}
     for (const p of (map.portals || [])) {
       if (p.kind === 'walk') {
         drawRing(p, now, p.color || '#ffd36b', 1);
+        if (p.spot) drawRing({ x: p.spot.x, y: p.spot.y, r: p.spot.r * 0.86 }, now, p.color || '#ffd36b', 0.62);
         if (p.label) drawPillLabel((p.marker ? p.marker + ' ' : '') + p.label, p.x, p.y - p.r * 0.46 - 22, p.color || '#ffd36b');
-      } else if (p.kind === 'sign') {
-        drawRing({ x: p.x, y: p.y + 12, r: 48 }, now, '#f5d57a', 0.55);
       } else if (p.kind === 'interact' && p.locked) {
         drawRing({ x: p.x, y: p.y + 14, r: 34 }, now, '#d9825a', 0.35);
       }
@@ -777,15 +794,16 @@ body.lab-mode #labPanel{display:flex}
     for (const n of (map.npcs || [])) ents.push({ y: n.y, kind: 'npc', n: n });
     for (const d of (map.decor || [])) ents.push({ y: d.y, kind: 'decor', d: d });
     ents.sort((a, b) => a.y - b.y);
-    const bounce = S.moving ? -Math.abs(Math.sin(S.animT * Math.PI / 0.14)) * 3 : 0;
+    const stripOn = walkStripReady('commander', S.base);
+    const bounce = (S.moving && !stripOn) ? -Math.abs(Math.sin(S.animT * Math.PI / 0.14)) * 3 : 0;
     for (const e of ents) {
       if (e.kind === 'player') {
-        let key = S.base, flip = S.flip;
+        let key = S.base, flip = S.flip, stepT = null;
         if (S.moving) {
-          const f = Math.floor(S.animT / 0.14) % 4;
-          if (f === 0) key = S.base + '_l'; else if (f === 2) key = S.base + '_r';
+          if (stripOn) stepT = S.animT;   /* v42: 6프레임 스트립 · bob 은 그림에 구워져 bounce 0 */
+          else { const f = Math.floor(S.animT / 0.14) % 4; if (f === 0) key = S.base + '_l'; else if (f === 2) key = S.base + '_r'; }
         }
-        drawChar('commander', S.px, S.py, key, flip, bounce);
+        drawChar('commander', S.px, S.py, key, flip, bounce, stepT);
       } else if (e.kind === 'npc') {
         const n = e.n;
         drawChar(n.sprite || n.id, n.x, n.y, (n.dir === 'NE' ? 'ne' : 'sw'), false, Math.sin(now / 520 + n.x) * 0.7);
@@ -802,7 +820,7 @@ body.lab-mode #labPanel{display:flex}
     }
     if (S.near && S.near.kind === 'portal') {
       const p = S.near.portal;
-      const txt = p.locked ? '🔒 ' + (p.label || '문') : (p.kind === 'sign' ? '기숙사 선택' : (p.label || '문'));
+      const txt = p.locked ? '🔒 ' + (p.label || '문') : (p.label || '문');
       drawHintBadge(txt, p.x, p.y - 44);
     }
   }
@@ -830,6 +848,7 @@ body.lab-mode #labPanel{display:flex}
     try { if (document.documentElement.classList.contains('title-open')) hideTitle(); } catch (e) { }
     try { document.activeElement && document.activeElement.blur && document.activeElement.blur(); } catch (e) { }
     resize();
+    syncSfxBtn();
     setMap(mapId, spawnKey || 'default');
     S.lastT = performance.now();
     if (!S.raf) S.raf = requestAnimationFrame(tick);
@@ -1290,6 +1309,21 @@ body.lab-mode #labPanel{display:flex}
 
   /* 상단 버튼 */
   function blurBtn(e) { try { if (e && e.currentTarget && e.currentTarget.blur) e.currentTarget.blur(); } catch (_) { } }
+  const hubSfxBtn = $id('hubSfxBtn');
+  function syncSfxBtn() {
+    try {
+      if (!hubSfxBtn) return;
+      const ui = window.__sfxUI;
+      if (ui && ui.icon) { hubSfxBtn.textContent = ui.icon(); hubSfxBtn.title = ui.label(); hubSfxBtn.setAttribute('aria-label', ui.label()); hubSfxBtn.setAttribute('aria-pressed', String(!!(ui.state && ui.state().muted))); }
+    } catch (e) { }
+  }
+  if (hubSfxBtn) hubSfxBtn.addEventListener('click', function (e) {
+    blurBtn(e);
+    try { if (window.__sfxUI && window.__sfxUI.toggle) window.__sfxUI.toggle(); } catch (err) { }
+    syncSfxBtn(); playSfx('click');
+  });
+  try { if (window.__sfxUI) window.__sfxUI.onChange = syncSfxBtn; } catch (e) { }
+  syncSfxBtn();
   $id('hubGoFight').addEventListener('click', function (e) { blurBtn(e); playSfx('click'); toFight(); });
   $id('hubFast').addEventListener('click', function (e) { blurBtn(e); playSfx('click'); openFastModal(); });
   $id('hubHelp').addEventListener('click', function (e) { blurBtn(e); playSfx('click'); openHelpModal(); });
@@ -1335,7 +1369,7 @@ body.lab-mode #labPanel{display:flex}
 
   /* ---------------------------------------------------------------- 검증 API */
   window.__v41 = {
-    get version() { return 'v41'; },
+    get version() { return 'v42'; },
     get open() { return S.open; },
     get mapId() { return S.mapId; },
     get maps() { return Object.keys(HD.maps); },
@@ -1348,7 +1382,9 @@ body.lab-mode #labPanel{display:flex}
     get paused() { try { return Loop.isPaused(); } catch (e) { return false; } },
     get bgReady() { const b = S.map && BG[S.mapId]; return !!(b && b.complete && b.naturalWidth); },
     get cam() { return { x: S.camX, y: S.camY, scale: S.scale, visW: S.visW, visH: S.visH }; },
-    portals() { return (S.map ? S.map.portals : []).map((p) => ({ id: p.id, kind: p.kind, x: p.x, y: p.y, r: p.r, to: p.to || null, spawn: p.spawn || null, label: p.label || null, locked: !!p.locked })); },
+    portals() { return (S.map ? S.map.portals : []).map((p) => ({ id: p.id, kind: p.kind, x: p.x, y: p.y, r: p.r, spot: p.spot || null, to: p.to || null, spawn: p.spawn || null, label: p.label || null, locked: !!p.locked, msg: p.msg || null })); },
+    get walk() { return { moving: S.moving, animT: S.animT, base: S.base, flip: S.flip, dir: S.dir, strip: walkStripReady('commander', S.base), frame: S.moving ? (Math.floor(S.animT / ((HD.chars.commander.walk || {}).dur ? HD.chars.commander.walk.dur / 1000 : 0.108)) % 6) : -1, speed: 170, dur: (HD.chars.commander.walk || {}).dur || 108, n: (HD.chars.commander.walk || {}).n || 6 }; },
+    get mapInfo() { const m = S.map || {}; return { id: m.id || null, image: m.image || null, walkPolyN: (m.walkPoly || []).length, obstaclesN: (m.obstacles || []).length, decorN: (m.decor || []).length }; },
     npcs() { return ((S.map && S.map.npcs) || []).map((n) => ({ id: n.id, name: n.name, x: n.x, y: n.y, interactR: n.interactR || 70 })); },
     walkableAt(x, y) { return !!S.map && walkable(S.map, x, y); },
     teleport(x, y) { if (S.map && walkable(S.map, x, y)) { S.px = x; S.py = y; S.target = null; S.stuck = 0; return true; } return false; },
@@ -1380,6 +1416,7 @@ body.lab-mode #labPanel{display:flex}
     lsKeys() { const o = snapshotLS(); return Object.keys(o).sort(); }
   };
   window.DAHub = { open: openHub, close: hideHub, toTitle: closeToTitle, toFight: toFight, startLab: startLab, openPractice: openPracticeModal, warm: function () { return { labOn: LAB.on, prOn: PR.on }; } };
+  window.__v42 = window.__v41;
 
   /* ---------------------------------------------------------------- 시작 */
   bootFromQuery();
