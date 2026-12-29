@@ -2,11 +2,68 @@
 
 > **제미나이 · 지피티 · 클로드 공용 마스터 문서 (3사 AI 공용 허브)**
 > 이 문서 하나만 먼저 읽으면 현재 버전·확보 에셋·남은 할 일·핵심 규칙이 전부 파악됩니다.
-> 마지막 갱신: **2026-12-29** · 갱신자: 피클(v41 — 아카데미 탐험 허브 · 4대 기숙사 v2 완전체 배포)
+> 마지막 갱신: **2026-12-30** · 갱신자: 피클(v42 — 광장 rev4 6포탈 · 지휘관 6프레임 걷기 · 1장 미니언 패밀리 4종 · 효과음 30종)
 >
 > **이 문서의 사본 2곳 (같은 내용):**
 > - Google Drive 공용 허브 루트: `디펜스 아카데미 허브 / 00_PROJECT_STATUS.md`
 > - GitHub 미러: https://github.com/yoonzzi-hi/defense-academy/blob/main/docs/PROJECT_STATUS.md
+
+---
+
+## ✅ v42 (2026-12-30) — **배포 완료 · 4종 묶음 통합(광장 rev4 · 지휘관 6프레임 걷기 · 1장 미니언 패밀리 4종 · 효과음 30종)**
+
+| 항목 | 내용 |
+|---|---|
+| 상태 | **배포 완료** — GitHub Pages `main` 반영 (코드 커밋 `e22a73c`, Pages 빌드 `built`) · 직전 `186a537`(v41 docs) |
+| 라이브 | https://yoonzzi-hi.github.io/defense-academy/?v=42 · `?v=42&hub=1` · `?v=42&hub=training` · 디버그 `?v=42&debug=1` |
+| 검증 | `downloads/defense-academy/v42-deploy-qa/verify_v42.py` — **로컬 PASS 32/32 · FAIL 0 · 콘솔 에러 0 · HTTP 404 0** (`verify_v42_results.json`, 캡처 17장) |
+| 라이브 검증 | `downloads/defense-academy/v42-deploy-qa/live_check_v42.py` — **PASS 9/9 · FAIL 0** · 코어 6파일 + 에셋 53파일 HTTP 200 + sha256 로컬 일치 · 콘솔 0 · 404 0 · 라이브 광장→물 기숙사→광장 왕복 · SFX 프리로드 30/30 (`live_check_v42_results.json`, 캡처 3장) |
+| 새 파일 | `assets/hub_v41/maps/plaza_v2_A_rev4.webp`(222,754 B) · `assets/hub_v41/chars/commander_walk6_{sw,ne}_strip.webp`(105,342 / 94,570 B) · `assets/foes_v42/foe_{minion,small,giant,boss}_atlas.webp`(18,548 / 13,246 / 59,634 / 86,732 = 178,160 B) · `sfx/sfx_engine_v42.js`(12,358 B) · `sfx/sfx_map.json`(88,421 B) · `sfx/mp3/*.mp3` 30개(263,681 B) |
+| 수정 파일 | `index.html`(1,753,885 B) · `hub_v41.js`(86,944 B) · `data/hub_data.js`(21,297 B) · `manifest.webmanifest`(`start_url ./?v=42`) · 이 문서 |
+| 자산 합계 | `assets/hub_v41/` 19파일 **1,763,664 B** (v41 16파일 1,340,998 B + rev4 222,754 + 걷기 스트립 199,912) · `assets/foes_v42/` 4파일 178,160 B · `sfx/mp3/` 30파일 263,681 B → v42 에셋 총 **2,205,505 B** |
+
+### v42에서 통합한 것 (지시: "지금까지 진행된 내용만 먼저 배포하고 대형 스크롤월드로 진행")
+
+1. **광장 v2 A안 `rev4`** — `plaza_v2_A_rev4.webp`(1280×720, 대각선 3/4 훈련장 관문) 교체 · 기존 4속성 표지판 모달 제거(`openDormModal`·`dorm_sign`·`DORM_ORDER/DESC` 삭제) → **6개 직접 이동 입구**
+   - `walkPoly` 5개(본 바닥 실측 오목 다각형 + 물·본관·불·바람 문 앞 계단) · `obstacles` 3개 = 분수대 ellipse (641,411) 94×52 · 벤치 rect (1102,600) 90×60 · 가로등 기둥 circle (1186,580) r22
+   - 차단: 건물·화단·관문 담장·피어·생울타리·화로·모래 마당·근/먼 기둥·꽃덤불. 걷기 면적 **37.96%**(8px 격자 실측, 장애물 제외 · 도형 면적 39.62%)
+   - 포탈(최종 좌표): 훈련장 `(126,616) r54`→`training` `from_plaza`(1080,452) / 복귀 `from_training` (196,648) · 땅 `(188,358) r52` + 계단 판정 `spot (190,412) r40`→`dorm_earth` (242,636) / 복귀 `from_dorm_earth` (336,470) · 물 `(403,251) r50`→`dorm_water` (118,412) / 복귀 `from_dorm_water` (403,318) · 본관 `(645,196) r70` `interact` `locked` interactR 76 "🚪 본관 문" → "🔒 본관 문은 아직 닫혀 있어요 — 스토리 준비 중이에요." · 불 `(915,251) r50`→`dorm_fire` (205,528) / 복귀 `from_dorm_fire` (915,322) · 바람 `(1134,344) r52`→`dorm_wind` (232,448) / 복귀 `from_dorm_wind` (1134,416)
+   - 기본 스폰 (640,560) · 발터 NPC (500,536) · 기숙사 `to_plaza` 스폰을 `from_sign`→`from_dorm_{fire,water,earth,wind}`로 변경 · `data/hub_data.js`에 `order` 6맵 추가(빠른이동)
+   - 포탈 링 가까이를 탭하면 트리거 안의 걸을 수 있는 지점을 목표로 잡도록 `onHubTap` 보강(땅처럼 판정원이 계단인 경우 포함)
+   - 4기숙사 내부(`dorm_fire/water/earth/wind`)·훈련장(`training`)·실습교관·발터 에셋·좌표는 그대로 유지
+2. **지휘관 ⑥ 스포티 6프레임 걷기** — `chars.commander.walk = {n:6, dur:108, frameW:192, feet:185}` (스트립 1152×192, 칸 192×192, 발끝 185/192=493/512와 동일 비율)
+   - 이동속도 **170 px/s**(225→170) · **108 ms/frame** · **bounce 0**(그림에 구워짐) · 걷기 시작 시 통과 자세(F2) 한 프레임 앞에서 출발 · 정지 시 정적 스프라이트
+   - 4방향: SW(`sw`, 정방향) · NE(`ne`, 정방향) · SE(`sw` 좌우반전) · NW(`ne` 좌우반전). 검증: 4방향 모두 700ms 안에 6프레임(0~5) 전환 확인, 정지 후 `frame -1`, 실측 170.0 px/s. 스트립 로드 실패 시 기존 `_l/_r` 4프레임 폴백 유지
+3. **1장 미니언 패밀리 4종 풀세트** — `FOE_SHEETS` 아틀라스 4×2(행0 이동 4F `tpf` · 행1 공격 4F: 휘두름·명중 임팩트 i=2·후딜), `foeFrame(f,S,now)` 프레임 선택, `step()`에서 `f.ph += f.v*sv*dt/tpf` · `f.blocked` · `f.hitT` 기록
+   - 새 키(1장 `WAVES[0..3]`에만 연결): `미니언`(c56, feet52, tpf .075, base 낙서) · `작은 미니언`(44/40/.08, 지각) · `거대 미니언`(112/108/.105, 골렘·big) · `보스 미니언`(128/124/.084, 보스) + `잿빛 미니언·잿빛 작은 미니언·잿빛 거대 미니언`(ASH_FOES2) + `잿빛 문지기`(= 보스 미니언 이미지, boss:1)
+   - `WAVES` = `[{미니언:6},{미니언:10},{미니언:8,'작은 미니언':6},{'잿빛 미니언':12,'잿빛 작은 미니언':8,'잿빛 거대 미니언':4}, …2장 4개 웨이브는 원문 그대로]` · 튜토리얼 1-1 웨이브 키 `지각→작은 미니언` · `낙서→미니언`
+   - **2장 보존**: `낙서·지각·골렘·보스`(이미지·수치 그대로, `img` 없음) · `STATUS_FOES`(불씨 낙서·재 지각·용암 골렘, 캔버스 틴트 · 아틀라스 아님) · `ASH_FOES`(잿빛 낙서·잿빛 지각·잿빛 골렘) · `바르가스`(h118, final) · `WAVES[4..7]` 원문 그대로 — 검증 R15
+4. **영웅·일반병 공격·스킬 효과음 30종** — `sfx/mp3/*.mp3` 30개(263,681 B, 개별 MP3) · `sfx_engine_v42.js`(Web Audio, 첫 제스처 unlock + 자동 로드, 게임 `OPTS.sfx/muted` 공유) · `sfx_map.json`(56/56 유닛 · 30 사운드 · attack/enhanced/skill 레이어 전 유닛 보유)
+   - 훅: 평타 `playUnit(n,'attack')` · 강화타/고유기 조건 성립 시 `'enhanced'` · 치명 `crit_hit` · 지원가 힐 `'attack'` · 스킬 `playUnit(n,'skill')` · 메아리 `skill_echo` · 기절 `stun_hit` · 둔화 `freeze_slow` · 화상 틱 `burn_tick` · 직접 타격 `enemy_hit_minion`(보스·훈련 더미 제외) · 적 처치 `enemy_ko` · 보스 스폰 `boss_roar` · 콤보 브레스 `boss_breath`
+   - **음소거/볼륨 토글**: 스테이지 상단 정보줄 `#sfxBtn`(🏫 아카데미 왼쪽) + 허브 상단 바 `#hubSfxBtn` — 탭할 때마다 `🔊 70% → 🔊 100% → 🔉 35% → 🔇 음소거 → 🔊 70%` 순환, `localStorage da_opts_v27`(`sfx`,`muted`)에 저장, 옵션 모달의 음소거·슬라이더와 동기화, 기본 켜짐(자동재생 정책 준수 — 첫 터치 전에는 로드하지 않음)
+   - 버전·캐시: `프로토타입 v42`(title·og·twitter·description 3곳) · `?v=42`(data 4 + hub_v41.js + sfx 엔진 + manifest + og 이미지 2) · 덱 제목 `v42` · `DEBUG v42` · `appVersion:'v42'` · `__v40/__v41/__v42.version === 'v42'`
+
+### v42 검증 요약 (`verify_v42.py` — PASS 32/32 · FAIL 0)
+
+- 정적: S01 버전 마커 · S02 허브 데이터(포탈 6·spot·표지판 제거·스폰·walk 설정·order) · S02b 엔진 수정 · S03 에셋(맵 7·캐릭터 10·스트립 2·아틀라스 4·mp3 30/263,681 B·매핑 56/30) · S04 v38~v41 회귀 마커 · S05 미니언 아틀라스/웨이브 정적 · S06 SFX 훅 정적 · S07 금지 문자열 0건 · S08 manifest
+- 런타임(1280×720): R01 타이틀·허브 버튼 · R02 포탈 6 구성 · R03 5개 직접 이동 포탈 왕복(도착 스폰·복귀 스폰 일치) · R04 본관 잠김 안내 · R05 걷기 영역(차단 28/28 · 통과 23/23 · 판정 격자 훈련장 103·땅 98·물 16·불 25·바람 13점 · 면적 37.96%) · R06 6프레임 걷기 4방향·정지 복귀·170.0 px/s
+- R07 전투 화면 SFX 토글 순환·저장 · R08 허브 토글·빠른이동 6맵 · R09 SFX 프리로드 30/30·매핑 56/56 · R10 lab UI 56종(불 14·1코스트 16·검색) · R11 lab 전투 SFX 호출(attack 61 · enhanced 5 · skill 2 · crit_hit 5 · burn_tick 14 · played 121 · skippedMissing 0) · 리셋·종료 localStorage 동일
+- R12 아틀라스 4 로드(224/176/448/512) · R13 practice 1-3(미니언+작은 미니언) 걷기 ph 전진·공격 프레임(row1) 확인 · R14 practice 1-4(잿빛 3종+잿빛 문지기) · R15 practice 2-1 원본 보존(낙서·지각·골렘·불씨 낙서·시트 없음) · R16 시나리오 복습(모달·연습 클리어·다시하기·종료 원복, localStorage 무변경) · R17 1-1 실전 튜토리얼 새 미니언 키로 클리어(약 27초)
+- R18 세로 412×915 `#rot` 정지·복귀 · R19 915×412 허브·전투(스크롤 없음, `#sfxBtn` 노출, visH 576.3) · R20 `?hub=training`·게임 중 허브 왕복·타이틀 · R21 `?debug=1`(DEBUG v42·LAB 로그·aborted) · R22 캡처 17장 · R23 콘솔 0·404 0
+
+### v42 라이브 검증 (2026-12-30, `live_check_v42.py` — PASS 9/9 · FAIL 0)
+
+- L01 코어 6파일 sha256 일치 — `index.html` 1,753,885 B `65813fe7…` · `hub_v41.js` 86,944 B `3b653ab4…` · `data/hub_data.js` 21,297 B `d4e0dd97…` · `manifest.webmanifest` 576 B `26c7e6a2…` · `sfx/sfx_engine_v42.js` 12,358 B `728e5888…` · `sfx/sfx_map.json` 88,421 B `ecd9ecb6…`
+- L02 에셋 53파일(assets/hub_v41 19 + assets/foes_v42 4 + sfx/mp3 30, 2,205,505 B) HTTP 200 + sha256 일치
+- L03~L06 4개 URL HTTP 200 · v42 마커 · 콘솔 0 · 404 0 (`?v=42` · `?v=42&hub=1` · `?v=42&hub=training` · `?v=42&debug=1`) · L06b 광장→물 기숙사(118,412)→광장(403,318) 탭 왕복 · SFX 프리로드 30/30 · 매핑 56 · L07 라이브 practice 1-3 미니언 아틀라스 전투 · L08 라이브 lab 56종
+- 캡처(`downloads/defense-academy/v42-deploy-qa/`): `v42_live_plaza.png` · `v42_live_battle_minions.png` · `v42_live_lab.png` (+ 로컬 `v42_plaza_1280x720.png` · `v42_walk_frame_1280x720.png` · `v42_ch1_minions_battle_1280x720.png` · `v42_ch2_preserved_1280x720.png` · `v42_mobile_915x412.png` 외 12장)
+
+### v42 한계 · 미검증
+
+- **실기기 오디오 청취 미검증** — 헤드리스에서는 호출 카운트·매핑 오류 0·프리로드 30/30까지만 확인. 실제 소리 크기·음색·모바일 첫 터치 unlock은 실기기에서 확인 필요
+- **터치 조이스틱·탭 이동은 1280×720 / 915×412 뷰포트 시뮬레이션까지** — 실기기 멀티터치 감도는 미검증(로직 변경 없음)
+- **rev4 문 통과 높이 100px** — 기존 기숙사 문 아치와 동일 규격(참고 메모). 대형 스크롤월드 작업에서 문 높이·스케일을 다시 잡을 예정
+- 광장 배경은 1280×720 고정 1장(스크롤 없음) — 대형 스크롤월드는 다음 단계
 
 ---
 
