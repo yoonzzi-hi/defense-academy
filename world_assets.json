@@ -1,0 +1,694 @@
+{
+ "version": "v43b",
+ "note": "v43b 실아트 매니페스트. 각 키의 src(assets/world_v43/*.webp)는 v43b에서 전부 채워졌고, w/h는 각 아트 원본 픽셀 종횡비를 유지한 월드 표시 크기다(건물·나무·분수·정문·안내판은 manifest_v43_mvp/extra의 world_size 그대로, 소품·담장은 동일 비율 0.42~0.48배). placeholder는 이미지 로드 실패 시 폴백 도형 색·라벨. ground_* 6종은 256×256 타일(세로 0.64배 패턴 반복).",
+ "assets": {
+  "main_hall": {
+   "src": "assets/world_v43/main_hall.webp?v=43b",
+   "w": 564,
+   "h": 440,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/main_hall.webp",
+   "px": [
+    1272,
+    993
+   ],
+   "kind": "building",
+   "placeholder": {
+    "kind": "building",
+    "color": "#d9c7a0",
+    "accent": "#5c6f8c",
+    "label": "본관",
+    "doorW": 79,
+    "doorH": 141
+   }
+  },
+  "dorm_water": {
+   "src": "assets/world_v43/dorm_water.webp?v=43b",
+   "w": 400,
+   "h": 443,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/dorm_water.webp",
+   "px": [
+    444,
+    492
+   ],
+   "kind": "building",
+   "placeholder": {
+    "kind": "building",
+    "color": "#eef2f6",
+    "accent": "#7fb6e8",
+    "label": "물 기숙사",
+    "doorW": 87,
+    "doorH": 127
+   }
+  },
+  "dorm_fire": {
+   "src": "assets/world_v43/dorm_fire.webp?v=43b",
+   "w": 375,
+   "h": 460,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/dorm_fire.webp",
+   "px": [
+    393,
+    482
+   ],
+   "kind": "building",
+   "placeholder": {
+    "kind": "building",
+    "color": "#a8462f",
+    "accent": "#4a3a3a",
+    "label": "불 기숙사",
+    "doorW": 78,
+    "doorH": 127
+   }
+  },
+  "dorm_earth": {
+   "src": "assets/world_v43/dorm_earth.webp?v=43b",
+   "w": 367,
+   "h": 354,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/dorm_earth.webp",
+   "px": [
+    504,
+    487
+   ],
+   "kind": "building",
+   "placeholder": {
+    "kind": "building",
+    "color": "#6b7a4e",
+    "accent": "#8ee06a",
+    "label": "땅 기숙사",
+    "doorW": 76,
+    "doorH": 127
+   }
+  },
+  "dorm_wind": {
+   "src": "assets/world_v43/dorm_wind.webp?v=43b",
+   "w": 409,
+   "h": 415,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/dorm_wind.webp",
+   "px": [
+    490,
+    497
+   ],
+   "kind": "building",
+   "placeholder": {
+    "kind": "building",
+    "color": "#f2f4f2",
+    "accent": "#5fb8d8",
+    "label": "바람 기숙사",
+    "doorW": 77,
+    "doorH": 127
+   }
+  },
+  "train_gate": {
+   "src": "assets/world_v43/train_gate.webp?v=43b",
+   "w": 342,
+   "h": 291,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/train_gate.webp",
+   "px": [
+    432,
+    367
+   ],
+   "kind": "gate",
+   "placeholder": {
+    "kind": "gate",
+    "color": "#e2d2a8",
+    "accent": "#e0a83a",
+    "label": "훈련장 관문",
+    "doorW": 150,
+    "doorH": 130
+   }
+  },
+  "south_gate": {
+   "src": "assets/world_v43/south_gate.webp?v=43b",
+   "w": 240,
+   "h": 192,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/south_gate.webp",
+   "px": [
+    524,
+    419
+   ],
+   "kind": "gate",
+   "placeholder": {
+    "kind": "gate",
+    "color": "#b8ad96",
+    "accent": "#3a3f46",
+    "label": "정문",
+    "doorW": 72,
+    "doorH": 127
+   }
+  },
+  "wall_a": {
+   "src": "assets/world_v43/wall_a.webp?v=43b",
+   "w": 192,
+   "h": 64,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/wall_a.webp",
+   "px": [
+    438,
+    146
+   ],
+   "kind": "wall",
+   "placeholder": {
+    "kind": "wall",
+    "color": "#cdbf9d",
+    "accent": "#8a7f66",
+    "label": ""
+   }
+  },
+  "wall_b": {
+   "src": "assets/world_v43/wall_b.webp?v=43b",
+   "w": 192,
+   "h": 47,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/wall_b.webp",
+   "px": [
+    438,
+    107
+   ],
+   "kind": "wall",
+   "placeholder": {
+    "kind": "wall",
+    "color": "#c4b695",
+    "accent": "#8a7f66",
+    "label": ""
+   }
+  },
+  "wall_end": {
+   "src": "assets/world_v43/wall_end.webp?v=43b",
+   "w": 62,
+   "h": 120,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/wall_end.webp",
+   "px": [
+    129,
+    250
+   ],
+   "kind": "wall",
+   "placeholder": {
+    "kind": "wall",
+    "color": "#d6c8a6",
+    "accent": "#8a7f66",
+    "label": ""
+   }
+  },
+  "wall_corner": {
+   "src": "assets/world_v43/wall_corner.webp?v=43b",
+   "w": 62,
+   "h": 161,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/wall_corner.webp",
+   "px": [
+    141,
+    366
+   ],
+   "kind": "wall",
+   "placeholder": {
+    "kind": "wall",
+    "color": "#d6c8a6",
+    "accent": "#8a7f66",
+    "label": ""
+   }
+  },
+  "hedge": {
+   "src": "assets/world_v43/hedge.webp?v=43b",
+   "w": 198,
+   "h": 72,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/hedge.webp",
+   "px": [
+    452,
+    164
+   ],
+   "kind": "hedge",
+   "placeholder": {
+    "kind": "hedge",
+    "color": "#5d8f4a",
+    "accent": "#8a5f33",
+    "label": ""
+   }
+  },
+  "tree_oak": {
+   "src": "assets/world_v43/tree_oak.webp?v=43b",
+   "w": 282,
+   "h": 300,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/tree_oak.webp",
+   "px": [
+    522,
+    556
+   ],
+   "kind": "tree",
+   "placeholder": {
+    "kind": "tree",
+    "color": "#5f9c55",
+    "accent": "#7a5a34",
+    "label": ""
+   }
+  },
+  "tree_pine": {
+   "src": "assets/world_v43/tree_pine.webp?v=43b",
+   "w": 190,
+   "h": 271,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/tree_pine.webp",
+   "px": [
+    415,
+    591
+   ],
+   "kind": "tree",
+   "placeholder": {
+    "kind": "tree",
+    "color": "#3d7350",
+    "accent": "#6b4a2c",
+    "label": ""
+   }
+  },
+  "tree_blossom": {
+   "src": "assets/world_v43/tree_blossom.webp?v=43b",
+   "w": 265,
+   "h": 300,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/tree_blossom.webp",
+   "px": [
+    433,
+    490
+   ],
+   "kind": "tree",
+   "placeholder": {
+    "kind": "tree",
+    "color": "#f2a8c0",
+    "accent": "#7a5a34",
+    "label": ""
+   }
+  },
+  "fountain": {
+   "src": "assets/world_v43/fountain.webp?v=43b",
+   "w": 240,
+   "h": 182,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/fountain.webp",
+   "px": [
+    488,
+    371
+   ],
+   "kind": "fountain",
+   "placeholder": {
+    "kind": "fountain",
+    "color": "#cfc6b2",
+    "accent": "#57a6de",
+    "label": "중앙 분수"
+   }
+  },
+  "lamp_post": {
+   "src": "assets/world_v43/lamp_post.webp?v=43b",
+   "w": 36,
+   "h": 146,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/lamp_post.webp",
+   "px": [
+    76,
+    308
+   ],
+   "kind": "post",
+   "placeholder": {
+    "kind": "post",
+    "color": "#3a3a40",
+    "accent": "#ffe08a",
+    "label": ""
+   }
+  },
+  "bench": {
+   "src": "assets/world_v43/bench.webp?v=43b",
+   "w": 112,
+   "h": 65,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/bench.webp",
+   "px": [
+    259,
+    150
+   ],
+   "kind": "bench",
+   "placeholder": {
+    "kind": "bench",
+    "color": "#9a6a3a",
+    "accent": "#4a3a2c",
+    "label": ""
+   }
+  },
+  "flowerbed_a": {
+   "src": "assets/world_v43/flowerbed_a.webp?v=43b",
+   "w": 151,
+   "h": 72,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/flowerbed_a.webp",
+   "px": [
+    318,
+    151
+   ],
+   "kind": "flowerbed",
+   "placeholder": {
+    "kind": "flowerbed",
+    "color": "#cbbf9f",
+    "accent": "#fff3c4",
+    "label": ""
+   }
+  },
+  "flowerbed_b": {
+   "src": "assets/world_v43/flowerbed_b.webp?v=43b",
+   "w": 148,
+   "h": 81,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/flowerbed_b.webp",
+   "px": [
+    310,
+    169
+   ],
+   "kind": "flowerbed",
+   "placeholder": {
+    "kind": "flowerbed",
+    "color": "#cbbf9f",
+    "accent": "#ffb463",
+    "label": ""
+   }
+  },
+  "bush_round": {
+   "src": "assets/world_v43/bush_round.webp?v=43b",
+   "w": 112,
+   "h": 88,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/bush_round.webp",
+   "px": [
+    235,
+    185
+   ],
+   "kind": "bush",
+   "placeholder": {
+    "kind": "bush",
+    "color": "#568c48",
+    "accent": "#7cb763",
+    "label": ""
+   }
+  },
+  "bush_flower": {
+   "src": "assets/world_v43/bush_flower.webp?v=43b",
+   "w": 116,
+   "h": 87,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/bush_flower.webp",
+   "px": [
+    250,
+    188
+   ],
+   "kind": "bush",
+   "placeholder": {
+    "kind": "bush",
+    "color": "#5a944d",
+    "accent": "#e8d9f5",
+    "label": ""
+   }
+  },
+  "brazier": {
+   "src": "assets/world_v43/brazier.webp?v=43b",
+   "w": 60,
+   "h": 95,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/brazier.webp",
+   "px": [
+    143,
+    227
+   ],
+   "kind": "brazier",
+   "placeholder": {
+    "kind": "brazier",
+    "color": "#b8862f",
+    "accent": "#ff9a3c",
+    "label": ""
+   }
+  },
+  "target": {
+   "src": "assets/world_v43/target.webp?v=43b",
+   "w": 78,
+   "h": 104,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/target.webp",
+   "px": [
+    174,
+    233
+   ],
+   "kind": "target",
+   "placeholder": {
+    "kind": "target",
+    "color": "#e0c078",
+    "accent": "#c23b2a",
+    "label": ""
+   }
+  },
+  "dummy": {
+   "src": "assets/world_v43/dummy.webp?v=43b",
+   "w": 66,
+   "h": 120,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/dummy.webp",
+   "px": [
+    156,
+    284
+   ],
+   "kind": "dummy",
+   "placeholder": {
+    "kind": "dummy",
+    "color": "#d9c08a",
+    "accent": "#8a5f33",
+    "label": ""
+   }
+  },
+  "weapon_rack": {
+   "src": "assets/world_v43/weapon_rack.webp?v=43b",
+   "w": 120,
+   "h": 92,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/weapon_rack.webp",
+   "px": [
+    273,
+    210
+   ],
+   "kind": "rack",
+   "placeholder": {
+    "kind": "rack",
+    "color": "#8a623a",
+    "accent": "#b9c2cc",
+    "label": ""
+   }
+  },
+  "crates": {
+   "src": "assets/world_v43/crates.webp?v=43b",
+   "w": 108,
+   "h": 82,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/crates.webp",
+   "px": [
+    255,
+    194
+   ],
+   "kind": "crates",
+   "placeholder": {
+    "kind": "crates",
+    "color": "#b08152",
+    "accent": "#6b4a2c",
+    "label": ""
+   }
+  },
+  "rocks": {
+   "src": "assets/world_v43/rocks.webp?v=43b",
+   "w": 112,
+   "h": 75,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/rocks.webp",
+   "px": [
+    248,
+    167
+   ],
+   "kind": "rocks",
+   "placeholder": {
+    "kind": "rocks",
+    "color": "#8c8f8a",
+    "accent": "#6f9a58",
+    "label": ""
+   }
+  },
+  "garden_board": {
+   "src": "assets/world_v43/garden_board.webp?v=43b",
+   "w": 150,
+   "h": 180,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v43/garden_board.webp",
+   "px": [
+    368,
+    441
+   ],
+   "kind": "board",
+   "placeholder": {
+    "kind": "board",
+    "color": "#7a5a36",
+    "accent": "#e8d8a8",
+    "label": "안내판"
+   }
+  },
+  "ground_grass": {
+   "src": "assets/world_v43/ground_grass.webp?v=43b",
+   "w": 256,
+   "h": 256,
+   "anchorX": 0,
+   "anchorY": 0,
+   "file": "assets/world_v43/ground_grass.webp",
+   "px": [
+    256,
+    256
+   ],
+   "kind": "ground",
+   "placeholder": {
+    "kind": "ground",
+    "color": "#6fa254",
+    "accent": "#79ad5a",
+    "label": ""
+   }
+  },
+  "ground_grass_b": {
+   "src": "assets/world_v43/ground_grass_b.webp?v=43b",
+   "w": 256,
+   "h": 256,
+   "anchorX": 0,
+   "anchorY": 0,
+   "file": "assets/world_v43/ground_grass_b.webp",
+   "px": [
+    256,
+    256
+   ],
+   "kind": "ground",
+   "placeholder": {
+    "kind": "ground",
+    "color": "#77ab58",
+    "accent": "#e8e0c0",
+    "label": ""
+   }
+  },
+  "ground_flagstone": {
+   "src": "assets/world_v43/ground_flagstone.webp?v=43b",
+   "w": 256,
+   "h": 256,
+   "anchorX": 0,
+   "anchorY": 0,
+   "file": "assets/world_v43/ground_flagstone.webp",
+   "px": [
+    256,
+    256
+   ],
+   "kind": "ground",
+   "placeholder": {
+    "kind": "ground",
+    "color": "#dccfa9",
+    "accent": "#b9a884",
+    "label": ""
+   }
+  },
+  "ground_flagstone_aged": {
+   "src": "assets/world_v43/ground_flagstone_aged.webp?v=43b",
+   "w": 256,
+   "h": 256,
+   "anchorX": 0,
+   "anchorY": 0,
+   "file": "assets/world_v43/ground_flagstone_aged.webp",
+   "px": [
+    256,
+    256
+   ],
+   "kind": "ground",
+   "placeholder": {
+    "kind": "ground",
+    "color": "#c9bb97",
+    "accent": "#9aa274",
+    "label": ""
+   }
+  },
+  "ground_dirt": {
+   "src": "assets/world_v43/ground_dirt.webp?v=43b",
+   "w": 256,
+   "h": 256,
+   "anchorX": 0,
+   "anchorY": 0,
+   "file": "assets/world_v43/ground_dirt.webp",
+   "px": [
+    256,
+    256
+   ],
+   "kind": "ground",
+   "placeholder": {
+    "kind": "ground",
+    "color": "#b89365",
+    "accent": "#c7a678",
+    "label": ""
+   }
+  },
+  "ground_sand": {
+   "src": "assets/world_v43/ground_sand.webp?v=43b",
+   "w": 256,
+   "h": 256,
+   "anchorX": 0,
+   "anchorY": 0,
+   "file": "assets/world_v43/ground_sand.webp",
+   "px": [
+    256,
+    256
+   ],
+   "kind": "ground",
+   "placeholder": {
+    "kind": "ground",
+    "color": "#e2d2a2",
+    "accent": "#c9b78a",
+    "label": ""
+   }
+  }
+ },
+ "characters": {
+  "note": "지휘관 6프레임 걷기 · 발터 · 실습교관은 data/hub_data.js 의 기존 v41/v42 스프라이트를 그대로 재사용한다. 배회 영웅 40명은 assets/heroes40_game_atlas_v2.webp(112×112 셀 · SW/NE)를 그대로 재사용한다(외부 이미지 생성 0).",
+  "player": "commander (assets/hub_v41/chars/commander_walk6_*_strip.webp · 192×192 × 6프레임)",
+  "heroes_atlas": "assets/heroes40_game_atlas_v2.webp (1120×896 · 10열×8행 · 112px 셀)",
+  "npcs": [
+   "walter",
+   "instructor"
+  ]
+ }
+}

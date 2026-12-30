@@ -328,6 +328,8 @@ body.lab-mode #labPanel{display:flex}
 
   function travel(to, spawnKey) {
     if (S.trans || !HD.maps[to]) return;
+    /* v43b 후크: 내부 맵 → 광장 퇴장 시 씬 매니저가 있으면 월드 복귀를 위임(없으면 v42 그대로) */
+    if (to === 'plaza' && S.mapId !== 'plaza' && window.__sceneManager && window.__sceneManager.onInteriorExit && window.__sceneManager.onInteriorExit(S.mapId)) { S.target = null; S.joy = null; S.moving = false; playSfx('click'); return; }
     S.trans = { stage: 'out', t: 0, to: to, spawn: spawnKey || 'default' };
     S.target = null; S.joy = null; S.moving = false;
     playSfx('click');
@@ -841,6 +843,8 @@ body.lab-mode #labPanel{display:flex}
   /* ---------------------------------------------------------------- 허브 열기/닫기 */
   function openHub(mapId, spawnKey) {
     if (LAB.on || PR.on) return false;
+    /* v43b 후크: v43 월드 활성 중에는 openHub 요청을 씬 매니저가 월드로 넘긴다(없으면 v42 그대로) */
+    if (window.__sceneManager && window.__sceneManager.onHubOpen && window.__sceneManager.onHubOpen(mapId, spawnKey || 'default')) return true;
     if (!HD.maps[mapId]) mapId = 'plaza';
     S.open = true; root.classList.add('show');
     window.__HUB_ACTIVE = true;
