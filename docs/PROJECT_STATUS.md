@@ -2,11 +2,54 @@
 
 > **제미나이 · 지피티 · 클로드 공용 마스터 문서 (3사 AI 공용 허브)**
 > 이 문서 하나만 먼저 읽으면 현재 버전·확보 에셋·남은 할 일·핵심 규칙이 전부 파악됩니다.
-> 마지막 갱신: **2026-12-31** · 갱신자: 피클(v44 — C안 8F 지휘관·영웅 40명 리깅 · 새 광장·잔디·연못 지형 · 실월드 미니맵/확대지도 · 실습교관 복습 모달 버그 수정)
+> 마지막 갱신: **2027-01-01** · 갱신자: 피클(v45 — 선명한 체력·마력 게이지 · 속성별 큰 스킬 이펙트/마법진/스킬 배너 · 하단 자동/수동 스킬 바 · v44 허브 월드 그대로 유지)
 >
 > **이 문서의 사본 2곳 (같은 내용):**
 > - Google Drive 공용 허브 루트: `디펜스 아카데미 허브 / 00_PROJECT_STATUS.md`
 > - GitHub 미러: https://github.com/yoonzzi-hi/defense-academy/blob/main/docs/PROJECT_STATUS.md
+
+---
+
+## ✅ v45 (2027-01-01) — **배포 완료 · 선명한 체력·마력 게이지 + 속성별 큰 스킬 이펙트/마법진·스킬 배너 + 하단 자동/수동 스킬 바**
+
+| 항목 | 내용 |
+|---|---|
+| 상태 | **배포 완료** — GitHub Pages `main` 반영 (코드 커밋 `b57273e`, Pages 빌드 `built`·커밋 `b57273e`) · 직전 `481cdaf`(v44 docs) |
+| 라이브 | https://yoonzzi-hi.github.io/defense-academy/?v=45 (일반 접속도 v45) · 롤백/비교 `?v=45&world=v42` (기존 v42 광장 rev4) · 디버그 `?v=45&debug=1` |
+| 검증 | `downloads/defense-academy/v45-deploy-qa/scripts/verify_v45.py` — **로컬 PASS 32/32 · FAIL 0 · 콘솔 에러 0 · HTTP 404 0** (`verify_v45_results.json`, `verify_run.log`) |
+| 라이브 검증 | `live_check_v45.py` — **PASS 11/11 · FAIL 0** · 코어 9파일 sha256 로컬 일치(index.html 1,768,298 B `b959965b4a68`·hub_v41.js·hub_world.js·scene_manager.js·data/hub_world_data.js·data/hub_data.js·world_assets.json·data/hero_kits.js·data/basic_kits.js) · 콘솔 0 · 404 0 (`live_check_v45_results.json` · `v45_live_battle.png` · `v45_live_world.png`) |
+| 수정 파일 | `index.html` **1종만** (+116 / −20행 · 1,768,298 B). `data/hero_kits.js`·`data/basic_kits.js`·`KITS`·`KIT_RULE`·`sfx_map.json`·에셋 **변경 0**(밸런스 수치 불변 · 생성 이미지 0장) |
+| 회귀 | v44 허브 월드(에셋 38/38 · 지면 3200×2000 · C안 리깅 896×8960 · 영웅 10~14 · 오브젝트 106 · 미니맵 320×200/960×600 · 실습교관 복습 모달 닫기→월드 · 월드↔타이틀 왕복) · `?world=v42` 롤백 광장(6포탈) · 1-1 튜토리얼 스킬 바 숨김 — 전부 PASS |
+
+### v45에서 통합한 것
+
+1. **머리 위 체력·마력 게이지 확대** — 기존 20×2.5px HP / 20×1.7px MP → **영웅 폭 26px(테두리 포함 27.5px) · HP 3.4px · 구분선 0.6px · MP 3.0px**, 일반병은 폭 23px · HP 3.1 · MP 2.7px(캔버스 논리 좌표 440×332 · 백킹 ×2). 진한 반투명 프레임(영웅 금빛 `rgba(245,213,122,.82)` 테두리 · 일반병 은청 테두리), HP `#7ee06a`(+상단 하이라이트), MP **충전 중 `#2f8fff`→`#70dcff` 그라디언트**, **100% 만충 시 `#49c9ff`→`#fff3a8` + 황금 테두리(#ffe27a)·시안 글로우 펄스(약 0.8초 주기) + 오른쪽 위 별 반짝임**. 별표(★)는 프레임 위로, 상태이상(화상·둔화·기절)·장치 아이콘은 프레임 오른쪽 바깥으로 재배치해 겹침 0. 영웅/일반병 모두 표시.
+2. **스킬 발동 연출 (시전 마법진 · 글로우 팝 · 속성별 큰 이펙트)** — `cast()` 시 발밑에 **속성색 확장 마법진**(불 `#ff6b3d` / 물 `#45b6ff` / 땅 `#9be05a`·`#f2e08a` / 바람 `#7ef0d8`·`#d9fff5`, 560ms · 외곽 링 + 내곽 링 + 회전 룬 틱 6개 + 초반 섬광, 아이소 축척 0.55)과 유닛 **글로우 팝 300ms**. `kitBurst`/`kitGlow` 지속 280ms → **430~540ms**, 크기 **약 1.45~1.55배**로 확대하고 타입별로 차별화 — `area`: magic_explosion ×1.5(최대 540ms) + 바닥 ground_shockwave 추가, `self`: ground_shockwave ×1.55 + hit_spark, `front`: 시전자·대상 중간에 slash_arc(88) + hit_spark(70), `lane`: beam_muzzle_flash(78), `many`: hit_spark(62) 순차(22ms 간격), `heal`/`shield`/`buff`/`mana`/`dev`: kitGlow 70~80px + 대상 발밑 링(dev는 시전자 링). `fxDraw` 프레임 간격을 `dur/4`로 일반화(기본 280ms는 기존 70ms/프레임 그대로). 기존 `VFX` 스트립(`assets/vfx_atlas_AB.webp`)만 사용.
+3. **영웅 스킬 이름 배너** — 영웅(`!u.basic`)이 스킬을 쓸 때만 `#cvw` 상단 중앙에 컴팩트한 알약 배너 스택(최대 3개 · 1.25초 후 0.3초 페이드 · 슬라이드 인). **도트 얼굴 아이콘**(`HA` 아틀라스 셀의 56×56 얼굴 크롭, 22px 원형) + **영웅명 · [스킬명]**, 속성색 테두리·글로우, 기존 다크-네이비/골드 톤. 기존 `say()` 머리 위 텍스트는 유지(게이지 위로 `Y-50`, 8.5px로 살짝 키움). 1-1 튜토리얼(`TUT.on`) 중에는 표시하지 않음.
+4. **하단 실시간 스킬 바 + 자동/수동 토글** — 전투 중(`phase==='fight'`, 튜토리얼·허브 제외)에만 `#side` 컬럼의 `#scroll`(상점) 아래·`#bar`(전투 버튼) 위에 표시. **`⚡ 자동` / `🎯 수동` 세그먼트 토글** — 기본 **자동**, `localStorage` 키 **`da_skill_auto_v45`**('1' 자동 / '0' 수동, reload 후 유지). 슬롯은 배치된 **영웅(!basic)만**, 도트 얼굴 32px 원형 크롭 + 속성색 테두리 + 하단 충전 게이지(`scaleX`), 46px(모바일 가로 42px), 사망 시 흐림·축소, 만충(`full`, 시안 펄스) / 발동 가능(`ready`, 황금 테두리·바운스) / 마나 부족 탭 시 `deny` 흔들림, 8명 이상이면 슬롯 줄 가로 스크롤(`overflow-x:auto`). **AUTO**: 기존처럼 `mp>=mana && kitReady`면 자동 발동(`kitTick`에 `skillAuto` 게이트 1곳). **MANUAL**: 만충 상태로 반짝이며 대기 → 슬롯 탭(또는 **전장의 해당 영웅 직접 탭**, 10px 이내) 시 즉시 `cast()`; 대상이 없으면 `대상 없음` 피드백. AUTO 중에도 만충 슬롯 탭 발동 가능(같은 `skillTap`).
+5. **효과음 확인** — `cast()`의 `DA_SFX.playUnit(u.n,'skill')`이 `sfx/sfx_map.json`의 skill 블록(시전 `skill_cast` + 속성별 `skill_fire_burst`/`skill_water_wave`/`skill_earth_quake`/`skill_wind_tempest`/`skill_shield_wall`·`skill_heal_aura`·`skill_buff`·`skill_dev_turret` 등)을 이미 호출 — **누락 0**(56/56유닛 skill 블록 보유, 미오·물사제는 `heal_tick`) → 추가 연결 없음. 테스트 훅 `window.__v45`(skillAuto·setSkillAuto·cast·skillTap·slots·banners·rects) 추가.
+6. **버전** — `index.html` 로더 `?v=45`(`hub_v41.js?v=45`, data·scene_manager·hub_world `?v=45`). `hub_world.js` 내부의 v44 에셋 쿼리 `?v=44`는 내용이 바뀌지 않은 v44 에셋 그대로라 유지. `?world=v42` 롤백 경로 그대로.
+
+### v45 검증 요약 (`verify_v45.py` — PASS 32/32 · FAIL 0)
+- 정적 S01~S07: `?v=45` 캐시 버스터·롤백 경로 · `index.html`만 수정(밸런스 데이터·에셋 diff 0) · 인라인 스크립트 구문 OK · v45 코드 마커(스킬 바/토글/배너/마법진/게이지 수치·색) · `KIT_RULE` 불변(manaPerSec 8·startMana 0·영웅 40+병종 16) · sfx_map 56유닛 skill 블록·속성 5종 효과음 · diff 내 금지 문자열 0
+- 런타임 B~C (데스크톱 1280×720 · 무한모드 라운드 4 · 25적 · 루크·루비·미레아·브란 + 일반병 불검병을 게임 함수 `buy()`/`place()`로 실제 배치, QA용으로 gold=500·round만 지정):
+  - **마나 0%** 시작 1.6/90(MP 바 파랑 픽셀 0 · HP 초록 0.89) → **4초 후 33.7**(파랑 ~0.4 · 슬롯 `data-mp` 일치) → **13.8초 전원 만충**(브란 MP 바 황금 픽셀 최대 0.64·파랑 최소 <0.2, 펄스 확인)
+  - **AUTO**: 11.2초 브란 자동 발동 — 배너 `브란·전장의 북소리` · castRings 5 · 글로우 1 · vfx `ground_shockwave` 500ms/80px·`heal_notes` 500ms/70px · 슬롯 mp 0 → 스킬 바 4영웅 슬롯(일반병 제외)·데스크톱 무겹침 · 전투 종료(pick) 후 스킬 바 숨김
+  - **MANUAL**: 토글 클릭 → `da_skill_auto_v45='0'` · reload 후 유지 · 만충 13.7초 뒤 2.5초 대기 동안 자동 발동 **0건** · 하단 슬롯 클릭 → casts +1 · mp ≤1.5(0으로 리셋) · 배너/마법진/큰 이펙트 · 마나 부족 슬롯 클릭 → `deny`(발동 0) · **전장 영웅 직접 탭** → 발동 성공(루비)
+- 런타임 M (모바일 가로 915×412 · 라운드 3 · 터치 컨텍스트): 스킬 바 **[488,243,909,300]** = 상점 스크롤(4~241) 아래·전투 버튼(302~408) 위, 캔버스 `#cvw`(45..444 × 40..312, 높이 272 그대로)와 겹침 0, 문서 가로/세로 스크롤 없음, 슬롯 42px, 배너 [180,44,308,70] 캔버스 안·일시정지/시너지 칩과 비겹침, 수동 토글 + 슬롯 터치 탭 발동 성공(미레아)
+- 허브 회귀 H·W: 기본 `?v=45` → v44 월드 정상 · 미니맵 확대/닫기 · 실습교관 `시나리오 복습` 모달 닫기 → 월드(930,1670) · 월드↔타이틀 왕복 · `?world=v42` 롤백 광장(6포탈) · 콘솔 에러 0 · 404 0
+- 추가 프로브(별도 스크립트, 결과 기록): 8영웅 배치 시 슬롯 가로 스크롤(데스크톱 398>267 · 모바일 366>358)·문서 스크롤 0 · 1-1 튜토리얼(TUT.on, phase fight) 중 스킬 바 숨김
+- 캡처(`downloads/defense-academy/v45-deploy-qa/`): `v45_battle_auto_desktop.png`(1280×720) · `v45_battle_manual_ready.png`(1280×720) · `v45_battle_mobile_915x412.png`(915×412) · `v45_skill_cast_fx.gif`(495×373 · 16프레임 · 1,978,832 B ≤3.5MB) · `v45_hub_regression.png`(1280×720)
+
+### v45 라이브 검증 (2027-01-01, `live_check_v45.py` — PASS 11/11 · FAIL 0)
+- L01 라이브 코어 9파일 sha256 로컬 일치(index.html `b959965b4a68` · 1,768,298 B) + v45 로더(스킬 바 DOM·`da_skill_auto_v45` 포함) · L02 `?v=45` v44 월드(에셋 38/38 · 지면 3200×2000 · 리깅 896×8960 · 영웅 11 · 오브젝트 106) · L02b 복습 모달 닫기→월드 · L04 라이브 전투 AUTO 자동 발동·배너·마법진·슬롯 4 · L05 MANUAL 전환(`'0'`)·만충 1.8초 대기 자동 발동 0 · L06 슬롯 클릭 수동 발동·mp 0·배너 `루크·홍염 가르기` · L08 `?world=v42` 롤백 · L09 콘솔 0·404 0 · L10 캡처 `v45_live_battle.png`·`v45_live_world.png`
+
+### v45 한계 · 미결
+- **폰 실기기 미검증** — FPS·터치·캡처는 전부 headless Chromium(소프트웨어 렌더링). 슬롯 터치 탭·전장 탭은 Playwright 마우스/터치 이벤트로만 확인.
+- 검증 구동은 무한모드 라운드 4(또는 3)에서 `gold=500`·`hand` 지정으로 빠르게 영웅을 배치했다(제품 코드·밸런스 수치 변경 0, `buy()`/`place()`/`start()`/`cast()` 게임 함수 그대로 사용).
+- 모바일에서 무한모드 시작 토스트(`∞ 무한모드 시작! — 라운드 1`, 2.8초)가 스킬 바 위를 잠깐 덮는다(준비 화면에 3초 이상 머무르면 사라짐 — 캡처는 토스트가 사라진 뒤 촬영).
+- MP 만충 펄스는 사인파라 연속 캡처 중 한 순간의 황금 픽셀 비율이 0.33~0.64로 변한다(0.9초 표본의 최대값으로 검증).
+- 마법진·글로우 팝·게이지는 캔버스 절차적 드로잉(신규 이미지 0장). `front` 스킬의 slash_arc 방향은 시전자→대상 좌우만 반영(상하 구분 없음). 장치(dev)·일반병 스킬은 배너 없음(영웅만).
 
 ---
 
