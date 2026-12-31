@@ -1,9 +1,9 @@
 {
- "version": "v43b",
- "note": "v43b 실아트 매니페스트. 각 키의 src(assets/world_v43/*.webp)는 v43b에서 전부 채워졌고, w/h는 각 아트 원본 픽셀 종횡비를 유지한 월드 표시 크기다(건물·나무·분수·정문·안내판은 manifest_v43_mvp/extra의 world_size 그대로, 소품·담장은 동일 비율 0.42~0.48배). placeholder는 이미지 로드 실패 시 폴백 도형 색·라벨. ground_* 6종은 256×256 타일(세로 0.64배 패턴 반복).",
+ "version": "v44",
+ "note": "v44 자산 매니페스트. v43b의 실아트 35종(assets/world_v43/*.webp, ?v=44)은 그대로 재사용하고(삭제 금지), v44에서 사전 합성 지면 ground_world(3200×2000 · assets/world_v44/ground_world.webp)와 자연물 소품 2종(boulder_cluster·bush_hedge_long)을 추가했다. 지면은 assets/world_v44/ground_world.webp 한 장을 청크(512)로 잘라 굽는다. 캐릭터: 지휘관은 맨손 정지본 cmd_bare_{sw,ne} + C안 8F 걷기 스트립(cmd_rig8_C_{sw,ne}_strip · 896×112), 영웅 40명은 heroes40_rig8_C.webp(896×8960 · 8F×112 · SW/NE)를 hub_world.js 가 직접 로드한다.",
  "assets": {
   "main_hall": {
-   "src": "assets/world_v43/main_hall.webp?v=43b",
+   "src": "assets/world_v43/main_hall.webp?v=44",
    "w": 564,
    "h": 440,
    "anchorX": 0.5,
@@ -24,7 +24,7 @@
    }
   },
   "dorm_water": {
-   "src": "assets/world_v43/dorm_water.webp?v=43b",
+   "src": "assets/world_v43/dorm_water.webp?v=44",
    "w": 400,
    "h": 443,
    "anchorX": 0.5,
@@ -45,7 +45,7 @@
    }
   },
   "dorm_fire": {
-   "src": "assets/world_v43/dorm_fire.webp?v=43b",
+   "src": "assets/world_v43/dorm_fire.webp?v=44",
    "w": 375,
    "h": 460,
    "anchorX": 0.5,
@@ -66,7 +66,7 @@
    }
   },
   "dorm_earth": {
-   "src": "assets/world_v43/dorm_earth.webp?v=43b",
+   "src": "assets/world_v43/dorm_earth.webp?v=44",
    "w": 367,
    "h": 354,
    "anchorX": 0.5,
@@ -87,7 +87,7 @@
    }
   },
   "dorm_wind": {
-   "src": "assets/world_v43/dorm_wind.webp?v=43b",
+   "src": "assets/world_v43/dorm_wind.webp?v=44",
    "w": 409,
    "h": 415,
    "anchorX": 0.5,
@@ -108,7 +108,7 @@
    }
   },
   "train_gate": {
-   "src": "assets/world_v43/train_gate.webp?v=43b",
+   "src": "assets/world_v43/train_gate.webp?v=44",
    "w": 342,
    "h": 291,
    "anchorX": 0.5,
@@ -129,7 +129,7 @@
    }
   },
   "south_gate": {
-   "src": "assets/world_v43/south_gate.webp?v=43b",
+   "src": "assets/world_v43/south_gate.webp?v=44",
    "w": 240,
    "h": 192,
    "anchorX": 0.5,
@@ -150,7 +150,7 @@
    }
   },
   "wall_a": {
-   "src": "assets/world_v43/wall_a.webp?v=43b",
+   "src": "assets/world_v43/wall_a.webp?v=44",
    "w": 192,
    "h": 64,
    "anchorX": 0.5,
@@ -169,7 +169,7 @@
    }
   },
   "wall_b": {
-   "src": "assets/world_v43/wall_b.webp?v=43b",
+   "src": "assets/world_v43/wall_b.webp?v=44",
    "w": 192,
    "h": 47,
    "anchorX": 0.5,
@@ -188,7 +188,7 @@
    }
   },
   "wall_end": {
-   "src": "assets/world_v43/wall_end.webp?v=43b",
+   "src": "assets/world_v43/wall_end.webp?v=44",
    "w": 62,
    "h": 120,
    "anchorX": 0.5,
@@ -207,7 +207,7 @@
    }
   },
   "wall_corner": {
-   "src": "assets/world_v43/wall_corner.webp?v=43b",
+   "src": "assets/world_v43/wall_corner.webp?v=44",
    "w": 62,
    "h": 161,
    "anchorX": 0.5,
@@ -226,7 +226,7 @@
    }
   },
   "hedge": {
-   "src": "assets/world_v43/hedge.webp?v=43b",
+   "src": "assets/world_v43/hedge.webp?v=44",
    "w": 198,
    "h": 72,
    "anchorX": 0.5,
@@ -245,7 +245,7 @@
    }
   },
   "tree_oak": {
-   "src": "assets/world_v43/tree_oak.webp?v=43b",
+   "src": "assets/world_v43/tree_oak.webp?v=44",
    "w": 282,
    "h": 300,
    "anchorX": 0.5,
@@ -264,7 +264,7 @@
    }
   },
   "tree_pine": {
-   "src": "assets/world_v43/tree_pine.webp?v=43b",
+   "src": "assets/world_v43/tree_pine.webp?v=44",
    "w": 190,
    "h": 271,
    "anchorX": 0.5,
@@ -283,7 +283,7 @@
    }
   },
   "tree_blossom": {
-   "src": "assets/world_v43/tree_blossom.webp?v=43b",
+   "src": "assets/world_v43/tree_blossom.webp?v=44",
    "w": 265,
    "h": 300,
    "anchorX": 0.5,
@@ -302,7 +302,7 @@
    }
   },
   "fountain": {
-   "src": "assets/world_v43/fountain.webp?v=43b",
+   "src": "assets/world_v43/fountain.webp?v=44",
    "w": 240,
    "h": 182,
    "anchorX": 0.5,
@@ -321,7 +321,7 @@
    }
   },
   "lamp_post": {
-   "src": "assets/world_v43/lamp_post.webp?v=43b",
+   "src": "assets/world_v43/lamp_post.webp?v=44",
    "w": 36,
    "h": 146,
    "anchorX": 0.5,
@@ -340,7 +340,7 @@
    }
   },
   "bench": {
-   "src": "assets/world_v43/bench.webp?v=43b",
+   "src": "assets/world_v43/bench.webp?v=44",
    "w": 112,
    "h": 65,
    "anchorX": 0.5,
@@ -359,7 +359,7 @@
    }
   },
   "flowerbed_a": {
-   "src": "assets/world_v43/flowerbed_a.webp?v=43b",
+   "src": "assets/world_v43/flowerbed_a.webp?v=44",
    "w": 151,
    "h": 72,
    "anchorX": 0.5,
@@ -378,7 +378,7 @@
    }
   },
   "flowerbed_b": {
-   "src": "assets/world_v43/flowerbed_b.webp?v=43b",
+   "src": "assets/world_v43/flowerbed_b.webp?v=44",
    "w": 148,
    "h": 81,
    "anchorX": 0.5,
@@ -397,7 +397,7 @@
    }
   },
   "bush_round": {
-   "src": "assets/world_v43/bush_round.webp?v=43b",
+   "src": "assets/world_v43/bush_round.webp?v=44",
    "w": 112,
    "h": 88,
    "anchorX": 0.5,
@@ -416,7 +416,7 @@
    }
   },
   "bush_flower": {
-   "src": "assets/world_v43/bush_flower.webp?v=43b",
+   "src": "assets/world_v43/bush_flower.webp?v=44",
    "w": 116,
    "h": 87,
    "anchorX": 0.5,
@@ -435,7 +435,7 @@
    }
   },
   "brazier": {
-   "src": "assets/world_v43/brazier.webp?v=43b",
+   "src": "assets/world_v43/brazier.webp?v=44",
    "w": 60,
    "h": 95,
    "anchorX": 0.5,
@@ -454,7 +454,7 @@
    }
   },
   "target": {
-   "src": "assets/world_v43/target.webp?v=43b",
+   "src": "assets/world_v43/target.webp?v=44",
    "w": 78,
    "h": 104,
    "anchorX": 0.5,
@@ -473,7 +473,7 @@
    }
   },
   "dummy": {
-   "src": "assets/world_v43/dummy.webp?v=43b",
+   "src": "assets/world_v43/dummy.webp?v=44",
    "w": 66,
    "h": 120,
    "anchorX": 0.5,
@@ -492,7 +492,7 @@
    }
   },
   "weapon_rack": {
-   "src": "assets/world_v43/weapon_rack.webp?v=43b",
+   "src": "assets/world_v43/weapon_rack.webp?v=44",
    "w": 120,
    "h": 92,
    "anchorX": 0.5,
@@ -511,7 +511,7 @@
    }
   },
   "crates": {
-   "src": "assets/world_v43/crates.webp?v=43b",
+   "src": "assets/world_v43/crates.webp?v=44",
    "w": 108,
    "h": 82,
    "anchorX": 0.5,
@@ -530,7 +530,7 @@
    }
   },
   "rocks": {
-   "src": "assets/world_v43/rocks.webp?v=43b",
+   "src": "assets/world_v43/rocks.webp?v=44",
    "w": 112,
    "h": 75,
    "anchorX": 0.5,
@@ -549,7 +549,7 @@
    }
   },
   "garden_board": {
-   "src": "assets/world_v43/garden_board.webp?v=43b",
+   "src": "assets/world_v43/garden_board.webp?v=44",
    "w": 150,
    "h": 180,
    "anchorX": 0.5,
@@ -568,7 +568,7 @@
    }
   },
   "ground_grass": {
-   "src": "assets/world_v43/ground_grass.webp?v=43b",
+   "src": "assets/world_v43/ground_grass.webp?v=44",
    "w": 256,
    "h": 256,
    "anchorX": 0,
@@ -587,7 +587,7 @@
    }
   },
   "ground_grass_b": {
-   "src": "assets/world_v43/ground_grass_b.webp?v=43b",
+   "src": "assets/world_v43/ground_grass_b.webp?v=44",
    "w": 256,
    "h": 256,
    "anchorX": 0,
@@ -606,7 +606,7 @@
    }
   },
   "ground_flagstone": {
-   "src": "assets/world_v43/ground_flagstone.webp?v=43b",
+   "src": "assets/world_v43/ground_flagstone.webp?v=44",
    "w": 256,
    "h": 256,
    "anchorX": 0,
@@ -625,7 +625,7 @@
    }
   },
   "ground_flagstone_aged": {
-   "src": "assets/world_v43/ground_flagstone_aged.webp?v=43b",
+   "src": "assets/world_v43/ground_flagstone_aged.webp?v=44",
    "w": 256,
    "h": 256,
    "anchorX": 0,
@@ -644,7 +644,7 @@
    }
   },
   "ground_dirt": {
-   "src": "assets/world_v43/ground_dirt.webp?v=43b",
+   "src": "assets/world_v43/ground_dirt.webp?v=44",
    "w": 256,
    "h": 256,
    "anchorX": 0,
@@ -663,7 +663,7 @@
    }
   },
   "ground_sand": {
-   "src": "assets/world_v43/ground_sand.webp?v=43b",
+   "src": "assets/world_v43/ground_sand.webp?v=44",
    "w": 256,
    "h": 256,
    "anchorX": 0,
@@ -680,10 +680,67 @@
     "accent": "#c9b78a",
     "label": ""
    }
+  },
+  "ground_world": {
+   "src": "assets/world_v44/ground_world.webp?v=44",
+   "w": 3200,
+   "h": 2000,
+   "anchorX": 0,
+   "anchorY": 0,
+   "file": "assets/world_v44/ground_world.webp",
+   "kind": "ground",
+   "px": [
+    3200,
+    2000
+   ],
+   "placeholder": {
+    "kind": "ground",
+    "color": "#5d9248",
+    "accent": "#3f6b3a",
+    "label": "지면"
+   }
+  },
+  "boulder_cluster": {
+   "src": "assets/world_v44/boulder_cluster.webp?v=44",
+   "w": 200,
+   "h": 160,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v44/boulder_cluster.webp",
+   "kind": "prop",
+   "px": [
+    200,
+    160
+   ],
+   "placeholder": {
+    "kind": "prop",
+    "color": "#8a8f88",
+    "accent": "#5f8a4a",
+    "label": "바위"
+   }
+  },
+  "bush_hedge_long": {
+   "src": "assets/world_v44/bush_hedge_long.webp?v=44",
+   "w": 320,
+   "h": 124,
+   "anchorX": 0.5,
+   "anchorY": 1,
+   "file": "assets/world_v44/bush_hedge_long.webp",
+   "kind": "prop",
+   "px": [
+    320,
+    124
+   ],
+   "placeholder": {
+    "kind": "prop",
+    "color": "#5d8f4a",
+    "accent": "#8ec86a",
+    "label": "덤불"
+   }
   }
  },
  "characters": {
-  "note": "지휘관 6프레임 걷기 · 발터 · 실습교관은 data/hub_data.js 의 기존 v41/v42 스프라이트를 그대로 재사용한다. 배회 영웅 40명은 assets/heroes40_game_atlas_v2.webp(112×112 셀 · SW/NE)를 그대로 재사용한다(외부 이미지 생성 0).",
+  "note": "v44: 지휘관은 assets/world_v44/cmd_bare_{sw,ne}.webp(정지) + cmd_rig8_C_{sw,ne}_strip.webp(8F C안 걷기) 를 hub_world.js 의 CMD44 정의로 로드한다(data/hub_data.js 의 v42 지휘관 정의는 ?world=v42 롤백용으로 그대로 유지). 발터·실습교관은 기존 v41 스프라이트 유지(도트 통일 미결). 배회 영웅 40명은 assets/heroes40_game_atlas_v2.webp(정지) + assets/world_v44/heroes40_rig8_C.webp(8F 리깅 걷기 아틀라스 896×8960)를 사용한다.",
   "player": "commander (assets/hub_v41/chars/commander_walk6_*_strip.webp · 192×192 × 6프레임)",
   "heroes_atlas": "assets/heroes40_game_atlas_v2.webp (1120×896 · 10열×8행 · 112px 셀)",
   "npcs": [

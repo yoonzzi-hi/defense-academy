@@ -1,5 +1,5 @@
 /* =====================================================================
-   디펜스 아카데미 v43b — 대형 스크롤 월드 데이터 (data/hub_world_data.js)
+   디펜스 아카데미 v44 — 대형 스크롤 월드 데이터 (data/hub_world_data.js)
    ---------------------------------------------------------------------
    · 월드 3200×2000 · 512×512 청크 7×4=28장 · 32×32 충돌 격자(100×63)
    · 기본 진입(?v=43 또는 일반 접속)에서 로드된다 · ?world=v42 이면 로드되지 않음(롤백)
@@ -184,6 +184,23 @@
   [[1500, 760], [1700, 760]].forEach(function (p, i) {
     prop('prop_corner_' + (i + 1), 'wall_corner', p[0], p[1], 62, 161,
       { type: 'circle', x: p[0], y: p[1] - 8, r: 15 });
+  });
+
+  /* ------------------------------------------------ v44 자연물 소품 (v44-overhaul 자연 에셋 중 어울리는 것만 — 바위 클러스터·긴 덤불) */
+  put('prop_boulder_1', 'boulder_cluster', 'prop', 1210, 600, 200, 160, {
+    fadeWhenBehind: false, label: '바위', collider: { type: 'circle', x: 1210, y: 578, r: 46 }
+  });
+  put('prop_boulder_2', 'boulder_cluster', 'prop', 1970, 610, 180, 144, {
+    fadeWhenBehind: false, label: '바위', collider: { type: 'circle', x: 1970, y: 590, r: 42 }
+  });
+  put('prop_boulder_3', 'boulder_cluster', 'prop', 2880, 1010, 180, 144, {
+    fadeWhenBehind: false, label: '바위', collider: { type: 'circle', x: 2880, y: 990, r: 42 }
+  });
+  put('prop_bushes_1', 'bush_hedge_long', 'prop', 2450, 1893, 320, 124, {
+    fadeWhenBehind: false, label: '덤불', collider: { type: 'rect', x: 2300, y: 1868, w: 300, h: 24 }
+  });
+  put('prop_bushes_2', 'bush_hedge_long', 'prop', 2230, 1893, 320, 124, {
+    fadeWhenBehind: false, label: '덤불', collider: { type: 'rect', x: 2080, y: 1868, w: 300, h: 24 }
   });
 
   /* ------------------------------------------------ 포탈 링 7개 (150ms 체류 발동) — 문 앞 발밑 좌표 */
@@ -379,12 +396,12 @@
   };
 
   window.DA_WORLD_DATA = {
-    version: 'v43b',
+    version: 'v44',
     world: { w: 3200, h: 2000, chunk: 512, chunkCols: 7, chunkRows: 4, boundary: 96 },
     spawn: { x: 1600, y: 1180, dir: 'SW' },
     storageKey: 'da_world_pos_v43',
     camera: { zoomDefault: 1.0, zoomWide: 0.85, deadzoneX: 80, deadzoneY: 48, lookahead: 40, smooth: 7 },
-    player: { speed: 180, boostSpeed: 225, boostDist: 700, boostDelay: 0.4, boostRamp: 0.5, feetRx: 16, feetRy: 10, height: 88, walkDur: 108 },
+    player: { speed: 120, boostSpeed: 150, boostDist: 700, boostDelay: 0.4, boostRamp: 0.5, feetRx: 16, feetRy: 10, height: 88, walkDur: 70 },   /* v44: C안 8F · 120px/s(70ms/컷 · 560ms 루프) */
     portalRule: { dwell: 0.15, fadeOut: 220, fadeIn: 220, exitGap: 40, lockOut: 24 },
     zones: ZONES,
     terrain: TERRAIN,

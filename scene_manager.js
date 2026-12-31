@@ -20,7 +20,7 @@
   if (!active) return;
 
   var FADE_MS = 220;
-  var SM = { scene: 'boot', busy: false, interiorMap: null, fade: null };
+  var SM = { scene: 'boot', busy: false, interiorMap: null, fade: null, peekPractice: false };
   var MAP_TO_PORTAL = { training: 'door_training', dorm_water: 'door_water', dorm_fire: 'door_fire', dorm_earth: 'door_earth', dorm_wind: 'door_wind' };
 
   function W() { return window.DAWorldV43 || null; }
@@ -54,7 +54,7 @@
     if (SM.scene !== 'world') return false;
     if (!window.DA_HUB_DATA || !window.DA_HUB_DATA.maps[mapId]) return false;
     if (!window.DAHub || !window.DAHub.open) return false;
-    SM.busy = true; SM.scene = 'transition';
+    SM.busy = true; SM.scene = 'transition'; SM.peekPractice = false;
     fadeOut(function () {
       var w = W();
       if (w) { try { w.savePos(); w.pause(); w.hide(); } catch (e) { } }
@@ -75,7 +75,7 @@
     if (!active) return false;
     if (SM.busy) return true;
     if (SM.scene !== 'interior') return false;
-    SM.busy = true; SM.scene = 'transition';
+    SM.busy = true; SM.scene = 'transition'; SM.peekPractice = false;
     fadeOut(function () {
       try { if (window.DAHub && window.DAHub.close) window.DAHub.close(); } catch (e) { }
       try { Loop.setPause('hub', true); } catch (e) { }
@@ -129,7 +129,7 @@
 
   function toTitle() {
     if (SM.busy || SM.scene !== 'world') return false;
-    SM.busy = true; SM.scene = 'transition';
+    SM.busy = true; SM.scene = 'transition'; SM.peekPractice = false;
     fadeOut(function () {
       var w = W();
       if (w) { try { w.savePos(); w.pause(); w.hide(); } catch (e) { } }
@@ -147,7 +147,7 @@
 
   function toFight() {
     if (SM.busy || SM.scene !== 'world') return false;
-    SM.busy = true; SM.scene = 'transition';
+    SM.busy = true; SM.scene = 'transition'; SM.peekPractice = false;
     fadeOut(function () {
       var w = W();
       if (w) { try { w.savePos(); w.pause(); w.hide(); } catch (e) { } }
@@ -167,7 +167,7 @@
   }
   function toLab() {
     if (SM.busy || SM.scene !== 'world') return false;
-    SM.busy = true; SM.scene = 'transition';
+    SM.busy = true; SM.scene = 'transition'; SM.peekPractice = false;
     fadeOut(function () {
       hideWorldForAction();
       try { Loop.setPause('hub', false); } catch (e) { }
@@ -179,7 +179,7 @@
   }
   function toPractice() {
     if (SM.busy || SM.scene !== 'world') return false;
-    SM.busy = true; SM.scene = 'transition';
+    SM.busy = true; SM.scene = 'transition'; SM.peekPractice = true;
     fadeOut(function () {
       hideWorldForAction();
       window.__HUB_ACTIVE = true;
@@ -194,6 +194,14 @@
       fadeIn();
     });
     return true;
+  }
+
+  /* v44: 실습교관 → '시나리오 복습' 선택 모달만 닫았을 때(연습 미시작) — v42 훈련장 내부 화면이 남지 않게 월드로 복귀 */
+  function onPracticeCancel() {
+    if (!active) return false;
+    if (SM.scene !== 'interior' || SM.interiorMap !== 'training' || !SM.peekPractice) return false;
+    SM.peekPractice = false;
+    return onInteriorExit('training');
   }
 
   function boot() {
@@ -223,6 +231,8 @@
     toFight: toFight,
     toLab: toLab,
     toPractice: toPractice,
+    onPracticeCancel: onPracticeCancel,
+    get peekPractice() { return SM.peekPractice; },
     fadeIn: fadeIn
   };
 })();

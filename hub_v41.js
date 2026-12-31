@@ -339,6 +339,9 @@ body.lab-mode #labPanel{display:flex}
   const modalEl = $id('hubModal');
   function openModal(kind, html) { S.modal = { kind: kind }; modalEl.innerHTML = html; modalEl.classList.add('show'); updatePrompt(); }
   function closeModal() { S.modal = null; modalEl.classList.remove('show'); modalEl.innerHTML = ''; updatePrompt(); }
+  /* v44: v43 월드에서 toPractice()로 연 '시나리오 복습 선택 모달'만 닫았을 때 — 훈련장 내부 화면이 남지 않게
+     씬 매니저로 복귀를 알린다(실제 연습 시작 시에는 PR.on=true 이므로 호출되지 않음). */
+  function practicePeekDismiss() { if (!PR.on && window.__sceneManager && window.__sceneManager.onPracticeCancel) window.__sceneManager.onPracticeCancel(); }
 
   function openWalterModal() {
     openModal('walter', '<div class="hmPanel">' +
@@ -392,10 +395,10 @@ body.lab-mode #labPanel{display:flex}
   }
 
   modalEl.addEventListener('click', function (e) {
-    if (e.target === modalEl) { closeModal(); return; }
+    if (e.target === modalEl) { const pc = S.modal && S.modal.kind === 'practice'; closeModal(); if (pc) practicePeekDismiss(); return; }
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act;
-    if (act === 'close') { closeModal(); playSfx('click'); return; }
+    if (act === 'close') { const pc = S.modal && S.modal.kind === 'practice'; closeModal(); playSfx('click'); if (pc) practicePeekDismiss(); return; }
     if (act === 'walter_training') { closeModal(); travel('training', 'default'); return; }
     if (act === 'walter_fight') { closeModal(); toFight(); return; }
     if (act === 'inst_lab') { closeModal(); startLab(); return; }
@@ -544,7 +547,7 @@ body.lab-mode #labPanel{display:flex}
     const tag = (e.target && e.target.tagName) || '';
     if (/input|textarea|select/i.test(tag)) return;
     const k = e.key;
-    if (k === 'Escape') { if (S.modal) { closeModal(); e.preventDefault(); } return; }
+    if (k === 'Escape') { if (S.modal) { const pc = S.modal.kind === 'practice'; closeModal(); if (pc) practicePeekDismiss(); e.preventDefault(); } return; }
     if (S.modal) return;
     if (k === 'w' || k === 'W' || k === 'ArrowUp') { S.keys.up = true; e.preventDefault(); }
     else if (k === 's' || k === 'S' || k === 'ArrowDown') { S.keys.down = true; e.preventDefault(); }
