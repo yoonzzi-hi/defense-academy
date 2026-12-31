@@ -1028,12 +1028,52 @@ html.tut-open #hubBtn,html.c1-open #hubBtn,html.ch0-open #hubBtn,html.cp-open #h
 html.tut-open #sfxBtn,html.c1-open #sfxBtn,html.ch0-open #sfxBtn,html.cp-open #sfxBtn{display:none}
 @media (min-width:761px) and (min-height:521px){#sfxBtn{min-height:36px;padding:4px 10px;font-size:13px;color:#fff8e7;background:linear-gradient(180deg,#3f6a4c 0%,#2a4a36 50%,#1d3325 100%);border:2px solid #f5d57a;box-shadow:inset 0 1px 0 #fff3,0 3px 0 #141018}}
 @media (orientation:landscape) and (max-height:520px){#sfxBtn{padding:1px 7px;font-size:11px}}
+/* ================= v45: 선명한 체력·마력 게이지 · 스킬 배너 · 하단 스킬 바 ================= */
+#skillBanners{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:3px;max-width:calc(100% - 156px);pointer-events:none;line-height:1}
+.skBanner{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 9px 2px 2px;border-radius:999px;background:linear-gradient(180deg,rgba(42,54,86,.95),rgba(17,25,45,.95));border:1.5px solid var(--el,#f5d57a);box-shadow:0 2px 0 #0b0e17,0 0 9px -1px var(--el,#f5d57a),inset 0 1px 0 rgba(255,255,255,.14);color:#fff3d6;font:800 11px/1.1 system-ui,"Noto Sans KR",sans-serif;white-space:nowrap;animation:skBIn .2s cubic-bezier(.2,.8,.3,1.25) both}
+.skBanner.out{animation:skBOut .3s ease-in both}
+.skBanner b{color:#fff6dc;font-weight:800}
+.skBanner i{font-style:normal;color:var(--el,#f5d57a);font-weight:900}
+.skBanner .skName{color:#ffe08a;overflow:hidden;text-overflow:ellipsis}
+.skFace{flex:none;display:block;border-radius:50%;background-color:#1a2440;background-image:var(--hero);background-repeat:no-repeat;image-rendering:pixelated;border:1px solid var(--el,#f5d57a);box-shadow:inset 0 0 0 1px #0007}
+@keyframes skBIn{from{opacity:0;transform:translateY(-8px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes skBOut{to{opacity:0;transform:translateY(-6px) scale(.95)}}
+#skillBar{display:none;flex:none;align-items:center;gap:5px;padding:4px 5px;min-height:54px;border-radius:9px;background:linear-gradient(180deg,#2f3d61 0%,#1a2440 60%,#141c30 100%);border:2px solid #141018;box-shadow:inset 0 0 0 1.5px #c8922f66,0 3px 0 #1f1712;line-height:1}
+#skillBar.show{display:flex}
+#skillMode{flex:none;display:flex;flex-direction:column;gap:3px}
+#skillMode button{min-height:23px;padding:2px 7px;font:800 10.5px/1.1 system-ui,"Noto Sans KR",sans-serif;border-radius:7px;border:1.5px solid #141018;background:linear-gradient(180deg,#3b4a72,#232f52);color:#b9c4dd;box-shadow:0 2px 0 #0e1424;white-space:nowrap;cursor:pointer;text-shadow:none}
+#skillMode button[aria-pressed="true"]{color:#2a1c04;background:linear-gradient(180deg,#ffe58f 0%,#f2c14e 55%,#d9a53c 100%);box-shadow:inset 0 1px 0 #fff8,0 2px 0 #141018}
+#skillMode #skManual[aria-pressed="true"]{color:#06202e;background:linear-gradient(180deg,#a8ecff 0%,#4fc3ff 55%,#2f9be0 100%)}
+#skillSlots{flex:1;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px 1px 3px;touch-action:pan-x}
+#skillSlots::-webkit-scrollbar{display:none}
+.skSlot{position:relative;flex:none;width:46px;height:46px;padding:0;border-radius:9px;border:2px solid var(--el,#f5d57a);background:radial-gradient(circle at 50% 36%,#31446e 0%,#111a30 78%);box-shadow:0 2px 0 #0b101c,inset 0 0 0 1px #0008;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .06s ease}
+.skSlot::before{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:#081120cc;border-top:1px solid #050a14}
+.skSlot .skFace{position:absolute;left:50%;top:2px;transform:translateX(-50%)}
+.skSlot .skChg{position:absolute;left:0;right:0;bottom:0;height:7px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#2f8fff,#70dcff);box-shadow:0 0 4px #4fc3ffaa}
+.skSlot.full{border-color:#8fe9ff;box-shadow:0 0 0 1px #8fe9ff,0 0 9px 1px #4fc3ffaa,0 2px 0 #0b101c;animation:skPulse .8s ease-in-out infinite}
+.skSlot.full .skChg{background:linear-gradient(90deg,#49c9ff,#fff3a8)}
+.skSlot.ready{border-color:#ffe27a;box-shadow:0 0 0 1px #ffe27a,0 0 11px 2px #8fe9ffcc,0 2px 0 #0b101c;animation:skReady .55s ease-in-out infinite}
+.skSlot.ready .skChg{background:linear-gradient(90deg,#49c9ff,#fff3a8)}
+.skSlot.dead{opacity:.32;filter:grayscale(.85);transform:scale(.88);animation:none}
+.skSlot.deny{animation:skDeny .28s ease}
+.skSlot:active{transform:translateY(1px)}
+@keyframes skPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+@keyframes skReady{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.07)}}
+@keyframes skDeny{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@media (orientation:landscape) and (max-height:520px){
+ #skillBar{min-height:48px;padding:3px 4px;gap:4px}
+ .skSlot{width:42px;height:42px}
+ #skillMode button{min-height:20px;padding:1px 5px;font-size:10px}
+ #skillBanners{top:4px}
+ .skBanner{font-size:10.5px;padding:1px 7px 1px 1px}
+}
 </style></head><body>
 <div id="topLine"><h1>디펜스 아카데미</h1><button type="button" id="toTitle" aria-label="타이틀 화면으로">◀ 타이틀</button></div>
 <div id="app"><div id="main"><div id="infoRow"><div id="info"></div><button type="button" id="rosterBtn" aria-label="동료 편성 열기">편성</button><button type="button" id="sfxBtn" aria-label="효과음 음소거·볼륨 전환" title="효과음 음소거·볼륨 전환">🔊</button><button type="button" id="hubBtn" aria-label="아카데미 탐험 허브 열기">🏫 아카데미</button></div>
-<div id="cw"><div id="cvw"><canvas id="c" width="880" height="664" aria-label="전장"></canvas><div id="banner"></div><div id="synbar"></div><div id="synPop"></div><button type="button" id="pauseBtn" aria-label="일시정지, 저장하고 나가기">❚❚ 저장·나가기</button><div id="zoom"><button id="zo" aria-label="축소">−</button><button id="zf" aria-label="맞춤">맞춤</button><button id="zi" aria-label="확대">+</button></div></div></div>
+<div id="cw"><div id="cvw"><canvas id="c" width="880" height="664" aria-label="전장"></canvas><div id="banner"></div><div id="skillBanners" aria-hidden="true"></div><div id="synbar"></div><div id="synPop"></div><button type="button" id="pauseBtn" aria-label="일시정지, 저장하고 나가기">❚❚ 저장·나가기</button><div id="zoom"><button id="zo" aria-label="축소">−</button><button id="zf" aria-label="맞춤">맞춤</button><button id="zi" aria-label="확대">+</button></div></div></div>
 <div id="mid"><small id="bl" title="구매한 영웅이 여기에 보관됩니다 — 보관한 영웅을 선택한 뒤 전장 칸을 누르면 배치">대기석 <span id="bn8"></span></small><div id="bench"></div></div></div><div id="side"><div id="scroll">
 <small id="sl">상점 (누르면 구매) · SPD = 공격 간격(초)</small><div id="team"></div></div><div id="ucBack"></div><div id="unitCard"></div>
+<div id="skillBar" aria-label="스킬 바"><div id="skillMode" role="group" aria-label="스킬 발동 방식"><button type="button" id="skAuto" aria-pressed="true" title="마나가 차면 자동으로 스킬을 발동합니다">⚡ 자동</button><button type="button" id="skManual" aria-pressed="false" title="마나가 가득 차도 직접 누를 때만 발동합니다">🎯 수동</button></div><div id="skillSlots" role="group" aria-label="영웅 스킬 슬롯"></div></div>
 <div id="bar"><button id="go"></button><button id="sell">판매</button><button id="re"></button><button id="speed">속도 1배</button></div>
 </div></div><div id="pick"></div>
 <div id="deck" role="dialog" aria-label="덱 편성">
@@ -1495,20 +1535,21 @@ cv.onpointerdown=e=>{
  if(ptrs.size==2){const [a,c]=[...ptrs.values()],[sx,sy]=frac((a.x+c.x)/2,(a.y+c.y)/2);pinch={d:Math.hypot(a.x-c.x,a.y-c.y)||1,z:Z,wx:VX+sx*VW/Z,wy:VY+sy*VH/Z};down=drag=null;return}
  if(ptrs.size>2)return;
  const [px,py]=pt(e);let u;
- if(phase=='set')u=team.filter(o=>{const [X,Y]=P(o.l+.5,o.y);return Math.abs(px-X)<14&&py>Y-38&&py<Y+8}).sort((a,z)=>z.l+z.y-a.l-a.y)[0];
+ if(phase=='set'||phase=='fight')u=team.filter(o=>{const [X,Y]=P(o.l+.5,o.y);return Math.abs(px-X)<15&&py>Y-38&&py<Y+8}).sort((a,z)=>z.l+z.y-a.l-a.y)[0];
  down={u,px,py,cx:e.clientX,cy:e.clientY,lx:e.clientX,ly:e.clientY,pan:false}};
 cv.onpointermove=e=>{
  const p=ptrs.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;
  if(pinch){if(ptrs.size>=2){const [a,c]=[...ptrs.values()],[sx,sy]=frac((a.x+c.x)/2,(a.y+c.y)/2);zoomAt(pinch.z*Math.hypot(a.x-c.x,a.y-c.y)/pinch.d,sx,sy,pinch.wx,pinch.wy)}return}
  if(!down)return;
  const far=Math.hypot(e.clientX-down.cx,e.clientY-down.cy)>=10;
- if(down.u){const [px,py]=pt(e);if(drag||far){const [X,Y]=P(down.u.l+.5,down.u.y);drag=drag||{u:down.u,dx:X-down.px,dy:Y-down.py};drag.px=px+drag.dx;drag.py=py+drag.dy}}
+ if(down.u){if(phase=='set'){const [px,py]=pt(e);if(drag||far){const [X,Y]=P(down.u.l+.5,down.u.y);drag=drag||{u:down.u,dx:X-down.px,dy:Y-down.py};drag.px=px+drag.dx;drag.py=py+drag.dy}}}
  else{if(far)down.pan=true;if(down.pan){const r=cv.getBoundingClientRect();VX-=(e.clientX-down.lx)*VW/r.width/Z;VY-=(e.clientY-down.ly)*VH/r.height/Z;clampCam()}down.lx=e.clientX;down.ly=e.clientY}};
 cv.onpointerup=e=>{ptrs.delete(e.pointerId);
  if(pinch){if(!ptrs.size)pinch=null;down=drag=null;return}
  if(!down)return;
  if(drag&&phase=='set'&&!(typeof TUT!=='undefined'&&TUT.on)){const [l,row]=tile(drag.px,drag.py),u=drag.u;if(l>=0&&l<COLS&&row>=ZONE&&row<ROWS){const o=team.find(t=>t!=u&&t.l==l&&t.row==row);if(o)Object.assign(o,{l:u.l,row:u.row,y:u.y});Object.assign(u,{l,row,y:row+.5})}ui()}
  else if(!down.pan&&phase=='set'){if(!sel&&down.u)place(down.u.l,down.u.row);else place(...tile(...pt(e)))}
+ else if(phase=='fight'&&!down.pan&&down.u&&Math.hypot(e.clientX-down.cx,e.clientY-down.cy)<10)skillTap(down.u)
  down=drag=null};
 cv.onpointercancel=e=>{ptrs.delete(e.pointerId);down=drag=null;if(!ptrs.size)pinch=null};
 cv.addEventListener('wheel',e=>{e.preventDefault();const [sx,sy]=frac(e.clientX,e.clientY);zoomAt(Z*(e.deltaY<0?1.15:1/1.15),sx,sy)},{passive:false});
@@ -1645,28 +1686,82 @@ function kitFx(u,pw){const K0=KITS[u.n],cm=kitCond(u,K0.cond)*pw,dm=cm*(1+(u.m.s
    for(const g of T){for(let i=0;i<(f.times||1);i++)direct(u,g,d);
     if(f.burn)g.burn={t:f.burn,a:g.burn?g.burn.a:0,d:atkVal(u)*.12*dm};if(f.stun)stun(g,f.stun);if(f.slow)slow(g,f.slow[0],f.slow[1]);if(f.mark)g.mark=f.mark}
    kitBurst(u,f,T,main)}
-  else if(f.t=='dev')u.dev={t:f.sec,a:0,k:f.k*dm};
+  else if(f.t=='dev'){u.dev={t:f.sec,a:0,k:f.k*dm};skillRing(u,performance.now(),.75)}
   else if(f.t=='heal')for(const a of kitAllies(u,f)){heal(a,f.pct?maxHp(a)*f.pct*sm:u.atk*gM(u)*(1+.3*b('heal'))*f.k*sm,u);kitGlow(u,a,'heal_notes')}
   else if(f.t=='shield')for(const a of kitAllies(u,f)){addSh(a,maxHp(a)*f.pct*sm,f.sec);kitGlow(u,a,'ground_shockwave')}
   else if(f.t=='buff')for(const a of kitAllies(u,f)){tb(a,f.s,Math.min(f.s=='D'?.5:1,f.v*sm),f.sec);kitGlow(u,a,'heal_notes')}
-  else if(f.t=='mana')for(const a of kitAllies(u,f))if(a!=u)a.mp=Math.min(KITS[a.n].mana,(a.mp||0)+f.v*sm)}}
+  else if(f.t=='mana')for(const a of kitAllies(u,f))if(a!=u){a.mp=Math.min(KITS[a.n].mana,(a.mp||0)+f.v*sm);kitGlow(u,a,'heal_notes')}}}
 /* 스킬 1회 사용. 정령의 추가 발동은 다시 추가 발동을 부르지 않는다(무한 반복 방지) */
-function cast(u){u.mp=0;if(u.m.band)bandPlay(COMBO.bandPerSkill);u.casts=(u.casts||0)+1;say(u,KITS[u.n].skill,'#fff2b0');if(window.DA_SFX)DA_SFX.playUnit(u.n,'skill');
- u.atkAnim={t0:performance.now(),dur:320,flip:false};kitFx(u,1);
+function cast(u){u.mp=0;if(u.m.band)bandPlay(COMBO.bandPerSkill);u.casts=(u.casts||0)+1;const __ct=performance.now();say(u,KITS[u.n].skill,'#fff2b0');if(window.DA_SFX)DA_SFX.playUnit(u.n,'skill');
+ skillRing(u,__ct);u.castG={t0:__ct,dur:300};if(!u.basic)skillBanner(u);
+ u.atkAnim={t0:__ct,dur:320,flip:false};kitFx(u,1);
  if(Math.random()<(u.m.echo||0)){u.echoes=(u.echoes||0)+1;say(u,'메아리!','#b5f0ff');if(window.DA_SFX)DA_SFX.play('skill_echo',{vol:.7,at:.1});kitFx(u,u.m.reso?1:KIT_RULE.echoPower)}
  if(u.m.over){tb(u,'A',u.m.over,4);tb(u,'S',u.m.over,4)}
  u.t=Math.max(u.t,.3)}
-function kitBurst(u,f,T,main){const now=performance.now(),mk=(e,o,size,ex)=>{const s=fxPos(o);vfx.push(Object.assign({e,attr:u.el,t0:now,dur:280,x:s.x,y:s.y,size},ex))};
- if(f.who=='area')mk('magic_explosion',main,60+f.r*28);
- else if(f.who=='self')mk('ground_shockwave',u,60+f.r*34,{ground:1});
- T.slice(0,6).forEach(g=>mk(f.who=='lane'?'beam_muzzle_flash':'hit_spark',g,f.who=='lane'?52:44))}
-function kitGlow(u,a,e){const s=fxPos(a);vfx.push({e,attr:u.el,t0:performance.now(),dur:280,x:s.x,y:e=='ground_shockwave'?s.gy:s.y-6,size:48,rise:e=='heal_notes'?1:0,ground:e=='ground_shockwave'?1:0})}
+function kitBurst(u,f,T,main){const now=performance.now(),mk=(e,o,size,ex)=>{const s=fxPos(o);vfx.push(Object.assign({e,attr:u.el,t0:now,dur:460,x:s.x,y:s.y,size},ex))};
+ if(f.who=='area'){if(main){mk('magic_explosion',main,(60+f.r*28)*1.5,{dur:540});const p=fxPos(main);vfx.push({e:'ground_shockwave',attr:u.el,t0:now+50,dur:500,x:p.x,y:p.gy,size:(52+f.r*24)*1.45,ground:1})}}
+ else if(f.who=='self'){mk('ground_shockwave',u,(60+f.r*34)*1.55,{ground:1,dur:540});if(T.length)mk('hit_spark',u,62,{dur:440})}
+ else if(f.who=='front'&&main){const su=fxPos(u),sm=fxPos(main);vfx.push({e:'slash_arc',attr:u.el,t0:now,dur:420,x:(su.x+sm.x)/2,y:(su.y+sm.y)/2,size:88,flip:sm.x<su.x})}
+ T.slice(0,6).forEach((g,i)=>mk(f.who=='lane'?'beam_muzzle_flash':'hit_spark',g,f.who=='lane'?78:(f.who=='front'?70:62),{dur:f.who=='lane'?460:430,t0:now+i*22}))}
+function kitGlow(u,a,e){const s=fxPos(a),now=performance.now(),gr=e=='ground_shockwave';vfx.push({e,attr:u.el,t0:now,dur:500,x:s.x,y:gr?s.gy:s.y-6,size:e=='heal_notes'?70:80,rise:e=='heal_notes'?1:0,ground:gr?1:0});skillRing(a,now,gr?.85:.6)}
 function kitTick(u,dt){
  u.mp=Math.min(KITS[u.n].mana,(u.mp||0)+KIT_RULE.manaPerSec*(1+(u.m.mana||0))*dt);
  if(u.dev){u.dev.t-=dt;u.dev.a+=dt;while(u.dev&&u.dev.a>=1){u.dev.a-=1;const g=frontFoe(u);if(g){direct(u,g,atkVal(u)*u.dev.k);shot(u,g,'#ffd36b')}}if(u.dev.t<=0)u.dev=null}
  if(u.m.cc&&(u.ccT=(u.ccT||0)+dt)>=u.m.cc){const g=frontFoe(u);if(g){u.ccT=0;stun(g,1);say(g,'기절','#ffe27a')}}
- if(u.mp>=KITS[u.n].mana&&kitReady(u))cast(u)}
-function floatDraw(now){floats=floats.filter(o=>now-o.t0<900);for(const o of floats){const k=(now-o.t0)/900,a=o.o,[X,Y]=P(a.l+.5,a.y);x.globalAlpha=k<.7?1:(1-k)/.3;otext(o.txt,X,Y-40-k*10,8,o.c);x.globalAlpha=1}}
+ if(skillAuto&&u.mp>=KITS[u.n].mana&&kitReady(u))cast(u)}
+/* ===== v45: 스킬 마법진 · 스킬 배너 · 하단 스킬 바 (AUTO/MANUAL) · 마력 게이지 ===== */
+const SK_COL={불:'#ff6b3d',물:'#45b6ff',땅:'#9be05a',바람:'#7ef0d8'};
+const SK_COL2={불:'#ffd2a8',물:'#c8f0ff',땅:'#f2e08a',바람:'#d9fff5'};
+let castRings=[];
+function skillRing(o,t0,sc){if(typeof o!=='object'||o==null||o.l==null)return;castRings.push({l:o.l,y:o.y,attr:o.el,t0:t0||performance.now(),dur:560,sc:sc||1});if(castRings.length>28)castRings.shift()}
+function castRingDraw(now){if(!castRings.length)return;const keep=[];
+ for(const c of castRings){const el=now-c.t0;if(el<0){keep.push(c);continue}if(el>=c.dur)continue;keep.push(c);
+  const k=el/c.dur,[X,Y]=P(c.l+.5,c.y),a=SK_COL[c.attr]||'#ffe27a',b=SK_COL2[c.attr]||'#fff6cc',rr=(11+23*Math.sqrt(k))*c.sc,al=1-k;
+  x.save();x.globalCompositeOperation='lighter';x.translate(X,Y);x.scale(1,.55);
+  x.globalAlpha=al*.9;x.strokeStyle=a;x.lineWidth=1.8*(1-k*.45);x.beginPath();x.arc(0,0,rr,0,7);x.stroke();
+  x.globalAlpha=al*.66;x.strokeStyle=b;x.lineWidth=.85;x.beginPath();x.arc(0,0,rr*.64,0,7);x.stroke();
+  x.globalAlpha=al*.95;x.strokeStyle=a;x.lineWidth=1.1;
+  for(let i=0;i<6;i++){const an=k*1.4+i*1.0472;x.beginPath();x.moveTo(Math.cos(an)*rr*.72,Math.sin(an)*rr*.72);x.lineTo(Math.cos(an)*rr*.96,Math.sin(an)*rr*.96);x.stroke()}
+  if(k<.4){x.globalAlpha=(1-k/.4)*.4;x.fillStyle=b;x.beginPath();x.arc(0,0,rr*.92,0,7);x.fill()}
+  x.restore()}
+ castRings=keep}
+function faceHTML(n,fs){const h=HID[n]||{c:0,r:0};return `<span class="skFace" style="width:${fs}px;height:${fs}px;background-size:${fs*20}px ${fs*16}px;background-position:${-(h.c*2+.5)*fs}px ${-h.r*2*fs}px"></span>`}
+function skillBanner(u){const box=$('skillBanners');if(!box)return;if(typeof TUT!=='undefined'&&TUT.on)return;
+ const K=KITS[u.n],el=document.createElement('div');el.className='skBanner';el.style.setProperty('--el',SK_COL[u.el]||'#f5d57a');
+ el.innerHTML=faceHTML(u.n,22)+`<b>${u.n}</b><i>·</i><span class="skName">${K.skill}</span>`;
+ box.appendChild(el);while(box.children.length>3)box.removeChild(box.firstChild);
+ setTimeout(()=>{el.classList.add('out');setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el)},300)},1250)}
+const SKILL_AUTO_KEY='da_skill_auto_v45';
+let skillAuto=true;try{if(localStorage.getItem(SKILL_AUTO_KEY)==='0')skillAuto=false}catch(e){}
+let skillSig='',skillSlotEls=[];
+function skillModeUI(){const a=$('skAuto'),m=$('skManual');if(a)a.setAttribute('aria-pressed',String(skillAuto));if(m)m.setAttribute('aria-pressed',String(!skillAuto));const b=$('skillBar');if(b)b.classList.toggle('manual',!skillAuto)}
+function setSkillAuto(v){skillAuto=!!v;try{localStorage.setItem(SKILL_AUTO_KEY,skillAuto?'1':'0')}catch(e){}skillSig='';skillModeUI()}
+function skillDeny(u){const el=u&&u._skEl;if(!el)return;el.classList.remove('deny');void el.offsetWidth;el.classList.add('deny')}
+function skillTap(u){if(!u||phase!=='fight'||u.cur<=0)return;const K=KITS[u.n];
+ if((u.mp||0)<K.mana-1e-6){skillDeny(u);return}
+ if(kitReady(u)){cast(u);return}
+ skillDeny(u);say(u,'대상 없음','#ffe6a8')}
+function skillBarUpdate(){const bar=$('skillBar');if(!bar)return;
+ const inWorld=window.__HUB_ACTIVE||(window.__sceneManager&&__sceneManager.active&&__sceneManager.scene!=='off');
+ if(phase!=='fight'||(typeof TUT!=='undefined'&&TUT.on)||inWorld){if(bar.classList.contains('show'))bar.classList.remove('show');return}
+ const heroes=team.filter(u=>!u.basic);if(!heroes.length){if(bar.classList.contains('show'))bar.classList.remove('show');return}
+ if(!bar.classList.contains('show'))bar.classList.add('show');
+ const sig=heroes.map(u=>u.n+(u.cur>0?'+':'-')).join('|');
+ if(sig!==skillSig){skillSig=sig;skillSlotEls=[];const box=$('skillSlots');box.innerHTML='';
+  for(const u of heroes){const K=KITS[u.n],b=document.createElement('button');b.type='button';b.className='skSlot';b.style.setProperty('--el',SK_COL[u.el]||'#f5d57a');b.dataset.n=u.n;b.title=`${u.n} · [${K.skill}] — 마나 ${K.mana} · 누르면 발동`;b.innerHTML=faceHTML(u.n,32)+'<i class="skChg"></i>';b.onclick=()=>skillTap(u);u._skEl=b;skillSlotEls.push(b);box.appendChild(b)}}
+ for(const u of heroes){const el=u._skEl;if(!el)continue;const K=KITS[u.n],mpr=Math.min(1,(u.mp||0)/K.mana),full=mpr>=1-1e-6,dead=u.cur<=0,ready=!dead&&full&&kitReady(u);
+  const cls='skSlot'+(dead?' dead':(ready?' ready':(full?' full':'')));
+  const pc=Math.round(mpr*100);
+  if(el._cls!==cls){el._cls=cls;el.className=cls}
+  if(el._pc!==pc){el._pc=pc;const c=el._chg||(el._chg=el.querySelector('.skChg'));if(c)c.style.transform='scaleX('+(pc/100)+')';el.setAttribute('data-mp',pc);el.setAttribute('aria-label',`${u.n} ${K.skill} — 마력 ${pc}%`+(ready?' · 발동 가능':''))}}}
+if($('skAuto'))$('skAuto').onclick=()=>{if(typeof sfx==='function')sfx('click');setSkillAuto(true)};
+if($('skManual'))$('skManual').onclick=()=>{if(typeof sfx==='function')sfx('click');setSkillAuto(false)};
+skillModeUI();
+window.__v45={get skillAuto(){return skillAuto},setSkillAuto,cast,skillTap,get rings(){return castRings.length},get barShown(){return $('skillBar').classList.contains('show')},get key(){return SKILL_AUTO_KEY},get sig(){return skillSig},
+ slots(){return [...document.querySelectorAll('#skillSlots .skSlot')].map(e=>({n:e.dataset.n||'',cls:e.className,mp:+(e.getAttribute('data-mp')||0),label:e.getAttribute('aria-label'),title:e.title}))},
+ banners(){return [...document.querySelectorAll('#skillBanners .skBanner')].map(e=>({txt:e.textContent,out:e.classList.contains('out')}))},
+ rects(){const o={};for(const id of ['skillBar','skillMode','skillSlots','skillBanners','cvw','cw','mid','side','scroll','bar','go','sell','re','speed','pauseBtn','zoom','synbar','topLine','infoRow']){const e=$(id);if(!e)continue;const r=e.getBoundingClientRect();if(r.width||r.height)o[id]=[Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)]}return o}};
+function floatDraw(now){floats=floats.filter(o=>now-o.t0<900);for(const o of floats){const k=(now-o.t0)/900,a=o.o,[X,Y]=P(a.l+.5,a.y);x.globalAlpha=k<.7?1:(1-k)/.3;otext(o.txt,X,Y-50-k*10,8.5,o.c);x.globalAlpha=1}}
 /* 최종 보스를 놓치면 교문 체력과 상관없이 패배 (중간 보스는 교문 피해만) */
 function bossLost(k,why){loseWhy=`${k}: ${why}`}
 function step(dt){
@@ -1973,7 +2068,7 @@ function foeFrame(f,S,now){
 }
 function draw(){
  x.setTransform(1,0,0,1,0,0);x.fillStyle='#1d2b26';x.fillRect(0,0,cv.width,cv.height);
- x.setTransform(2*Z,0,0,2*Z,-2*Z*VX,-2*Z*VY);drawBG();lanePreview();const now=performance.now();if(typeof TUT!=='undefined')TUT.drawBG(x,now);fxUpdate(now);fxDraw('ground',now);
+ x.setTransform(2*Z,0,0,2*Z,-2*Z*VX,-2*Z*VY);drawBG();lanePreview();const now=performance.now();if(typeof TUT!=='undefined')TUT.drawBG(x,now);fxUpdate(now);fxDraw('ground',now);if(phase=='fight')castRingDraw(now);
  if(sel&&phase=='set')for(let r=ZONE;r<ROWS;r++)for(let l=0;l<COLS;l++)if(!team.some(u=>u.l==l&&u.row==r))poly([P(l,r),P(l+1,r),P(l+1,r+1),P(l,r+1)],'#f2c14e22','#f2c14e',1.2);
  if(drag){const [l,r]=tile(drag.px,drag.py);if(l>=0&&l<COLS&&r>=ZONE&&r<ROWS)poly([P(l,r),P(l+1,r),P(l+1,r+1),P(l,r+1)],'#f2c14e33','#f2c14e',1.6)}
  const list=[...team.map(o=>[o.l+.5+o.y,o,1]),...foes.map(o=>[o.l+.5+o.y,o,0])].sort((m,n)=>m[0]-n[0]);
@@ -2004,13 +2099,14 @@ function draw(){
    else{u._lf=-1;x.scale(K,K);x.imageSmoothingEnabled=false;x.drawImage(HA,hi.c*112,(hi.r+(UNIT_VIEW==='sw'?0:1))*112,112,112,-hs/2,10-hs*494/512+bob,hs,hs)}
   }else{x.fillStyle=COL[u.el];x.fillRect(-6,-18,12,16)}
   x.restore();
+  if(u.castG){const __ge=now-u.castG.t0;if(__ge<0||__ge>=u.castG.dur)u.castG=null;else{const __gk=__ge/u.castG.dur;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=(1-__gk)*.72;const __gg=x.createRadialGradient(px,py-12,1,px,py-12,16+9*__gk);__gg.addColorStop(0,SK_COL2[u.el]||'#fff6cc');__gg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=__gg;x.beginPath();x.ellipse(px,py-12,13+7*__gk,17+9*__gk,0,0,7);x.fill();x.restore()}}
   const top=py-54*K-2;x.globalAlpha=dead?.25:1;
   if(u.sh>0){x.strokeStyle='#6fe3ff';x.lineWidth=1.2;x.beginPath();x.ellipse(px,py-8,10,14,0,0,7);x.stroke()}
   if(u.mossT>0){x.fillStyle='#7ee06a';x.beginPath();x.arc(px+10,py-10,1.8,0,7);x.fill()}
-  if(fight){x.fillStyle='#000a';x.fillRect(px-10.5,top-3.5,21,3.5);x.fillStyle='#7ee06a';x.fillRect(px-10,top-3,20*Math.max(0,u.cur/maxHp(u)),2.5);x.fillStyle='#000a';x.fillRect(px-10.5,top,21,2.4);x.fillStyle='#5aa9ff';x.fillRect(px-10,top+.2,20*Math.min(1,(u.mp||0)/KITS[u.n].mana),1.7);if(u.dev){x.fillStyle='#ffd36b';x.fillRect(px+8,py-3,5,5);x.fillStyle='#3a2a12';x.fillRect(px+9.5,py-5,2,4)}{let sx=px+13;for(const[t,c]of[[u.brT,'#ff7a2a'],[u.slT,'#5b8cff'],[u.stunT,'#ffe27a']])if(t>0){x.fillStyle='#000a';x.fillRect(sx-2.6,top-4.6,5.2,5.2);x.fillStyle=c;x.fillRect(sx-1.8,top-3.8,3.6,3.6);sx+=5.6}}otext(S[u.star-1],px,top-5,7,'#f2c14e')}
+  if(fight){const __h=!u.basic,__bw=__h?26:23,__hh=__h?3.4:3.1,__hm=__h?3.0:2.7,__fg=.6,__pd=.75,__fh=__pd*2+__hh+__fg+__hm,__bx=px-__bw/2,__ft=top+3.4-__fh,__mr=Math.min(1,(u.mp||0)/KITS[u.n].mana),__full=__mr>=1-1e-6,__pu=__full?(.5+.5*Math.sin(now/130)):0;x.fillStyle='rgba(7,12,22,.86)';x.fillRect(__bx-__pd,__ft-__pd,__bw+__pd*2,__fh);if(__full){x.save();x.shadowColor='#8fe9ff';x.shadowBlur=3+3*__pu;x.strokeStyle='rgba(255,226,122,'+(.72+.28*__pu)+')';x.lineWidth=__h?1:.85;x.strokeRect(__bx-__pd,__ft-__pd,__bw+__pd*2,__fh);x.restore()}else{x.strokeStyle=__h?'rgba(245,213,122,.82)':'rgba(150,170,205,.55)';x.lineWidth=.7;x.strokeRect(__bx-__pd,__ft-__pd,__bw+__pd*2,__fh)}x.fillStyle='#2a1516';x.fillRect(__bx,__ft,__bw,__hh);const __hw=__bw*Math.max(0,Math.min(1,u.cur/maxHp(u)));x.fillStyle='#7ee06a';x.fillRect(__bx,__ft,__hw,__hh);x.fillStyle='rgba(255,255,255,.28)';x.fillRect(__bx,__ft,__hw,.8);const __my=__ft+__hh+__fg;x.fillStyle='#0c2748';x.fillRect(__bx,__my,__bw,__hm);const __mg=x.createLinearGradient(__bx,0,__bx+__bw,0);__mg.addColorStop(0,__full?'#49c9ff':'#2f8fff');__mg.addColorStop(1,__full?'#fff3a8':'#70dcff');x.fillStyle=__mg;x.fillRect(__bx,__my,__bw*__mr,__hm);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(__bx,__my,__bw*__mr,.7);if(__full){x.fillStyle='rgba(255,244,180,'+(.22+.38*__pu)+')';x.fillRect(__bx,__my,__bw,__hm);const __gx=__bx+__bw+__pd,__gy=__ft-__pd;x.fillStyle='rgba(255,246,190,'+(.35+.6*__pu)+')';x.beginPath();x.moveTo(__gx,__gy-2.6-__pu*1.2);x.lineTo(__gx+.9,__gy);x.lineTo(__gx,__gy+2.6+__pu*1.2);x.lineTo(__gx-.9,__gy);x.closePath();x.fill()}let sx=px+__bw/2+__pd+2.8;for(const[t,c]of[[u.brT,'#ff7a2a'],[u.slT,'#5b8cff'],[u.stunT,'#ffe27a']])if(t>0){x.fillStyle='#000a';x.fillRect(sx-2.7,__ft-1.4,5.4,5.4);x.fillStyle=c;x.fillRect(sx-1.9,__ft-.6,3.8,3.8);sx+=5.8}if(u.dev){x.fillStyle='#000a';x.fillRect(sx-2.7,__ft-1.4,5.4,5.4);x.fillStyle='#ffd36b';x.fillRect(sx-1.5,__ft-.2,3,3)}otext(S[u.star-1],px,__ft-1.3,__h?7.5:7,'#f2c14e')}
   else{otext(S[u.star-1],px,top-2,7,'#f2c14e');otext(u.n,px,py+10,6.5,'#fff')}
   x.globalAlpha=1}
- fxDraw('front',now);comboDraw(now);floatDraw(now);
+ fxDraw('front',now);comboDraw(now);floatDraw(now);skillBarUpdate();
  if(!(VFX.complete&&VFX.naturalWidth))for(const s of shots){const [ax,ay]=P(s.a.l+.5,s.a.y),[zx,zy0]=P(s.z.l+.5,s.z.y),zy=zy0-(s.z.h||44)*K*.5,ay2=ay-18;x.strokeStyle=s.c;x.lineWidth=2;x.beginPath();if(s.a.range<2){x.strokeStyle='#fff';x.lineWidth=2.4;x.arc(zx,zy,9,-2.4,-.6)}else{x.moveTo(ax,ay2);x.lineTo(zx,zy)}x.stroke();x.fillStyle=s.c;x.globalAlpha=.6;x.beginPath();x.arc(zx,zy,1.5+3*(1-s.t/.12),0,7);x.fill();x.globalAlpha=1}
  if(phase=='end'){x.setTransform(2,0,0,2,0,0);x.fillStyle='#000a';x.fillRect(0,100,440,100);x.font='bold 28px system-ui';x.textAlign='center';x.fillStyle='#fff';x.fillText(loseWhy?'패배':gate>0?(round>=STAGES.length?'프롤로그 클리어!':'학교를 지켜냈어요!'):'교문이 뚫렸어요',220,loseWhy?146:160);if(loseWhy){x.font='bold 15px system-ui';x.fillStyle='#ffd9a0';x.fillText(loseWhy,220,174)}}
  if(typeof TUT!=='undefined'&&TUT.on)TUT.drawFx(x)
@@ -4597,13 +4693,13 @@ wireTitleUI();
 
 loadOpts();reset();fit();showTitle();applyOrient();try{syncSfxBtn()}catch(e){}requestAnimationFrame(loop);
 </script>
-<script src="hub_v41.js?v=44"></script>
+<script src="hub_v41.js?v=45"></script>
 <script src="sfx/sfx_engine_v42.js?v=42"></script>
 <script>DA_SFX.configure({base:'sfx/'});</script>
 <script>
-/* v44 로더 후크 — 기본 진입(?v=44 또는 일반 접속)에서 새 대형 스크롤 월드(v44)를 바로 띄운다 · ?world=v42 이면 기존 v42 광장 그대로(롤백) */
+/* v44 로더 후크 — 기본 진입(또는 일반 접속)에서 새 대형 스크롤 월드(v44)를 바로 띄운다 · ?world=v42 이면 기존 v42 광장 그대로(롤백) · v45: 캐시 버스터 ?v=45 */
 (function(){try{var q=new URLSearchParams(location.search);if(q.get('world')==='v42')return;window.__V43_DEBUG=(q.get('debug')==='1');
-var load=function(src,next){var s=document.createElement('script');s.src=src+'?v=44';s.onload=next;s.onerror=function(){console.error('[v43] 스크립트 로드 실패',src)};document.body.appendChild(s)};
+var load=function(src,next){var s=document.createElement('script');s.src=src+'?v=45';s.onload=next;s.onerror=function(){console.error('[v43] 스크립트 로드 실패',src)};document.body.appendChild(s)};
 load('data/hub_world_data.js',function(){load('scene_manager.js',function(){load('hub_world.js',function(){if(window.__sceneManager)window.__sceneManager.boot()})})});
 }catch(e){console.error('[v43] 로더 오류',e)}})();
 </script>
