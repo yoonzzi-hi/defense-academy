@@ -2,11 +2,57 @@
 
 > **제미나이 · 지피티 · 클로드 공용 마스터 문서 (3사 AI 공용 허브)**
 > 이 문서 하나만 먼저 읽으면 현재 버전·확보 에셋·남은 할 일·핵심 규칙이 전부 파악됩니다.
-> 마지막 갱신: **2027-01-01** · 갱신자: 피클(v45 — 선명한 체력·마력 게이지 · 속성별 큰 스킬 이펙트/마법진/스킬 배너 · 하단 자동/수동 스킬 바 · v44 허브 월드 그대로 유지)
+> 마지막 갱신: **2027-01-01** · 갱신자: 피클(v45 유지 + HD-2D 광장 파일럿 `?world=hd2d` 배포 — Three.js r188 · 새 그림 0장 · 기본 접속 v45 그대로·`?world=v42` 롤백 유지)
 >
 > **이 문서의 사본 2곳 (같은 내용):**
 > - Google Drive 공용 허브 루트: `디펜스 아카데미 허브 / 00_PROJECT_STATUS.md`
 > - GitHub 미러: https://github.com/yoonzzi-hi/defense-academy/blob/main/docs/PROJECT_STATUS.md
+
+---
+
+## ✨ HD-2D 광장 파일럿 `?world=hd2d` (2027-01-01) — **배포 완료 · 기본 접속은 v45 그대로, `?world=hd2d` 일 때만 Three.js HD-2D**
+
+| 항목 | 내용 |
+|---|---|
+| 상태 | **배포 완료** — GitHub Pages `main` 반영 (코드 커밋 `03937a4`, Pages 빌드 `built`·커밋 `03937a4`) · 직전 `1f47bbd` |
+| 라이브 | 기본(2D v45): https://yoonzzi-hi.github.io/defense-academy/ · HD-2D 파일럿: https://yoonzzi-hi.github.io/defense-academy/?world=hd2d · 디버그 HUD: `?world=hd2d&debug=1` · 낮: `?world=hd2d&time=day` · 롤백: `?world=v42` |
+| 설계 근거 | 클로드 턴 22 HD-2D 상의 `downloads/defense-academy/hd2d-consult/claude_turn22_hd2d.md` 추천 1번(C안 1단계 광장 파일럿) · 윤찌 님 확정 |
+| 검증 | `downloads/defense-academy/hd2d-pilot/verify_hd2d.py` — **로컬 PASS 22/22 · FAIL 0 · 콘솔 에러 0 · HTTP 404 0** (`hd2d_results.json`) |
+| 라이브 검증 | `downloads/defense-academy/hd2d-pilot/live_check_hd2d.py` — **PASS 7/7 · FAIL 0** · 라이브 12파일 sha256 로컬 일치 · 콘솔 0 · 404 0 (`live_check_hd2d_results.json` · `hd2d_live_*.png`) |
+| 신설 파일 | `vendor/three_da_r188.min.js` **553,000 B · gzip 137,518 B**(라이브 gzip 전송 139,603 B) + `vendor/three_da_r188.LICENSE.txt`(MIT) · `data/hd2d_config.js` 5,398 B(gzip 2,297 B) · `hub_render3d.js` 41,918 B(gzip 13,555 B) · `assets/world_v44/heroes40_rig8_C_4032.webp` 444,570 B |
+| 수정 파일 | `hub_world.js` (+207/−9 → 149,243 B — HD 렌더 경로 분기·오버레이·project/pick) · `index.html` (+5/−1 → 1,768,899 B — `?world=hd2d` 일 때만 3D 3파일 동적 로드) · `scene_manager.js`·`data/hub_world_data.js`·`world_assets.json`·`hub_v41.js` **변경 0** |
+| 무수정 | 전투 화면 · 기숙사 내부 · `data/hero_kits.js`·`data/basic_kits.js` · `sfx/` · `assets/world_v43/` · `assets/world_v44/heroes40_rig8_C.webp`·`ground_world.webp` · 새 그림 **0장**(이미지 생성 0) |
+| 추가 다운로드 | 기본 v45 접속 시 HD-2D 파일 요청 **0건·0바이트** · `?world=hd2d` 시 JS 3파일 gzip 합계 **155,597 B**(로컬 gzip 153,352 B, ≤500KB) + 아틀라스 재배열본 444,570 B(이미지) |
+
+### HD-2D 파일럿에서 만든 것 (클로드 턴 22 §3-2·§3-3 값)
+
+1. **좌표·카메라** — 1m=월드 48px · `X=x/48` · `Z=y/48/sin40°` · 세운 판 높이 `h/48/cos40°` · 내려보는 각 40° · 시야각 22° · 카메라 거리 38.6m(넓게 보기 ÷0.85). 지면은 기존 `ground_world.webp`(3200×2000) 그대로, 그 바깥은 어두운 숲 바닥 판+안개로 빈 느낌 완화.
+2. **영웅 아틀라스 무손실 재배열** — `heroes40_rig8_C.webp`(896×8960) → **`heroes40_rig8_C_4032.webp`(4032×2016·36열×18행·112px)** 로컬 Pillow lossless WebP 재배열(`idx=row*8+col → (idx%36, idx//36)`). 640칸 RGBA **완전 일치(불일치 0)** · 빈 8칸 알파 0 · 원본은 그대로. WebGL2 `MAX_TEXTURE_SIZE ≤ 4096` 안전.
+3. **렌더러 `hub_render3d.js`** — `init/draw/project/pick/resize/dispose`. 아래 새 WebGL 캔버스(`#worldCanvas3d`)에 바닥·건물/나무/소품 빌보드(같은 줄 겹침 미세 깊이 오프셋)·지휘관(정지본/C안 8F 걷기)·NPC·영웅(정지 아틀라스/8F 리깅)·접지 그림자. 위 기존 `worldCanvas`(투명)에 포탈 링·이름표·말풍선·힌트·미니맵·HUD 를 `project(x, y, 높이)` 로 투영해 그린다. 재질: 배경 `LinearFilter`·캐릭터 `NearestFilter`·`alphaTest 0.5` · 배경 원래색 ×0.55(황혼)·캐릭터 ×0.85(얼굴 어두움 방지).
+4. **빛** — 기본 **황혼(dusk)** + **낮(day)** 전환 버튼(HUD `☀️ 낮/🌙 황혼`, `?time=day` 지원). 해 `#FFAE72` 세기 1.15 · 그림자 맵 **1024**(유일한 실시간 그림자·지면만 받음) · 하늘빛 푸른 보라 0.58 · 등불은 지휘관과 가까운 **4개만** `#FFB060` 거리 7m **그림자 없음** + 가산 글로우 빌보드.
+5. **후처리** — 내부 해상도 최대 **1280×720** · `BokehPass` 미사용 **커스텀 깊이 기반 DOF**(지휘관 앞뒤 3.2m 또렷 · 12탭) · Bloom(문턱 0.72 · 세기 0.38) · 안개(지휘관보다 6m 뒤부터).
+6. **시야 가림** — 2D 원본 좌표는 그대로 두고, HD 렌더 층에서 카메라·지휘관 사이에 들어온 `fadeWhenBehind` 오브젝트(남쪽 벚나무 2그루 포함)를 화면 겹침 판정으로 0.30까지 부드럽게 반투명화.
+7. **디버그·자동 품질** — `?world=hd2d&debug=1` 에서 미니맵 아래 좌측에 `FPS avg/cur · p95 ms · GPU renderer · 내부 해상도 · draw calls · 품질 단계 · 효과 S/D/B/F/L` 표시(기존 `#dbgPanel` 숨김). 첫 3초 측정 후 느리면 **DOF → Bloom → Shadow** 순으로 끄고 HUD 에 표시. `shadow=0&dof=0&bloom=0&fog=0&lights=0` 각각 개별 토글, `q=high` 로 자동 조절 고정.
+8. **자동 2D 폴백** — WebGL 초기화 실패·컨텍스트 손실 시 예외 없이 기존 2D 렌더러로 자동 복귀(검증 L14·L15 PASS).
+9. **최소 수정 3곳** — `hub_world.js`: ① `render()` → 장면(`render2D`/`hdRender`)·오버레이 분리 ② 이름표·말풍선 위치 `project(x,y,높이)` ③ `onTap()` 좌표 `pick(화면x, 화면y)`. 충돌·A*·포탈·대화·저장 불변.
+
+### HD-2D 파일럿 검증 요약 (`verify_hd2d.py` — PASS 22/22 · FAIL 0)
+- 정적 V01~V05: vendor gzip 137,518 B·JS 추가 합계 gzip ≤500KB · MIT 라이선스 유지 · 기존 에셋·전투 파일 무수정 · 아틀라스 4032 무손실(불일치 0) · 비교 이미지 `hd2d_pilot_vs_v45.png`
+- 회귀 L01~L02: 기본 v45 (Three/HD 파일 요청 **0건** · 106 오브젝트 · 리깅 896×8960 · 콘솔 0 · 404 0) · `?world=v42` 롤백(타이틀→광장 6포탈)
+- HD 런타임 L03~L09: 광장(황혼) · 본관 앞 · 낮 전환 버튼·`?time=day` · `debug=1` HUD · 영웅 10~14·NPC 2 표시·이름표 `project` 정렬 · **탭 이동 오차** 왕복 `project↔pick` 0.00px · A* 경로 끝 0.00px · 도착 4.29px(≤16px) · 발터 탭→대화 모달 · 영웅 말풍선 오버레이
+- 모바일 L09~L10: 가로 915×412(내부 915×412·버튼 한 줄·가로 넘침 0) · 세로 412×915 `#rot` 회전 안내
+- 효과 L11~L13: 개별 토글 5종 모두 해당 플래그만 false · 전체 off `-----` · 자동 품질 `SDBFL→S-BFL→S--FL→---FL` 순서 확인
+- 폴백 L14~L15: WebGL 차단 시 2D 렌더 지속 · `webglcontextlost` 후 2D 자동 복귀
+- 캡처(`downloads/defense-academy/hd2d-pilot/`): `hd2d_pilot_vs_v45.png`(v45·황혼 광장·본관 앞·낮 4단) · `hd2d_plaza_dusk.png` · `hd2d_mainhall_front.png` · `hd2d_day_toggle.png` · `hd2d_debug_hud_day.png` · `hd2d_talk_hero_bubble.png` · `hd2d_mobile_915x412_debug.png` · `hd2d_mobile_portrait_rot.png` · `hd2d_effects_all_off.png` · `hd2d_auto_quality_after.png` · `hd2d_fallback_2d.png` · `hd2d_contextlost_fallback_2d.png` · `v45_hub_regression.png` · `v42_rollback.png`
+
+### HD-2D 파일럿 한계 · 남은 이슈
+- **폰 실기기 미검증(최종 합격 판정 대기)** — 헤드리스 SwiftShader 측정(FPS 10~16 · p95 180~650ms)은 실기기 폰 성능 근거가 아니다. 윤찌 님 안드로이드 폰 크롬에서 `?world=hd2d&debug=1` 을 열어 광장을 한 바퀴 돌고 HUD(FPS·p95·GPU·품질)가 보이는 캡처를 받아야 1단계 합격 여부를 정한다. 자동 품질이 느린 기기에서 DOF→Bloom→Shadow 순으로 끈다.
+- **추가 다운로드 총량** — JS 3파일 gzip 155,597 B(≤500KB) + 아틀라스 재배열본 444,570 B(이미지, webp 재압축 불가) = 약 600KB. 기본 v45 접속은 0바이트 추가.
+- **벚나무 가림** — 남쪽 벚나무 2그루는 HD 층에서 지휘관을 가리면 0.30 반투명(2D 좌표 불변). 시작 위치에서는 두 그루가 지휘관 몸통을 완전히 덮지 않아 페이드가 약하게 시작된다(이동 시 적용 확인).
+- **가로등 기울기** — 시야각 22°에서도 화면 양옆 가로등이 가장자리에서 살짝 기운다(미조치, 최소 조치 단계).
+- **외곽 빈 공간** — 어두운 자연색 숲 바닥 판+안개로 완화했고 외곽 숲 그림은 0장(필요 시 4단계 선택 1장).
+- **건물은 아직 평면 판** — 계단 단차·옆면 입체는 클로드 계획 3단계 과제. 먼지·반딧불·물 반짝임은 4단계 과제.
+- 이름표·말풍선은 기존 2D 캔버스 오버레이를 `project` 로 투영해 그대로 재사용하므로 화면 가장자리에서는 2D 와 같은 방식으로 잘릴 수 있다.
 
 ---
 
@@ -649,6 +695,7 @@
 | 2026-12-27 | **v39** | **`?debug=1` FPS·전투 로그 JSON 디버그 패널 + WCAG 색 대비 자동검사·보정(tier-1 변수·판매 버튼·리롤 버튼·일반병 아이콘) + `ch1_01~04` 12참조 확인(삭제 보류)** — 상세 2-17 |
 | 2026-12-28 | **v40** | **가로 전용 전환(세로 CSS 15블록·분기·세로 에셋 5장 archive 제거, `#rot` 회전 오버레이+Loop 정지, `⛶ 전체화면 · 가로 고정`, manifest+아이콘 192/512) + 1장 스토리 정합(`data/story_ch1.js` 분리, 1-2 「흑백의 교정」, 1-3 오작동하는 홀로그램+엘라, 1-4 네 가지 색 하나의 팀+잿빛 문지기 HP 900+브란·라비+에필로그, 임시 1-5 통합+`loadSnap` v29 shim, 영웅 유실 0)** — 상세 2-18 |
 | 2026-12-31 | **v44** | **C안 8F 지휘관·영웅 40명 리깅 + 새 광장·잔디·연못 지형 + 실월드 미니맵/확대지도 (`1d953da`)** — 상세는 상단 v44 절 (검증 37/37 · 라이브 11/11) |
+| 2027-01-01 | **HD-2D 파일럿** | **`?world=hd2d` 광장 파일럿 배포 (`03937a4`)** — Three.js 0.188.0 트리셰이킹 번들(gzip 137.5KB) · 영웅 아틀라스 4032×2016 무손실 재배열 · 황혼/낮·해 그림자·등불 4개·커스텀 DOF/Bloom/안개·자동 품질·2D 폴백 · 새 그림 0장 · 기본 v45·`?world=v42` 그대로 — 상세는 상단 HD-2D 절 (로컬 22/22 · 라이브 7/7) |
 
 ---
 
