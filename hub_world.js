@@ -19,6 +19,7 @@
   'use strict';
   var qs = new URLSearchParams(location.search);
   if (qs.get('world') === 'v42') return;                 /* ?world=v42 이면 기존 v42 광장(롤백) — 기본은 v43b 월드 */
+  var HD_ON = qs.get('world') === 'hd2d';                /* HD-2D 광장 파일럿(?world=hd2d) — 이때만 WebGL 렌더러 사용, 기본 v45·v42 는 2D 그대로 */
   var WD = window.DA_WORLD_DATA;
   if (!WD) { console.error('[world_v43] data/hub_world_data.js 가 필요합니다'); return; }
 
@@ -129,6 +130,7 @@
   var promptBox = $id('worldPrompt'), promptBtn = $id('worldPromptBtn');
   var joyEl = $id('worldJoy');
   var bigCanvas = $id('worldBigMapCanvas'), bigCtx = bigCanvas.getContext('2d');
+  var HDR = null;   /* HD-2D(?world=hd2d) 활성 시 window.DAHd2d, 초기화 실패·컨텍스트 손실 시 null → 2D 자동 폴백 */
 
   /* ---------------------------------------------------------------- 데이터 준비 */
   var OBJ = WD.objects.map(function (o) {
@@ -1176,6 +1178,10 @@
 
   function onTap(lx, ly) {
     if (S.modal || S.bigMap || S.transitioning) return;
+    if (HDR && HDR.active) {                    /* HD-2D: 화면 좌표 → 월드 좌표는 렌더러의 pick(화면x, 화면y) */
+      var hp = HDR.pick(lx, ly);
+      if (hp) { onTapWorld(hp.x, hp.y); return; }
+    }
     var wx = S.cam.x + lx / S.zoom, wy = S.cam.y + ly / S.zoom;
     onTapWorld(wx, wy);
   }
@@ -1892,7 +1898,7 @@
     ctx.restore();
   }
 
-  function render(now) {
+  function render2D(now) {
     DC = 0; bakedThisFrame = 0;
     var dpr = S.dpr, cw = S.cw, ch = S.ch, z = S.zoom;
     var cx = rnd(S.cam.x), cy = rnd(S.cam.y);
@@ -2080,6 +2086,190 @@
     drawHudScreen(now);
   }
 
+  /* ---------------------------------------------------------------- HD-2D 렌더 경로 (?world=hd2d)
+     · render() 는 장면(WebGL)과 오버레이(이름표·말풍선·포탈링·HUD)를 나눠 그린다.
+     · 아래 2D render2D() 는 기본 v45·?world=v42·WebGL 실패 폴백에서 그대로 쓰인다. */
+  function render(now) {
+    if (HDR && HDR.active) { hdRender(now); return; }
+    render2D(now);
+  }
+  function initHd() {
+    if (!HD_ON || HDR) return HDR;
+    var M = window.DAHd2d; if (!M) return null;
+    var ok = false;
+    try {
+      ok = M.init({
+        canvas2d: canvas,
+        getObjects: function () { return OBJ; },
+        getImage: function (k) { return IMG[k]; },
+        getGroundImage: function () { return IMG.ground_world; },
+        getAtlasEl: function () { return ATLAS; },
+        getChar: function (k) { return CHAR[k]; },
+        getCommander: function () { return CHAR.commander; },
+        onContextLost: function () { hdFallback(); }
+      });
+    } catch (e) { ok = false; }
+    if (ok) {
+      HDR = M;
+      try { var hst = document.createElement('style'); hst.id = 'hd2dStyle'; hst.textContent = '#dbgPanel{display:none!important}'; document.head.appendChild(hst); } catch (e) { }
+      var top = $id('worldTop');
+      if (top && !$id('worldTimeBtn')) {
+        var tb = document.createElement('button');
+        tb.type = 'button'; tb.id = 'worldTimeBtn';
+        tb.textContent = (M.getTime() === 'day' ? '🌙 황혼' : '☀️ 낮');
+        tb.title = '시간대 전환 (황혼 ↔ 낮)';
+        tb.addEventListener('click', function (e) {
+          blurBtn(e);
+          var t = (HDR ? HDR.toggleTime() : 'dusk');
+          tb.textContent = (t === 'day' ? '🌙 황혼' : '☀️ 낮');
+          playSfx('click');
+        });
+        top.insertBefore(tb, top.firstChild);
+      }
+    } else { HDR = null; }
+    return HDR;
+  }
+  function hdFallback() {
+    HDR = null;
+    try { var b = $id('worldTimeBtn'); if (b && b.parentNode) b.parentNode.removeChild(b); } catch (e) { }
+  }
+  function hdFrame(now) {
+    return {
+      now: now, cw: S.cw, ch: S.ch, dpr: S.dpr, zoom: S.zoom,
+      camX: S.cam.x, camY: S.cam.y, visW: S.visW, visH: S.visH,
+      px: S.px, py: S.py, pBase: S.base, pFlip: S.flip, moving: S.moving, animT: S.animT, curSpeed: S.curSpeed,
+      heroes: S.heroes, npcs: NPCS
+    };
+  }
+  function hdPortalPoly(p, k) {
+    var pts = [], N = 40, lim = (k == null ? N : Math.max(1, Math.round(N * k)));
+    for (var i = 0; i <= lim; i++) {
+      var a = -Math.PI / 2 + (i / N) * Math.PI * 2;
+      var q = HDR.project(p.x + Math.cos(a) * p.rx, p.y + Math.sin(a) * p.ry, 0);
+      pts.push([q.x, q.y]);
+    }
+    return pts;
+  }
+  function hdTracePoly(pts) {
+    ctx.beginPath();
+    for (var i = 0; i < pts.length; i++) { if (i === 0) ctx.moveTo(pts[i][0], pts[i][1]); else ctx.lineTo(pts[i][0], pts[i][1]); }
+  }
+  function hdDrawPortal(p, now) {
+    var pulse = 0.72 + 0.28 * Math.sin(now / 1000 * Math.PI * 2 / 1.2);
+    var a = pulse, col = p.locked ? '#c2b393' : (p.color || '#ffd36b');
+    var outer = hdPortalPoly(p, null);
+    ctx.save();
+    ctx.globalAlpha = a * 0.55; ctx.strokeStyle = '#120d08'; ctx.lineWidth = 8; hdTracePoly(outer); ctx.stroke();
+    ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 4; hdTracePoly(outer); ctx.stroke();
+    ctx.globalAlpha = a * 0.20; ctx.fillStyle = col; hdTracePoly(outer); ctx.fill();
+    ctx.globalAlpha = a * 0.9; ctx.lineWidth = 2.5; hdTracePoly(hdPortalPoly({ x: p.x, y: p.y, rx: p.rx * 0.58, ry: p.ry * 0.58 }, null)); ctx.stroke();
+    var c = HDR.project(p.x, p.y, 0);
+    if (!p.locked && c.ok) {
+      ctx.globalAlpha = a; ctx.fillStyle = col;
+      ctx.beginPath(); ctx.moveTo(c.x, c.y - 11); ctx.lineTo(c.x - 9, c.y + 1); ctx.lineTo(c.x + 9, c.y + 1); ctx.closePath(); ctx.fill();
+    }
+    var dw = S.dwell[p.id] || 0;
+    if (dw > 0 && !p.locked) {
+      var k = Math.min(1, dw / PRULE.dwell);
+      ctx.globalAlpha = 0.95; ctx.strokeStyle = '#fff7d6'; ctx.lineWidth = 5;
+      hdTracePoly(hdPortalPoly(p, k)); ctx.stroke();
+    }
+    ctx.restore();
+    var lp = HDR.project(p.x, p.y - p.ry - 14, 0);
+    drawPillLabel((p.locked ? '🔒 ' : '') + p.label, lp.x, lp.y + 14, col);
+    DC += 2;
+  }
+  function hdOffset(wx, wy, hpx, fn) {
+    var pt = HDR.project(wx, wy, hpx);
+    if (!pt.ok) return;
+    ctx.save(); ctx.translate(pt.x - wx, pt.y - (wy - hpx)); fn(); ctx.restore();
+  }
+  function hdRender(now) {
+    DC = 0; bakedThisFrame = 0;
+    var ok = HDR.draw(now, hdFrame(now));
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!ok) { ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); drawHudScreen(now); return; }
+    ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    var cw = S.cw, ch = S.ch, cx = rnd(S.cam.x), cy = rnd(S.cam.y), z = S.zoom;
+    var visW = cw / z, visH = ch / z;
+    var vx0 = cx, vy0 = cy, vx1 = cx + visW, vy1 = cy + visH;
+
+    /* 1) 포탈 링(지면 마커) + 탭 목표 링 — HD 활성 시 project 로 화면에 투영 */
+    for (var pi = 0; pi < PORTALS.length; pi++) {
+      var p = PORTALS[pi];
+      if (p.x + p.rx < vx0 - 120 || p.x - p.rx > vx1 + 120 || p.y + p.ry < vy0 - 80 || p.y - p.ry > vy1 + 200) continue;
+      hdDrawPortal(p, now);
+    }
+    if (S.tapRing) {
+      var q = HDR.project(S.tapRing.x, S.tapRing.y, 0);
+      if (q.ok) {
+        var tk = Math.min(1, (now - S.tapRing.t0) / 520);
+        ctx.save(); ctx.globalAlpha = 1 - tk; ctx.strokeStyle = '#ffe58f'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(q.x, q.y, 10 + tk * 18, (10 + tk * 18) * 0.55, 0, 0, 6.2832); ctx.stroke(); ctx.restore();
+        DC++;
+      }
+    }
+
+    /* 2) 이름표·상호작용 힌트·말풍선 — HD 활성 시 project(높이) 로 위치 계산 */
+    for (var hk = 0; hk < S.heroes.length; hk++) {
+      var h2 = S.heroes[hk];
+      if (h2.x < vx0 - 60 || h2.x > vx1 + 60 || h2.y < vy0 - 20 || h2.y > vy1 + 120) continue;
+      var activeH = !!(S.near && S.near.kind === 'hero' && S.near.ref === h2);
+      hdOffset(h2.x, h2.y, 108, function () { drawHeroName(h2, activeH); });
+      if (activeH && !S.modal && !S.talk) hdOffset(h2.x, h2.y, 128, function () { drawHintBadge('💬 말 걸기', h2.x, h2.y - 128); });
+    }
+    for (var nk = 0; nk < NPCS.length; nk++) {
+      var n2 = NPCS[nk];
+      if (n2.x < vx0 - 80 || n2.x > vx1 + 80 || n2.y < vy0 - 40 || n2.y > vy1 + 140) continue;
+      var active2 = !!(S.near && S.near.kind === 'npc' && S.near.ref === n2);
+      hdOffset(n2.x, n2.y, 100, function () { drawNameTag(n2.name, n2.x, n2.y - 100, active2); });
+      if (active2 && !S.modal) hdOffset(n2.x, n2.y, 126, function () { drawHintBadge('💬 대화', n2.x, n2.y - 126); });
+    }
+    for (var bk = 0; bk < S.heroes.length; bk++) {
+      var hb = S.heroes[bk];
+      if (!hb.say) continue;
+      var talkOnH = !!(S.talk && S.talk.ref === hb);
+      if (!talkOnH && now >= hb.sayUntil) { hb.say = null; continue; }
+      if (hb.x < vx0 - 120 || hb.x > vx1 + 120 || hb.y < vy0 - 40 || hb.y > vy1 + 160) continue;
+      hdOffset(hb.x, hb.y, 110, function () { drawSpeechBubble(hb.x, hb.y - 110, hb.say, hb.color); });
+    }
+    for (var bn = 0; bn < NPCS.length; bn++) {
+      var nb = NPCS[bn];
+      if (!nb.say) continue;
+      if (now >= nb.sayUntil) { nb.say = null; continue; }
+      if (nb.x < vx0 - 140 || nb.x > vx1 + 140 || nb.y < vy0 - 40 || nb.y > vy1 + 180) continue;
+      hdOffset(nb.x, nb.y, 132, function () { drawSpeechBubble(nb.x, nb.y - 132, nb.say, '#f5d57a'); });
+    }
+
+    /* 3) HUD(화면 좌표) */
+    drawHudScreen(now);
+  }
+  function drawHdDebugHud() {
+    var s; try { s = HDR.stats(); } catch (e) { return; }
+    var r = mmRect();
+    var x = 15, y = r.y + r.h + 24, w = Math.min(S.cw - 30, 292);
+    var gpu = String(s.gpu || 'unknown');
+    if (gpu.length > 40) gpu = gpu.slice(0, 38) + '…';
+    var lines = [
+      'HD-2D 광장 파일럿 · ' + (s.time === 'day' ? '낮(day)' : '황혼(dusk)'),
+      'FPS avg ' + s.fpsAvg + ' / cur ' + s.fpsCur + ' · p95 ' + s.p95ms + 'ms',
+      'GPU ' + gpu,
+      '내부 ' + s.internalW + '×' + s.internalH + ' · calls ' + s.calls,
+      '품질 ' + s.tier + (s.tierManual ? ' (지정)' : ' (auto)'),
+      '효과 ' + s.effects.shadow + '/' + s.effects.dof + '/' + s.effects.bloom + '/' + s.effects.fog + '/' + s.effects.lights + '  S/D/B/F/L = ' + s.flagsText
+    ];
+    var lh = 15, h = lines.length * lh + 12;
+    ctx.save();
+    rr(ctx, x, y, w, h, 8); ctx.fillStyle = 'rgba(6,16,14,.84)'; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(130,230,190,.55)'; ctx.stroke();
+    ctx.font = '700 11.5px ui-monospace,Menlo,Consolas,monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    for (var i = 0; i < lines.length; i++) { ctx.fillStyle = i === 1 ? '#b8ffd8' : '#fff1c8'; ctx.fillText(lines[i], x + 8, y + 7 + i * lh); }
+    ctx.restore();
+    DC += 2;
+  }
+
   function drawHudScreen(now) {
     /* 제목 박스 (15,8)~(155,33) */
     rr(ctx, 15, 8, 150, 26, 9);
@@ -2143,12 +2333,15 @@
     DC += 3;
 
     if (isDebug()) {
-      var s = getStats();
-      ctx.font = '800 12px ui-monospace,Menlo,Consolas,monospace';
-      var txt = 'v44 DEBUG · ' + s.fps + 'fps · avg ' + s.avgFrameMs + 'ms · p95 ' + s.p95FrameMs + 'ms · draw ' + s.drawCalls + ' · chunks ' + s.activeChunks + ' · (' + Math.round(S.px) + ',' + Math.round(S.py) + ') · zoom ' + S.zoom;
-      var w2 = ctx.measureText(txt).width + 18;
-      rr(ctx, 180, 8, w2, 22, 8); ctx.fillStyle = 'rgba(8,20,16,.86)'; ctx.fill();
-      ctx.fillStyle = '#aef7d0'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 190, 20);
+      if (HDR && HDR.active) { drawHdDebugHud(); }
+      else {
+        var s = getStats();
+        ctx.font = '800 12px ui-monospace,Menlo,Consolas,monospace';
+        var txt = 'v44 DEBUG · ' + s.fps + 'fps · avg ' + s.avgFrameMs + 'ms · p95 ' + s.p95FrameMs + 'ms · draw ' + s.drawCalls + ' · chunks ' + s.activeChunks + ' · (' + Math.round(S.px) + ',' + Math.round(S.py) + ') · zoom ' + S.zoom;
+        var w2 = ctx.measureText(txt).width + 18;
+        rr(ctx, 180, 8, w2, 22, 8); ctx.fillStyle = 'rgba(8,20,16,.86)'; ctx.fill();
+        ctx.fillStyle = '#aef7d0'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 190, 20);
+      }
     }
   }
 
@@ -2222,6 +2415,7 @@
     S.visW = cw / S.zoom; S.visH = ch / S.zoom;
     S.cam.x = clamp(S.cam.x, 0, Math.max(0, WW - S.visW));
     S.cam.y = clamp(S.cam.y, 0, Math.max(0, WH - S.visH));
+    if (HDR) { try { HDR.resize(); } catch (e) { } }
   }
   window.addEventListener('resize', function () { if (S.open) { resize(); updateCamera(0, false); } });
 
@@ -2232,6 +2426,7 @@
     try { Loop.setPause('hub', true); } catch (e) { }
     try { if (document.documentElement.classList.contains('title-open')) hideTitle(); } catch (e) { }
     try { document.activeElement && document.activeElement.blur && document.activeElement.blur(); } catch (e) { }
+    if (HD_ON && !HDR) initHd();
     resize();
     var pos = null, lockId = null;
     if (opts.fromInterior) {
@@ -2378,10 +2573,15 @@
     mapsInfo() { return { mm: MM_BASE ? { w: MM_BASE.width, h: MM_BASE.height } : null, big: BIG_BASE ? { w: BIG_BASE.width, h: BIG_BASE.height } : null }; },
     walkSpec() { var w = CHAR.commander && CHAR.commander.def && CHAR.commander.def.walk; return { speed: PLR.speed, boostSpeed: PLR.boostSpeed, frames: w ? w.n : 0, dur: w ? w.dur : 0, frameW: w ? w.frameW : 0, feet: w ? (w.feet || 0) : 0, disp: CMD44_SIZE, sprite: CHAR.commander ? Object.keys(CHAR.commander.walk) : [] }; },
     heroRig() { return S.heroes.map(function (h) { return { id: h.id, key: h.key, rigIdx: h.rigIdx, rigRow: h.rigRow, fallback: !!RIG_FB[h.rigIdx] }; }); },
-    portalNorm(id) { var p = PORTAL_BY_ID[id]; return p ? portalNorm(p, S.px, S.py) : -1; }
+    portalNorm(id) { var p = PORTAL_BY_ID[id]; return p ? portalNorm(p, S.px, S.py) : -1; },
+    hd() { return (HDR && HDR.active) ? { stats: HDR.stats(), time: HDR.getTime(), project: HDR.project, pick: HDR.pick } : null; },
+    hdProject(x, y, h) { return (HDR && HDR.active) ? HDR.project(x, y, h) : null; },
+    hdPick(sx, sy) { return (HDR && HDR.active) ? HDR.pick(sx, sy) : null; },
+    hdSetTime(t) { return (HDR && HDR.active) ? HDR.setTime(t) : null; }
   };
   window.DAWorldV43 = { enter: enter, pause: pause, hide: hide, savePos: savePos, isOpen: function () { return !!S.open; }, root: root };
 
+  if (HD_ON) { try { initHd(); } catch (e) { console.warn('[hd2d] init 실패 → 2D 폴백', e); HDR = null; } }
   loadManifest();
   ensureMaps();
 })();

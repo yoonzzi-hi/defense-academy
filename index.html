@@ -4700,7 +4700,10 @@ loadOpts();reset();fit();showTitle();applyOrient();try{syncSfxBtn()}catch(e){}re
 /* v44 로더 후크 — 기본 진입(또는 일반 접속)에서 새 대형 스크롤 월드(v44)를 바로 띄운다 · ?world=v42 이면 기존 v42 광장 그대로(롤백) · v45: 캐시 버스터 ?v=45 */
 (function(){try{var q=new URLSearchParams(location.search);if(q.get('world')==='v42')return;window.__V43_DEBUG=(q.get('debug')==='1');
 var load=function(src,next){var s=document.createElement('script');s.src=src+'?v=45';s.onload=next;s.onerror=function(){console.error('[v43] 스크립트 로드 실패',src)};document.body.appendChild(s)};
-load('data/hub_world_data.js',function(){load('scene_manager.js',function(){load('hub_world.js',function(){if(window.__sceneManager)window.__sceneManager.boot()})})});
+var startWorld=function(){load('data/hub_world_data.js',function(){load('scene_manager.js',function(){load('hub_world.js',function(){if(window.__sceneManager)window.__sceneManager.boot()})})})};
+/* HD-2D 광장 파일럿(?world=hd2d): 이때만 three r188 번들·설정·3D 렌더러를 동적으로 로드(기본 v45·?world=v42 는 0바이트 추가 다운로드) */
+if(q.get('world')==='hd2d'){var ldHd=function(src,next){var s=document.createElement('script');s.src=src+'?v=45';s.onload=next;s.onerror=function(){console.warn('[hd2d] 스크립트 로드 실패 → 2D 폴백',src);next()};document.body.appendChild(s)};
+ldHd('vendor/three_da_r188.min.js',function(){ldHd('data/hd2d_config.js',function(){ldHd('hub_render3d.js',startWorld)})});}else{startWorld();}
 }catch(e){console.error('[v43] 로더 오류',e)}})();
 </script>
 </body></html>
