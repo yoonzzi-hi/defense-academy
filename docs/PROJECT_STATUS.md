@@ -22,7 +22,7 @@
 | 신설 파일 | `vendor/three_da_r188.min.js` **553,000 B · gzip 137,518 B**(라이브 gzip 전송 139,603 B) + `vendor/three_da_r188.LICENSE.txt`(MIT) · `data/hd2d_config.js` 5,398 B(gzip 2,297 B) · `hub_render3d.js` 41,918 B(gzip 13,555 B) · `assets/world_v44/heroes40_rig8_C_4032.webp` 444,570 B |
 | 수정 파일 | `hub_world.js` (+207/−9 → 149,243 B — HD 렌더 경로 분기·오버레이·project/pick) · `index.html` (+5/−1 → 1,768,899 B — `?world=hd2d` 일 때만 3D 3파일 동적 로드) · `scene_manager.js`·`data/hub_world_data.js`·`world_assets.json`·`hub_v41.js` **변경 0** |
 | 무수정 | 전투 화면 · 기숙사 내부 · `data/hero_kits.js`·`data/basic_kits.js` · `sfx/` · `assets/world_v43/` · `assets/world_v44/heroes40_rig8_C.webp`·`ground_world.webp` · 새 그림 **0장**(이미지 생성 0) |
-| 추가 다운로드 | 기본 v45 접속 시 HD-2D 파일 요청 **0건·0바이트** · `?world=hd2d` 시 JS 3파일 gzip 합계 **155,597 B**(로컬 gzip 153,352 B, ≤500KB) + 아틀라스 재배열본 444,570 B(이미지) |
+| 추가 다운로드 | 기본 v45 접속 시 HD-2D 파일 요청 **0건·0바이트** · `?world=hd2d` 시 JS 3파일 gzip 합계 **155,597 B**(로컬 gzip 153,370 B, ≤500KB) + 아틀라스 재배열본 444,570 B(이미지) |
 
 ### HD-2D 파일럿에서 만든 것 (클로드 턴 22 §3-2·§3-3 값)
 
